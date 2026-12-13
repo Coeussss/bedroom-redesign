@@ -958,11 +958,11 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          260,
-          4520,
+          435,
+          4540,
           0
         ],
-        "radius": 145,
+        "radius": 140,
         "height": 240,
         "operation": "new",
         "body_name": "Monstera_Basket_NW",
@@ -973,11 +973,11 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          260,
-          4520,
+          435,
+          4540,
           240
         ],
-        "radius": 200,
+        "radius": 185,
         "height": 560,
         "operation": "new",
         "body_name": "Monstera_Foliage_NW",
