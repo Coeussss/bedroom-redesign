@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4×3 Mixed-Media Canvas Studio — 980×735mm Interactive Renderer</title>
+  <style>
+    :root {
+      --bg: #0f1317;
+      --panel: #161c22;
+      --panel-alt: #1d252d;
+      --border: #2a343f;
+      --text: #edf2f7;
+      --muted: #93a3b5;
+      --accent: #f0b23a;
+      --accent-hover: #ffc554;
+      --cyan: #3fd8d8;
+      --danger: #e24e42;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Main Canvas Stage */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 45%, #1c242c 0%, #0d1115 75%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 19, 23, 0.88);
+      backdrop-filter: blur(8px);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e65120);
+      box-shadow: 0 0 10px rgba(240, 178, 58, 0.7);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand .sub {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .stage-hints {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .pill-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-btn.active {
+      background: rgba(240, 178, 58, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .canvas-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .canvas-frame {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1200 / 896;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #1a2127;
+    }
+
+    #studioCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar { width: 7px; }
+    .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #2b3642;
+      border-radius: 4px;
+    }
+
+    .card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+    }
+
+    .card.selected-card {
+      border-color: rgba(240, 178, 58, 0.65);
+      box-shadow: 0 0 0 1px rgba(240, 178, 58, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: #141a20;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      background: rgba(240, 178, 58, 0.14);
+      color: var(--accent);
+    }
+
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .ctrl-row:last-child { margin-bottom: 0; }
+
+    .ctrl-label {
+      color: var(--muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .ctrl-val {
+      color: var(--text);
+      font-size: 11px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    select {
+      width: 100%;
+      background: #12181e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    select:focus { border-color: var(--accent); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toggle-row label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .export-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: #12171d;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #f0b23a, #e27a24);
+      color: #111519;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .status-line {
+      font-size: 11px;
+      color: var(--cyan);
+      min-height: 15px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 58vh 42vh;
+      }
+      .sidebar { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="stage-wrap">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <h1>Option B Gallery Canvas Studio <span class="sub">980 × 735 mm (4:3)</span></h1>
+        </div>
+        <div class="stage-hints">
+          <span>Drag Cider or Cooking directly on canvas • Arrow keys nudge</span>
+          <button id="btnToggleGuides" class="pill-btn">Wrap Guides</button>
+          <button id="btnDeselect" class="pill-btn">Clean Preview</button>
+        </div>
+      </header>
+
+      <div class="canvas-area">
+        <div class="canvas-frame">
+          <canvas id="studioCanvas" width="1200" height="896"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <!-- Quick Layout Presets -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Layout Presets</span>
+          </div>
+          <div class="preset-grid">
+            <button class="preset-btn active" data-preset="balanced">Balanced</button>
+            <button class="preset-btn" data-preset="swapped">Swapped</button>
+            <button class="preset-btn" data-preset="duo">Center Duo</button>
+          </div>
+        </section>
+
+        <!-- Pint of Cider Controls -->
+        <section class="card" id="cardCider">
+          <div class="card-header" data-select="cider">
+            <span class="card-title">🍺 Pint of Cider</span>
+            <label style="font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;" onclick="event.stopPropagation()">
+              <input type="checkbox" id="ciderVisible" checked /> Show
+            </label>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label">Cider Style</span>
+            <select id="ciderStyle" style="grid-column: 2 / span 2;">
+              <option value="golden">Classic Golden Sparkling</option>
+              <option value="scrumpy">Cloudy Farmhouse Scrumpy</option>
+              <option value="berry">Crisp Dark Berry / Rosé</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Position X</span>
+            <input type="range" id="ciderX" min="70" max="1130" step="1" />
+            <span class="ctrl-val" id="ciderXVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Position Y</span>
+            <input type="range" id="ciderY" min="80" max="820" step="1" />
+            <span class="ctrl-val" id="ciderYVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Scale</span>
+            <input type="range" id="ciderScale" min="0.45" max="1.65" step="0.01" />
+            <span class="ctrl-val" id="ciderScaleVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Tilt</span>
+            <input type="range" id="ciderRot" min="-28" max="28" step="1" />
+            <span class="ctrl-val" id="ciderRotVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Fizz &amp; Drops</span>
+            <input type="range" id="ciderFizz" min="0" max="1.6" step="0.05" />
+            <span class="ctrl-val" id="ciderFizzVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Paint Aura</span>
+            <input type="range" id="ciderSplash" min="0" max="1.4" step="0.05" />
+            <span class="ctrl-val" id="ciderSplashVal"></span>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="ciderApple" checked /> Include Orchard Apple</label>
+          </div>
+        </section>
+
+        <!-- Cooking Motif Controls -->
+        <section class="card" id="cardCooking">
+          <div class="card-header" data-select="cooking">
+            <span class="card-title">🔥 Cooking Motif</span>
+            <label style="font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;" onclick="event.stopPropagation()">
+              <input type="checkbox" id="cookVisible" checked /> Show
+            </label>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label">Artwork</span>
+            <select id="cookVariant" style="grid-column: 2 / span 2;">
+              <option value="skillet-knife">Skillet, Flame &amp; Damascus Knife</option>
+              <option value="crossed-knives">Crossed Damascus Knives &amp; Flame</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Position X</span>
+            <input type="range" id="cookX" min="80" max="1120" step="1" />
+            <span class="ctrl-val" id="cookXVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Position Y</span>
+            <input type="range" id="cookY" min="80" max="820" step="1" />
+            <span class="ctrl-val" id="cookYVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Scale</span>
+            <input type="range" id="cookScale" min="0.45" max="1.55" step="0.01" />
+            <span class="ctrl-val" id="cookScaleVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Tilt</span>
+            <input type="range" id="cookRot" min="-28" max="28" step="1" />
+            <span class="ctrl-val" id="cookRotVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Flame Energy</span>
+            <input type="range" id="cookFlame" min="0" max="1.4" step="0.05" />
+            <span class="ctrl-val" id="cookFlameVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Paint Aura</span>
+            <input type="range" id="cookSplash" min="0" max="1.4" step="0.05" />
+            <span class="ctrl-val" id="cookSplashVal"></span>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="cookHerbs" checked /> Fresh Rosemary Sprig</label>
+          </div>
+        </section>
+
+        <!-- Unified Canvas Finish -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">🎨 Unified Canvas Finish</span>
+            <button id="btnRemixSeed" class="pill-btn" style="padding:3px 8px; font-size:10.5px;">Remix Splatters</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Canvas Weave</span>
+            <input type="range" id="canvasWeave" min="0" max="1.5" step="0.05" />
+            <span class="ctrl-val" id="canvasWeaveVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Paint Splatters</span>
+            <input type="range" id="grit" min="0" max="1.6" step="0.05" />
+            <span class="ctrl-val" id="gritVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Color Warmth</span>
+            <input type="range" id="warmth" min="-0.6" max="0.8" step="0.05" />
+            <span class="ctrl-val" id="warmthVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Edge Vignette</span>
+            <input type="range" id="vignette" min="0" max="1.0" step="0.05" />
+            <span class="ctrl-val" id="vignetteVal"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Export Panel -->
+      <div class="export-footer">
+        <div class="ctrl-row" style="margin-bottom:2px;">
+          <span class="ctrl-label">Print Resolution</span>
+          <select id="exportSize" style="grid-column: 2 / span 2;">
+            <option value="2400x1800">Preview (2400 × 1800 px)</option>
+            <option value="4800x3600" selected>Canvas Print HD (4800 × 3600 px)</option>
+            <option value="7200x5400">Gallery Ultra (7200 × 5400 px)</option>
+            <option value="11575x8681">300 DPI Print Master (11575 × 8681 px)</option>
+          </select>
+        </div>
+        <div class="toggle-row" style="margin:0;">
+          <label><input type="checkbox" id="exportBleed" /> Add 38mm Mirrored Gallery-Wrap Bleed</label>
+        </div>
+        <button id="btnExport" class="btn-primary">⬇ Render &amp; Download Print PNG</button>
+        <div class="btn-row">
+          <button id="btnSaveJson" class="btn-secondary">Save JSON</button>
+          <button id="btnLoadJson" class="btn-secondary">Load JSON</button>
+          <button id="btnReset" class="btn-secondary">Reset</button>
+        </div>
+        <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+        <div id="statusLine" class="status-line">Ready • Pokémon &amp; name removed</div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./base_artwork.js"></script>
+  <script src="./painter.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PRESETS = {
+        balanced: {
+          cider: {
+            visible: true,
+            x: 416,
+            y: 472,
+            scale: 0.80,
+            rotation: -5,
+            style: 'golden',
+            fizz: 1.05,
+            splash: 0.78,
+            showApple: true,
+          },
+          cooking: {
+            visible: true,
+            x: 296,
+            y: 112,
+            scale: 0.78,
+            rotation: -4,
+            variant: 'skillet-knife',
+            flame: 1.0,
+            splash: 0.85,
+            showHerbs: true,
+          },
+        },
+        swapped: {
+          cider: {
+            visible: true,
+            x: 292,
+            y: 112,
+            scale: 0.82,
+            rotation: -6,
+            style: 'golden',
+            fizz: 1.05,
+            splash: 0.82,
+            showApple: true,
+          },
+          cooking: {
+            visible: true,
+            x: 412,
+            y: 482,
+            scale: 0.72,
+            rotation: -3,
+            variant: 'skillet-knife',
+            flame: 0.95,
+            splash: 0.78,
+            showHerbs: true,
+          },
+        },
+        duo: {
+          cider: {
+            visible: true,
+            x: 446,
+            y: 472,
+            scale: 0.68,
+            rotation: 4,
+            style: 'golden',
+            fizz: 1.05,
+            splash: 0.65,
+            showApple: false,
+          },
+          cooking: {
+            visible: true,
+            x: 344,
+            y: 486,
+            scale: 0.62,
+            rotation: -6,
+            variant: 'skillet-knife',
+            flame: 0.92,
+            splash: 0.72,
+            showHerbs: true,
+          },
+        },
+      };
+
+      const state = {
+        seed: 707,
+        grit: 0.95,
+        canvasWeave: 0.55,
+        warmth: 0.12,
+        vignette: 0.18,
+        showWrapGuides: false,
+        cider: Object.assign({}, PRESETS.balanced.cider),
+        cooking: Object.assign({}, PRESETS.balanced.cooking),
+      };
+
+      let selectedLayer = null;
+      let dragging = null;
+
+      const canvas = document.getElementById('studioCanvas');
+      const ctx = canvas.getContext('2d');
+      const statusEl = document.getElementById('statusLine');
+
+      const baseImg = new Image();
+      baseImg.onload = () => {
+        render();
+        window.__STUDIO_READY = true;
+      };
+      baseImg.src = window.OPTION_B_BASE_DATA_URL;
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      function render() {
+        window.CanvasPainter.renderArtworkToContext(ctx, canvas.width, canvas.height, baseImg, state, {
+          showGuides: true,
+          selectedLayer,
+        });
+      }
+
+      // Sync UI inputs from state
+      function syncUIFromState() {
+        document.getElementById('ciderVisible').checked = state.cider.visible;
+        document.getElementById('ciderStyle').value = state.cider.style;
+        document.getElementById('ciderX').value = state.cider.x;
+        document.getElementById('ciderXVal').textContent = Math.round(state.cider.x);
+        document.getElementById('ciderY').value = state.cider.y;
+        document.getElementById('ciderYVal').textContent = Math.round(state.cider.y);
+        document.getElementById('ciderScale').value = state.cider.scale;
+        document.getElementById('ciderScaleVal').textContent = Math.round(state.cider.scale * 100) + '%';
+        document.getElementById('ciderRot').value = state.cider.rotation;
+        document.getElementById('ciderRotVal').textContent = Math.round(state.cider.rotation) + '°';
+        document.getElementById('ciderFizz').value = state.cider.fizz;
+        document.getElementById('ciderFizzVal').textContent = Math.round(state.cider.fizz * 100) + '%';
+        document.getElementById('ciderSplash').value = state.cider.splash;
+        document.getElementById('ciderSplashVal').textContent = Math.round(state.cider.splash * 100) + '%';
+        document.getElementById('ciderApple').checked = state.cider.showApple;
+
+        document.getElementById('cookVisible').checked = state.cooking.visible;
+        document.getElementById('cookVariant').value = state.cooking.variant;
+        document.getElementById('cookX').value = state.cooking.x;
+        document.getElementById('cookXVal').textContent = Math.round(state.cooking.x);
+        document.getElementById('cookY').value = state.cooking.y;
+        document.getElementById('cookYVal').textContent = Math.round(state.cooking.y);
+        document.getElementById('cookScale').value = state.cooking.scale;
+        document.getElementById('cookScaleVal').textContent = Math.round(state.cooking.scale * 100) + '%';
+        document.getElementById('cookRot').value = state.cooking.rotation;
+        document.getElementById('cookRotVal').textContent = Math.round(state.cooking.rotation) + '°';
+        document.getElementById('cookFlame').value = state.cooking.flame;
+        document.getElementById('cookFlameVal').textContent = Math.round(state.cooking.flame * 100) + '%';
+        document.getElementById('cookSplash').value = state.cooking.splash;
+        document.getElementById('cookSplashVal').textContent = Math.round(state.cooking.splash * 100) + '%';
+        document.getElementById('cookHerbs').checked = state.cooking.showHerbs;
+
+        document.getElementById('canvasWeave').value = state.canvasWeave;
+        document.getElementById('canvasWeaveVal').textContent = Math.round(state.canvasWeave * 100) + '%';
+        document.getElementById('grit').value = state.grit;
+        document.getElementById('gritVal').textContent = Math.round(state.grit * 100) + '%';
+        document.getElementById('warmth').value = state.warmth;
+        document.getElementById('warmthVal').textContent = (state.warmth >= 0 ? '+' : '') + Math.round(state.warmth * 100);
+        document.getElementById('vignette').value = state.vignette;
+        document.getElementById('vignetteVal').textContent = Math.round(state.vignette * 100) + '%';
+
+        document.getElementById('cardCider').classList.toggle('selected-card', selectedLayer === 'cider');
+        document.getElementById('cardCooking').classList.toggle('selected-card', selectedLayer === 'cooking');
+        document.getElementById('btnToggleGuides').classList.toggle('active', state.showWrapGuides);
+      }
+
+      // Bind sliders & inputs
+      function bindRange(id, setter) {
+        document.getElementById(id).addEventListener('input', (e) => {
+          setter(parseFloat(e.target.value));
+          syncUIFromState();
+          render();
+        });
+      }
+
+      bindRange('ciderX', (v) => (state.cider.x = v));
+      bindRange('ciderY', (v) => (state.cider.y = v));
+      bindRange('ciderScale', (v) => (state.cider.scale = v));
+      bindRange('ciderRot', (v) => (state.cider.rotation = v));
+      bindRange('ciderFizz', (v) => (state.cider.fizz = v));
+      bindRange('ciderSplash', (v) => (state.cider.splash = v));
+      document.getElementById('ciderVisible').addEventListener('change', (e) => {
+        state.cider.visible = e.target.checked;
+        render();
+      });
+      document.getElementById('ciderStyle').addEventListener('change', (e) => {
+        state.cider.style = e.target.value;
+        render();
+      });
+      document.getElementById('ciderApple').addEventListener('change', (e) => {
+        state.cider.showApple = e.target.checked;
+        render();
+      });
+
+      bindRange('cookX', (v) => (state.cooking.x = v));
+      bindRange('cookY', (v) => (state.cooking.y = v));
+      bindRange('cookScale', (v) => (state.cooking.scale = v));
+      bindRange('cookRot', (v) => (state.cooking.rotation = v));
+      bindRange('cookFlame', (v) => (state.cooking.flame = v));
+      bindRange('cookSplash', (v) => (state.cooking.splash = v));
+      document.getElementById('cookVisible').addEventListener('change', (e) => {
+        state.cooking.visible = e.target.checked;
+        render();
+      });
+      document.getElementById('cookVariant').addEventListener('change', (e) => {
+        state.cooking.variant = e.target.value;
+        render();
+      });
+      document.getElementById('cookHerbs').addEventListener('change', (e) => {
+        state.cooking.showHerbs = e.target.checked;
+        render();
+      });
+
+      bindRange('canvasWeave', (v) => (state.canvasWeave = v));
+      bindRange('grit', (v) => (state.grit = v));
+      bindRange('warmth', (v) => (state.warmth = v));
+      bindRange('vignette', (v) => (state.vignette = v));
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(state.cider, p.cider);
+          Object.assign(state.cooking, p.cooking);
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          syncUIFromState();
+          render();
+          setStatus('Applied "' + btn.textContent + '" preset');
+        });
+      });
+
+      document.querySelectorAll('[data-select]').forEach((el) => {
+        el.addEventListener('click', () => {
+          selectedLayer = el.dataset.select;
+          syncUIFromState();
+          render();
+        });
+      });
+
+      document.getElementById('btnToggleGuides').addEventListener('click', () => {
+        state.showWrapGuides = !state.showWrapGuides;
+        syncUIFromState();
+        render();
+      });
+
+      document.getElementById('btnDeselect').addEventListener('click', () => {
+        selectedLayer = null;
+        state.showWrapGuides = false;
+        syncUIFromState();
+        render();
+      });
+
+      document.getElementById('btnRemixSeed').addEventListener('click', () => {
+        state.seed = Math.floor(Math.random() * 99999) + 1;
+        render();
+        setStatus('Remixed paint splatters & bubbles (seed #' + state.seed + ')');
+      });
+
+      // Direct Mouse Drag & Hit Testing on Canvas
+      function canvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * 1200,
+          y: ((e.clientY - rect.top) / rect.height) * 896,
+        };
+      }
+
+      function hitLayer(pt) {
+        // Test Cider first (top), then Cooking
+        for (const name of ['cider', 'cooking']) {
+          const L = state[name];
+          if (!L.visible) continue;
+          const rx = (name === 'cider' ? 68 : 112) * L.scale;
+          const ry = (name === 'cider' ? 100 : 96) * L.scale;
+          if (Math.abs(pt.x - L.x) <= rx && Math.abs(pt.y - L.y) <= ry) {
+            return name;
+          }
+        }
+        return null;
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        const pt = canvasPoint(e);
+        const hit = hitLayer(pt);
+        selectedLayer = hit;
+        if (hit) {
+          dragging = {
+            layer: hit,
+            offsetX: pt.x - state[hit].x,
+            offsetY: pt.y - state[hit].y,
+          };
+          canvas.style.cursor = 'grabbing';
+        }
+        syncUIFromState();
+        render();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) {
+          const rect = canvas.getBoundingClientRect();
+          if (
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom
+          ) {
+            const hit = hitLayer(canvasPoint(e));
+            canvas.style.cursor = hit ? 'grab' : 'default';
+          }
+          return;
+        }
+        const pt = canvasPoint(e);
+        const L = state[dragging.layer];
+        L.x = Math.max(60, Math.min(1140, pt.x - dragging.offsetX));
+        L.y = Math.max(60, Math.min(836, pt.y - dragging.offsetY));
+        syncUIFromState();
+        render();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (dragging) {
+          dragging = null;
+          canvas.style.cursor = 'grab';
+        }
+      });
+
+      // Scroll wheel scales the selected layer smoothly
+      canvas.addEventListener(
+        'wheel',
+        (e) => {
+          if (!selectedLayer) return;
+          e.preventDefault();
+          const L = state[selectedLayer];
+          const delta = e.deltaY < 0 ? 0.03 : -0.03;
+          L.scale = Math.max(0.45, Math.min(1.65, +(L.scale + delta).toFixed(2)));
+          syncUIFromState();
+          render();
+        },
+        { passive: false }
+      );
+
+      // Keyboard arrow nudging
+      window.addEventListener('keydown', (e) => {
+        if (!selectedLayer) return;
+        const step = e.shiftKey ? 10 : 2;
+        const L = state[selectedLayer];
+        if (e.key === 'ArrowLeft') L.x -= step;
+        else if (e.key === 'ArrowRight') L.x += step;
+        else if (e.key === 'ArrowUp') L.y -= step;
+        else if (e.key === 'ArrowDown') L.y += step;
+        else if (e.key === 'Escape') selectedLayer = null;
+        else return;
+        e.preventDefault();
+        syncUIFromState();
+        render();
+      });
+
+      // High-Res Print Export
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const btn = document.getElementById('btnExport');
+        const [w, h] = document.getElementById('exportSize').value.split('x').map(Number);
+        const bleed = document.getElementById('exportBleed').checked;
+        btn.disabled = true;
+        setStatus('Rendering ' + w + '×' + h + (bleed ? ' + 38mm wrap bleed' : '') + '...');
+
+        setTimeout(() => {
+          try {
+            const outCanvas = window.CanvasPainter.renderPrintCanvas(w, h, bleed, baseImg, state);
+            const filename =
+              'canvas_option_b_980x735mm_' +
+              outCanvas.width +
+              'x' +
+              outCanvas.height +
+              (bleed ? '_with_38mm_bleed' : '') +
+              '.png';
+            outCanvas.toBlob((blob) => {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = filename;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+              btn.disabled = false;
+              setStatus('Exported ' + filename);
+            }, 'image/png');
+          } catch (err) {
+            btn.disabled = false;
+            setStatus('Export error: ' + err.message);
+          }
+        }, 40);
+      });
+
+      // Save / Load JSON Layout
+      document.getElementById('btnSaveJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'canvas_studio_settings.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        setStatus('Saved layout settings JSON');
+      });
+
+      document.getElementById('btnLoadJson').addEventListener('click', () => {
+        document.getElementById('jsonFileInput').click();
+      });
+
+      document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.cider) Object.assign(state.cider, parsed.cider);
+            if (parsed.cooking) Object.assign(state.cooking, parsed.cooking);
+            ['seed', 'grit', 'canvasWeave', 'warmth', 'vignette'].forEach((k) => {
+              if (parsed[k] !== undefined) state[k] = parsed[k];
+            });
+            syncUIFromState();
+            render();
+            setStatus('Loaded settings from ' + file.name);
+          } catch (err) {
+            setStatus('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state.seed = 707;
+        state.grit = 0.95;
+        state.canvasWeave = 0.55;
+        state.warmth = 0.12;
+        state.vignette = 0.18;
+        state.showWrapGuides = false;
+        Object.assign(state.cider, PRESETS.balanced.cider);
+        Object.assign(state.cooking, PRESETS.balanced.cooking);
+        selectedLayer = null;
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === 'balanced');
+        });
+        syncUIFromState();
+        render();
+        setStatus('Reset to default Balanced layout');
+      });
+
+      // Expose helper for programmatic clean verification renders
+      window.renderCleanPNGDataURL = function (w, h, includeBleed) {
+        const out = window.CanvasPainter.renderPrintCanvas(
+          w || 1600,
+          h || 1195,
+          !!includeBleed,
+          baseImg,
+          state
+        );
+        return out.toDataURL('image/png');
+      };
+
+      syncUIFromState();
+    })();
+  </script>
+</body>
+</html>

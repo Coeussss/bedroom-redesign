@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2700K Bedroom Redesign — Master Project Hub</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1b1714;
+      --surface-2: #25201b;
+      --border: #362d25;
+      --text: #f5efe6;
+      --muted: #b3a494;
+      --amber: #ffb454;
+      --amber-soft: rgba(255, 180, 84, 0.14);
+      --green: #63c78d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #271d14 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 36px 24px 72px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 700px; margin-top: 8px; font-size: 15px; }
+    .quick-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-value { font-size: 25px; font-weight: 700; color: var(--amber); margin-top: 4px; }
+    .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--amber); }
+    .thumb {
+      height: 200px;
+      background: #0e0c0b;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(18, 16, 14, 0.86);
+      border: 1px solid rgba(255, 180, 84, 0.42);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card h2 { font-size: 18.5px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--amber); color: #19130e; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--amber); }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .section h3 { font-size: 16.5px; margin-bottom: 12px; color: var(--amber); }
+    ul { padding-left: 20px; display: grid; gap: 8px; }
+    li { font-size: 14px; color: var(--text); }
+    li span { color: var(--muted); }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--amber);
+    }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">2700K Warm Evening Master Project</div>
+        <h1>Bedroom Redesign Hub</h1>
+        <p class="subtitle">
+          Interactive 3D room walkthrough, 20-item UK shopping storefront, v3 5-angle renders, and 980 × 735 mm Option B personal art canvas studio.
+        </p>
+      </div>
+      <div class="quick-cta">
+        <a class="btn btn-primary" href="3d-space/index.html">Launch 3D Space →</a>
+        <a class="btn btn-ghost" href="shop/index.html">Open Shopping List (£649.34)</a>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">Interactive 3D Room</div>
+        <div class="stat-value">3.1 × 5.4 m</div>
+        <div class="stat-sub">6 camera views · 20 clickable product pins</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Live UK Store Total</div>
+        <div class="stat-value">£649.34</div>
+        <div class="stat-sub">20 items · 6 retailers · £850.66 under £1,500</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Room Renders</div>
+        <div class="stat-value">5 Views (v3)</div>
+        <div class="stat-sub">Geometry-locked · Before/After gallery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Personal Art Canvas</div>
+        <div class="stat-value">980 × 735 mm</div>
+        <div class="stat-sub">Option B Mixed-Media · 12 themes · 300 DPI</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="renders/renders/view_2_bed_to_desk.png" alt="Interactive 3D Bedroom Space" />
+          <span class="badge">Live WebGL · Three.js</span>
+        </div>
+        <div class="card-body">
+          <h2>Interactive 3D Space</h2>
+          <p>
+            Walk through the exact 3.1 × 5.4 × 2.5 m room with all 5 render camera angles, dollhouse view, 2700K lighting, clickable product pins, and a live toggle for the personal canvas above the bed.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="3d-space/index.html">Explore 3D Room</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="shop/room-moodboard.png" alt="20-Item UK Bedroom Shopping Moodboard" />
+          <span class="badge">20 UK Picks · £649.34</span>
+        </div>
+        <div class="card-body">
+          <h2>Shopping List &amp; Costs</h2>
+          <p>
+            Personal shopping site with real product photos, live store vs. planner pricing, store filters, cost breakdown table, and Shopping Bag grouped by retailer.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="shop/index.html">Open Shopping Site</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="renders/renders/view_1_doorway_wide.png" alt="Bedroom Redesign v3 View 1" />
+          <span class="badge">v3 Geometry-Locked</span>
+        </div>
+        <div class="card-body">
+          <h2>5-Angle Room Renders</h2>
+          <p>
+            Photorealistic 2700K renders matched to your exact room layout and all 20 selected UK products, with interactive Before/After toggles and full-screen lightbox.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="renders/renders/gallery.html">Open Render Gallery</a>
+            <a class="btn btn-ghost" href="renders/selected_products/sheet_ALL_18_visible_products.png">Product Sheet</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="art-canvas/option_b_clean_base.png" alt="Option B Personal Art Canvas" />
+          <span class="badge">Option B · 4:3 Canvas</span>
+        </div>
+        <div class="card-body">
+          <h2>Personal Art Canvas Studio</h2>
+          <p>
+            Interactive 980 × 735 mm HTML renderer with Bobby's real likeness, F1, cars, Apex, programming, engineering CAD, horses, ITFC, cinema, gym, cider &amp; cooking.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="art-canvas/index.html">Open Canvas Studio</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h3>Open Decisions &amp; Next Actions</h3>
+      <ul>
+        <li><strong>View 4 v3 Refresh:</strong> <span>Run 1-shot refresh on <code>renders/renders/view_4_bed_art_wall_straight.png</code> to widen the bedside chest and tighten the left curtain gap.</span></li>
+        <li><strong>Rugs Direct Size Catch (item-9):</strong> <span>Saved URL opens 80 × 220 cm (£88.99), whereas planner notes specify 160 × 230 cm (£71.17) — confirm size variant before ordering.</span></li>
+        <li><strong>Canvas Placement Above Bed:</strong> <span>Toggle <code>Canvas: ON / Bare Wall</code> inside the 3D Space to test hanging the 980 × 735 mm canvas under the HARPER LIVING brass picture light.</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Docs: <code>AGENTS.md</code> · <code>PROJECT_CONTEXT.md</code> · <code>README.md</code></span>
+      <span>Built for GitHub Pages · Zero build step</span>
+    </footer>
+  </div>
+</body>
+</html>

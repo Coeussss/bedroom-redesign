@@ -1,0 +1,294 @@
+{
+  "folder": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products",
+  "sheets": {
+    "sheet_A_bed_lighting_textiles.png": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\sheet_A_bed_lighting_textiles.png",
+    "sheet_B_tv_radiator_window.png": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\sheet_B_tv_radiator_window.png",
+    "sheet_C_desk_shelves_plants.png": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\sheet_C_desk_shelves_plants.png",
+    "sheet_ALL_18_visible_products.png": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\sheet_ALL_18_visible_products.png"
+  },
+  "removedFromEarlierConcept": [
+    "Oversized horizontal warm abstract landscape (100x70 cm) + oak frame",
+    "Monochrome architectural photography prints + matte-black frames (pillar diptych)",
+    "Warm terracotta & sand architectural arch print + oak frame (above West chest)",
+    "Warm minimalist botanical print + oak frame (beside desk shelves)",
+    "Minimalist matte ceramic/stoneware vases (varied heights)",
+    "Oval matte cream jesmonite tray + minimalist jar candle"
+  ],
+  "products": [
+    {
+      "id": "item-1",
+      "file": "01_radiator_cover_dunelm_arlington.jpg",
+      "label": "RADIATOR COVER",
+      "sub": "Vida Designs Arlington · White slats + oak top",
+      "zone": "Under TV & soundbar (West wall)",
+      "visible": true,
+      "views": [
+        3
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\01_radiator_cover_dunelm_arlington.jpg"
+    },
+    {
+      "id": "item-2",
+      "file": "02_floating_oak_shelf_dunelm_80cm.jpg",
+      "label": "FLOATING OAK SHELVES (×4)",
+      "sub": "Dunelm 80cm Oak Brown · Concealed mounts",
+      "zone": "1× bedside, 1× East bay, 2× desk",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\02_floating_oak_shelf_dunelm_80cm.jpg"
+    },
+    {
+      "id": "item-3",
+      "file": "03_picture_light_brass_harper_living.jpg",
+      "label": "BRASS WALL LIGHT (2700K)",
+      "sub": "HARPER LIVING Antique Brass · Curved arm",
+      "zone": "Above bed headboard (no art print)",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\03_picture_light_brass_harper_living.jpg"
+    },
+    {
+      "id": "item-4",
+      "file": "04_table_lamp_ikea_solklint.jpg",
+      "label": "BEDSIDE LAMP (IKEA SOLKLINT)",
+      "sub": "Fluted smoked glass + brushed brass base",
+      "zone": "On oak bedside nightstand (near side)",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\04_table_lamp_ikea_solklint.jpg"
+    },
+    {
+      "id": "item-5",
+      "file": "05_under_shelf_leds_gritin_2700k.jpg",
+      "label": "UNDER-SHELF LED BARS (×4)",
+      "sub": "Gritin 26cm slim black · Warm 2700K glow",
+      "zone": "Underside of all 4 oak wall shelves",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\05_under_shelf_leds_gritin_2700k.jpg"
+    },
+    {
+      "id": "item-6",
+      "file": "06_desk_cob_led_strip_ttway_2700k.jpg",
+      "label": "DESK REAR LED STRIP (2700K)",
+      "sub": "TTWAY 3m dotless COB warm-white strip",
+      "zone": "Behind oak PC desk rear edge",
+      "visible": true,
+      "views": [
+        2,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\06_desk_cob_led_strip_ttway_2700k.jpg"
+    },
+    {
+      "id": "item-7",
+      "file": "07_floor_uplight_black_gu10.jpg",
+      "label": "FLOOR CANISTER UPLIGHT",
+      "sub": "Matte black GU10 cylinder · 2700K spot",
+      "zone": "Hidden on floor behind corner Monstera",
+      "visible": true,
+      "views": [
+        1,
+        3
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\07_floor_uplight_black_gu10.jpg"
+    },
+    {
+      "id": "item-8",
+      "file": "08_led_bulbs_philips_b22_2700k.jpg",
+      "label": "2700K WARM LED BULBS (×4)",
+      "sub": "Philips B22 2700K · Functional (hidden)",
+      "zone": "Inside ceiling drum pendants & lamps",
+      "visible": false,
+      "views": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\08_led_bulbs_philips_b22_2700k.jpg"
+    },
+    {
+      "id": "item-9",
+      "file": "09_ivory_geometric_fringe_rug_tatum.jpg",
+      "label": "IVORY GEOMETRIC FRINGE RUG",
+      "sub": "High-pile ivory shag + knotted fringe",
+      "zone": "Under lower 2/3 of bed on taupe carpet",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\09_ivory_geometric_fringe_rug_tatum.jpg"
+    },
+    {
+      "id": "item-10",
+      "file": "10_cream_linen_cushions_dunelm_cartmel.jpg",
+      "label": "LINEN EURO CUSHIONS (×2)",
+      "sub": "Dunelm Cartmel · Natural oatmeal linen",
+      "zone": "Upright against dark walnut headboard",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\10_cream_linen_cushions_dunelm_cartmel.jpg"
+    },
+    {
+      "id": "item-11",
+      "file": "11_terracotta_lumbar_cushion_dunelm.jpg",
+      "label": "TERRACOTTA LUMBAR PILLOW",
+      "sub": "Dunelm Chenille Spot · Deep rust lumbar",
+      "zone": "Centered in front of linen cushions",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\11_terracotta_lumbar_cushion_dunelm.jpg"
+    },
+    {
+      "id": "item-12",
+      "file": "12_chunky_waffle_throw_dunelm.jpg",
+      "label": "CHUNKY WAFFLE FRINGE THROW",
+      "sub": "Dunelm Oatmeal waffle knit w/ fringe",
+      "zone": "Folded cleanly across foot of bed",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\12_chunky_waffle_throw_dunelm.jpg"
+    },
+    {
+      "id": "item-17",
+      "file": "13_command_mounting_strips_screwfix.jpg",
+      "label": "WALL MOUNTING HARDWARE",
+      "sub": "Command strips & anchors · Hidden",
+      "zone": "Concealed wall mounting hardware",
+      "visible": false,
+      "views": [],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\13_command_mounting_strips_screwfix.jpg"
+    },
+    {
+      "id": "item-18",
+      "file": "14_monstera_80cm_tesco_leaf.jpg",
+      "label": "LARGE MONSTERA (80 CM)",
+      "sub": "Leaf Design Monstera · Woven basket",
+      "zone": "North-West window corner, uplit",
+      "visible": true,
+      "views": [
+        1,
+        3
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\14_monstera_80cm_tesco_leaf.jpg"
+    },
+    {
+      "id": "item-19",
+      "file": "15_tall_snake_plant_70cm_leaf.jpg",
+      "label": "TALL SNAKE PLANT (70 CM)",
+      "sub": "Leaf Zeylanica · Matte black pot",
+      "zone": "Between leaning mirror & East pillar",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\15_tall_snake_plant_70cm_leaf.jpg"
+    },
+    {
+      "id": "item-20",
+      "file": "16_trailing_pothos_alyptus_x3.jpg",
+      "label": "TRAILING GOLDEN POTHOS (×3)",
+      "sub": "alyptus 33\" cascading vines w/ pots",
+      "zone": "Bedside shelf, upper desk & West chest",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\16_trailing_pothos_alyptus_x3.jpg"
+    },
+    {
+      "id": "item-21",
+      "file": "17_trailing_english_ivy_x2.jpg",
+      "label": "TRAILING ENGLISH IVY (×2)",
+      "sub": "Potted cascading dark-green ivy vines",
+      "zone": "Window end of radiator cover oak top",
+      "visible": true,
+      "views": [
+        3
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\17_trailing_english_ivy_x2.jpg"
+    },
+    {
+      "id": "item-22",
+      "file": "18_compact_snake_plant_33cm_white_pot.jpg",
+      "label": "COMPACT SNAKE PLANT (33 CM)",
+      "sub": "Oairse yellow-edged · White ceramic pot",
+      "zone": "Lower staggered oak desk shelf",
+      "visible": true,
+      "views": [
+        2,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\18_compact_snake_plant_33cm_white_pot.jpg"
+    },
+    {
+      "id": "item-23",
+      "file": "19_small_hanging_vine_ikea_fejka.jpg",
+      "label": "SMALL HANGING VINE (9 CM)",
+      "sub": "IKEA FEJKA trailing vine · Black pot",
+      "zone": "Tucked in walnut headboard cubby",
+      "visible": true,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\19_small_hanging_vine_ikea_fejka.jpg"
+    },
+    {
+      "id": "item-24",
+      "file": "20_mini_succulents_4pk_white_pots.jpg",
+      "label": "MINI SUCCULENTS (SET OF 4)",
+      "sub": "4 faux succulents · Square white pots",
+      "zone": "East bay shelf & right corner of desk",
+      "visible": true,
+      "views": [
+        2,
+        5
+      ],
+      "path": "C:\\Users\\robbi\\.gemini\\antigravity\\scratch\\bedroom_renders\\selected_products\\individual\\20_mini_succulents_4pk_white_pots.jpg"
+    }
+  ]
+}
