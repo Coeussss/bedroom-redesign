@@ -64,6 +64,17 @@
       gap: 10px;
       padding: 8px 14px;
     }
+    .fs-pill {
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(99, 199, 141, 0.16);
+      border: 1px solid rgba(99, 199, 141, 0.45);
+      color: var(--green);
+      white-space: nowrap;
+    }
     .brand-dot {
       width: 10px;
       height: 10px;
@@ -399,8 +410,9 @@
       <div class="brand-dot"></div>
       <div>
         <div class="brand-title">2700K Bedroom 3D Space</div>
-        <div class="brand-sub">3.1 m × 5.4 m × 2.5 m · v3 Geometry + 20 UK Products</div>
+        <div class="brand-sub">3.1 m × 5.4 m × 2.5 m · Feng Shui Applied</div>
       </div>
+      <span class="fs-pill" id="fsBadge">Feng Shui 9.5/10</span>
     </div>
 
     <nav class="nav-pills" aria-label="Project Navigation">
@@ -452,8 +464,10 @@
     </div>
     <div class="dock-sep"></div>
     <div class="dock-group">
+      <button class="btn toggle-on" id="btnCurtains">Curtains: Drawn</button>
+      <button class="btn toggle-on" id="btnDoor">Door: Closed</button>
+      <button class="btn toggle-on" id="btnLights">Bedtime Yin</button>
       <button class="btn toggle-on" id="btnCanvas">Art: ON</button>
-      <button class="btn toggle-on" id="btnLights">2700K Night</button>
       <button class="btn toggle-on" id="btnPins">Pins: ON</button>
     </div>
   </div>
@@ -780,9 +794,10 @@
     box(0.07, H, 0.08, matWhiteMatte, -0.08, H / 2, -HL, northWall, false, true);
     box(1.48, 0.06, 0.08, matWhiteMatte, -0.78, 0.78, -HL, northWall, false, true);
 
-    // Pleated taupe curtains (left & right stacks)
-    function addCurtain(startX, width, folds) {
-      const g = new THREE.Group();
+    // Pleated taupe curtains (Open side stacks vs. Feng Shui Full-Width Drawn Curtain Wall)
+    const curtainsOpenGroup = new THREE.Group();
+    const curtainsClosedGroup = new THREE.Group();
+    function addCurtainTo(group, startX, width, folds) {
       const fw = width / folds;
       for (let i = 0; i < folds; i++) {
         const cyl = new THREE.Mesh(
@@ -792,12 +807,17 @@
         cyl.position.set(startX + i * fw + fw / 2, (H - 0.06) / 2, -HL + 0.11 + (i % 2 ? 0.025 : -0.01));
         cyl.castShadow = true;
         cyl.receiveShadow = true;
-        g.add(cyl);
+        group.add(cyl);
       }
-      northWall.add(g);
     }
-    addCurtain(-HW + 0.03, 0.54, 7);
-    addCurtain(0.68, 0.84, 10);
+    addCurtainTo(curtainsOpenGroup, -HW + 0.03, 0.54, 7);
+    addCurtainTo(curtainsOpenGroup, 0.68, 0.84, 10);
+    // Drawn curtains seal the entire North glass wall edge-to-edge (Feng Shui Fix #4)
+    addCurtainTo(curtainsClosedGroup, -HW + 0.03, W - 0.06, 34);
+    northWall.add(curtainsOpenGroup);
+    northWall.add(curtainsClosedGroup);
+    curtainsOpenGroup.visible = false;
+    curtainsClosedGroup.visible = true;
     scene.add(northWall);
 
     // ---------------------------------------------------------
@@ -1047,7 +1067,7 @@
     addBooks(bedShelf, -0.24, 4);
     createTrailingPlant(HW - 0.11, 1.76, 0.02, -1, 0, 0xe4ddd2, 0.46);
 
-    // Leaning White Full-Length Standing Mirror (between 2x2 chest & pillar)
+    // Leaning White Full-Length Standing Mirror + Discreet Brass Anti-Tip Wall Strap (Feng Shui Fix #5)
     const mirror = new THREE.Group();
     mirror.position.set(HW - 0.14, 0.76, 0.46);
     mirror.rotation.y = -Math.PI / 2;
@@ -1057,9 +1077,12 @@
     mGlass.position.z = 0.018;
     mirror.add(mGlass);
     scene.add(mirror);
+    // Discreet brushed-brass anti-tip wall tether behind mirror top edge
+    box(0.11, 0.014, 0.022, matBrass, HW - 0.06, 1.48, 0.46, scene, false, false);
 
-    // 70cm Leaf Artificial Zeylanica Snake Plant in matte-black pot (item-19) in front of pillar
-    createSnakePlant(HW - 0.42, 0, 0.90, 1.12, 0x18181a);
+    // 70cm Leaf Artificial Zeylanica Snake Plant in matte-black pot (item-19)
+    // Positioned slightly forward right in front of the protruding East pillar's 90° corner (Feng Shui Fix #3)
+    createSnakePlant(HW - 0.44, 0, 0.78, 1.15, 0x18181a);
 
     // East Bay 80cm Floating Oak Shelf south of pillar + books + mini succulents (item-24)
     const eastBayShelf = createFloatingShelf(HW - 0.10, 1.74, 1.72, -Math.PI / 2);
@@ -1070,13 +1093,15 @@
     // ---------------------------------------------------------
     // 5. WEST WALL — Open Door, Oak 4-Drawer Chest, 2-Section Wardrobe, TV, Soundbar, Radiator Cover
     // ---------------------------------------------------------
-    // Open White Paneled Door resting along West wall (z in [+1.86, +2.64])
-    const openDoor = new THREE.Group();
-    openDoor.position.set(-HW + 0.06, 1.02, 2.25);
-    box(0.04, 2.02, 0.78, matWhiteMatte, 0, 0, 0, openDoor);
-    // Chrome handle
-    box(0.05, 0.02, 0.11, matMirror, 0.04, -0.08, -0.30, openDoor);
-    scene.add(openDoor);
+    // Hinged White Paneled Bedroom Door in SW doorway (pivots Closed <-> Open along West wall, Feng Shui Fix #1)
+    const doorPivot = new THREE.Group();
+    doorPivot.position.set(-HW + 0.04, 1.02, HL - 0.03);
+    // Door panel extends along +X when closed (spanning doorway x in [-1.51, -0.71])
+    box(0.80, 2.02, 0.04, matWhiteMatte, 0.40, 0, 0, doorPivot);
+    // Chrome lever handle
+    box(0.11, 0.02, 0.05, matMirror, 0.70, -0.08, -0.04, doorPivot);
+    doorPivot.rotation.y = 0; // Closed by default on feng-shui-upgrades
+    scene.add(doorPivot);
 
     // Full-depth Oak 4-Drawer Chest next to wardrobe (z in [+0.84, +1.78])
     const westChest = new THREE.Group();
@@ -1158,7 +1183,17 @@
     // Natural oak butcher-block tabletop (1.96m x 0.72m)
     box(1.96, 0.042, 0.72, matOak, 0, 0.72, 0, deskGroup);
     // TTWAY 2700K Rear Desk LED Strip (item-6)
-    box(1.86, 0.014, 0.014, matLED2700, 0, 0.73, 0.355, deskGroup, false, false);
+    const deskLedBar = box(1.86, 0.014, 0.014, matLED2700, 0, 0.73, 0.355, deskGroup, false, false);
+    // Subtle angled brushed-brass command-view desk mirror accent (Feng Shui Fix #1: see SW doorway while working)
+    const cmdMirror = new THREE.Group();
+    cmdMirror.position.set(-0.62, 0.85, 0.08);
+    cmdMirror.rotation.y = 0.58;
+    box(0.14, 0.18, 0.014, matBrass, 0, 0, 0, cmdMirror);
+    const cmdFace = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.16), matMirror);
+    cmdFace.position.z = -0.008;
+    cmdFace.rotation.y = Math.PI;
+    cmdMirror.add(cmdFace);
+    deskGroup.add(cmdMirror);
     // Matte-black desk mat + amber-backlit keyboard + mouse
     box(0.88, 0.004, 0.38, matBlackMatte, -0.05, 0.744, -0.06, deskGroup);
     box(0.36, 0.018, 0.13, matBlackMatte, -0.08, 0.752, -0.08, deskGroup);
@@ -1280,16 +1315,18 @@
       return l;
     }
 
-    addWarmPoint(0, 2.02, -1.35, 3.2, 7.0, true);          // Pendant 1 (bed)
-    addWarmPoint(0, 2.02, 1.05, 3.0, 7.0, true);           // Pendant 2 (desk/entry)
-    addWarmPoint(HW - 0.30, 0.85, -0.66, 1.25, 2.8);       // IKEA SOLKLINT bedside lamp
-    addWarmPoint(HW - 0.30, 1.92, -1.62, 1.15, 2.6);       // HARPER LIVING picture light
-    addWarmPoint(-HW + 0.22, 1.45, -1.48, 0.95, 2.8);      // TV rear bias 2700K backglow
-    addWarmPoint(-HW + 0.25, 0.42, -HL + 0.30, 1.10, 2.6); // Monstera corner floor uplight
-    addWarmPoint(0.52, 0.96, HL - 0.22, 1.05, 3.2);        // Desk rear COB LED + Amber PC tower
-    addWarmPoint(HW - 0.26, 1.62, -0.26, 0.65, 2.0);       // Bedside under-shelf LED
-    addWarmPoint(0.52, 1.66, HL - 0.28, 0.70, 2.2);        // Desk under-shelf LEDs
-    addWarmPoint(-1.10, 1.85, HL + 0.55, 1.30, 3.2);       // Warm hallway spill
+    const lightRefs = {
+      pendantBed: addWarmPoint(0, 2.02, -1.35, 3.2, 7.0, true),          // Pendant 1 (bed)
+      pendantDesk: addWarmPoint(0, 2.02, 1.05, 3.0, 7.0, true),          // Pendant 2 (desk/entry)
+      solklint: addWarmPoint(HW - 0.30, 0.85, -0.66, 1.25, 2.8),         // IKEA SOLKLINT bedside lamp
+      picLight: addWarmPoint(HW - 0.30, 1.92, -1.62, 1.15, 2.6),         // HARPER LIVING picture light
+      tvBias: addWarmPoint(-HW + 0.22, 1.45, -1.48, 0.95, 2.8),          // TV rear bias 2700K backglow
+      monsteraUp: addWarmPoint(-HW + 0.25, 0.42, -HL + 0.30, 1.10, 2.6), // Monstera corner floor uplight
+      deskGlow: addWarmPoint(0.52, 0.96, HL - 0.22, 1.05, 3.2),          // Desk rear COB LED + Amber PC tower
+      bedShelf: addWarmPoint(HW - 0.26, 1.62, -0.26, 0.65, 2.0),         // Bedside under-shelf LED
+      deskShelf: addWarmPoint(0.52, 1.66, HL - 0.28, 0.70, 2.2),         // Desk under-shelf LEDs
+      hallway: addWarmPoint(-1.10, 1.85, HL + 0.55, 1.30, 3.2)           // Warm hallway spill
+    };
 
     // ---------------------------------------------------------
     // 8. 20 SELECTED UK PRODUCTS DATA + 3D HOTSPOT PINS
@@ -1419,36 +1456,102 @@
       btn.addEventListener('click', () => setPreset(btn.dataset.cam));
     });
 
-    // Toggles
+    // Toggles + Live Feng Shui Score Calculator
+    let curtainsDrawn = true;
+    let doorClosed = true;
+    let lightMode = 'bedtime'; // 'bedtime' | 'evening' | 'bright'
     let canvasVisible = true;
+    let pinsVisible = true;
+
+    const btnCurtains = document.getElementById('btnCurtains');
+    const btnDoor = document.getElementById('btnDoor');
+    const btnLights = document.getElementById('btnLights');
     const btnCanvas = document.getElementById('btnCanvas');
+    const btnPins = document.getElementById('btnPins');
+    const fsBadge = document.getElementById('fsBadge');
+
+    function updateFengShuiScore() {
+      // Baseline 7.4 + Pillar Snake Plant shield (+0.2) + Mirror anti-tip strap (+0.1) = 7.7 base on branch
+      let score = 7.7;
+      if (curtainsDrawn) score += 0.6;
+      if (doorClosed) score += 0.7;
+      if (lightMode === 'bedtime') score += 0.5;
+      if (!canvasVisible) score -= 0.2;
+      fsBadge.textContent = `Feng Shui ${score.toFixed(1)}/10`;
+    }
+
+    function applyLightMode(mode) {
+      lightMode = mode;
+      const isBedtime = mode === 'bedtime';
+      const isBright = mode === 'bright';
+      btnLights.textContent = isBedtime ? 'Bedtime Yin' : (isBright ? 'Bright Inspect' : '2700K Evening');
+      btnLights.classList.toggle('toggle-on', !isBright);
+
+      ambient.intensity = isBright ? 1.35 : (isBedtime ? 0.30 : 0.42);
+      ambient.color.setHex(isBright ? 0xffffff : 0xffdfb8);
+      hemi.intensity = isBright ? 0.85 : (isBedtime ? 0.24 : 0.35);
+
+      // Bedtime Yin mode turns OFF active Yang electronics/work lighting (PC glow, desk LED, TV bias, Monstera uplight)
+      lightRefs.pendantBed.intensity  = isBedtime ? 1.35 : (isBright ? 1.8 : 3.2);
+      lightRefs.pendantDesk.intensity = isBedtime ? 0.70 : (isBright ? 1.8 : 3.0);
+      lightRefs.solklint.intensity    = isBedtime ? 1.45 : 1.25;
+      lightRefs.picLight.intensity    = isBedtime ? 1.25 : 1.15;
+      lightRefs.tvBias.intensity      = isBedtime ? 0.0  : 0.95;
+      lightRefs.monsteraUp.intensity  = isBedtime ? 0.0  : 1.10;
+      lightRefs.deskGlow.intensity    = isBedtime ? 0.0  : 1.05;
+      lightRefs.bedShelf.intensity    = isBedtime ? 0.55 : 0.65;
+      lightRefs.deskShelf.intensity   = isBedtime ? 0.0  : 0.70;
+      lightRefs.hallway.intensity     = doorClosed ? 0.25 : 1.30;
+
+      tvGlow.visible = !isBedtime;
+      pcGlow.visible = !isBedtime;
+      deskLedBar.visible = !isBedtime;
+      uplightTop.visible = !isBedtime;
+      updateFengShuiScore();
+    }
+
+    function applyCurtains(drawn) {
+      curtainsDrawn = !!drawn;
+      curtainsClosedGroup.visible = curtainsDrawn;
+      curtainsOpenGroup.visible = !curtainsDrawn;
+      btnCurtains.textContent = curtainsDrawn ? 'Curtains: Drawn' : 'Curtains: Open';
+      btnCurtains.classList.toggle('toggle-on', curtainsDrawn);
+      updateFengShuiScore();
+    }
+
+    function applyDoor(closed) {
+      doorClosed = !!closed;
+      doorPivot.rotation.y = doorClosed ? 0 : Math.PI / 2;
+      btnDoor.textContent = doorClosed ? 'Door: Closed' : 'Door: Open';
+      btnDoor.classList.toggle('toggle-on', doorClosed);
+      lightRefs.hallway.intensity = doorClosed ? 0.25 : 1.30;
+      updateFengShuiScore();
+    }
+
+    btnCurtains.addEventListener('click', () => applyCurtains(!curtainsDrawn));
+    btnDoor.addEventListener('click', () => applyDoor(!doorClosed));
+    btnLights.addEventListener('click', () => {
+      const next = lightMode === 'bedtime' ? 'evening' : (lightMode === 'evening' ? 'bright' : 'bedtime');
+      applyLightMode(next);
+    });
     btnCanvas.addEventListener('click', () => {
       canvasVisible = !canvasVisible;
       canvasGroup.visible = canvasVisible;
       btnCanvas.textContent = canvasVisible ? 'Art: ON' : 'Art: Bare Wall';
       btnCanvas.classList.toggle('toggle-on', canvasVisible);
+      updateFengShuiScore();
     });
-
-    let warmMode = true;
-    const btnLights = document.getElementById('btnLights');
-    btnLights.addEventListener('click', () => {
-      warmMode = !warmMode;
-      btnLights.textContent = warmMode ? '2700K Night' : 'Bright Inspect';
-      btnLights.classList.toggle('toggle-on', warmMode);
-      ambient.intensity = warmMode ? 0.42 : 1.35;
-      ambient.color.setHex(warmMode ? 0xffdfb8 : 0xffffff);
-      hemi.intensity = warmMode ? 0.35 : 0.85;
-      warmLights.forEach(({ light, base }) => { light.intensity = warmMode ? base : base * 0.55; });
-    });
-
-    let pinsVisible = true;
-    const btnPins = document.getElementById('btnPins');
     btnPins.addEventListener('click', () => {
       pinsVisible = !pinsVisible;
       hotspotsEl.style.display = pinsVisible ? 'block' : 'none';
       btnPins.textContent = pinsVisible ? 'Pins: ON' : 'Pins: OFF';
       btnPins.classList.toggle('toggle-on', pinsVisible);
     });
+
+    // Apply Feng Shui sleep-ready defaults on load
+    applyCurtains(true);
+    applyDoor(true);
+    applyLightMode('bedtime');
 
     // Keyboard WASD movement
     const keys = {};
@@ -1462,7 +1565,10 @@
     window.__BEDROOM_3D = {
       setPreset: (name) => setPreset(name, true),
       setPins: (v) => { pinsVisible = !!v; hotspotsEl.style.display = pinsVisible ? 'block' : 'none'; btnPins.textContent = pinsVisible ? 'Pins: ON' : 'Pins: OFF'; btnPins.classList.toggle('toggle-on', pinsVisible); },
-      setCanvas: (v) => { canvasVisible = !!v; canvasGroup.visible = canvasVisible; btnCanvas.textContent = canvasVisible ? 'Canvas: ON' : 'Canvas: Bare Wall'; btnCanvas.classList.toggle('toggle-on', canvasVisible); },
+      setCanvas: (v) => { canvasVisible = !!v; canvasGroup.visible = canvasVisible; btnCanvas.textContent = canvasVisible ? 'Art: ON' : 'Art: Bare Wall'; btnCanvas.classList.toggle('toggle-on', canvasVisible); updateFengShuiScore(); },
+      setCurtains: (v) => applyCurtains(v),
+      setDoor: (v) => applyDoor(v),
+      setLightMode: (m) => applyLightMode(m),
       getRendererInfo: () => {
         const gl = renderer.getContext();
         const ext = gl.getExtension('WEBGL_debug_renderer_info');

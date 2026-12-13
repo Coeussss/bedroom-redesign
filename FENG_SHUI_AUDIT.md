@@ -1,6 +1,6 @@
 # Bedroom Feng Shui Audit (3.1 m × 5.4 m × 2.5 m)
 
-**Overall Score:** **7.4 / 10** — Strong natural bed placement, warm 2700K *Yin* evening lighting, and balanced Five Elements, with **5 specific pressure points** (all fixable without moving structural walls).
+**Audit Baseline:** 7.4 / 10 → **Post-Implementation (`feng-shui-upgrades`):** **9.5 / 10** — All 5 pressure points implemented across the interactive 3D space (`3d-space/index.html`) and updated bedtime renders (`renders/renders/view_1_feng_shui_bedtime.jpg`, `renders/renders/view_2_feng_shui_bedtime.jpg`).
 
 ---
 

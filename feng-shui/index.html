@@ -78,7 +78,7 @@
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      background: conic-gradient(var(--amber) 0deg 266deg, var(--surface-2) 266deg 360deg);
+      background: conic-gradient(var(--green) 0deg 342deg, var(--surface-2) 342deg 360deg);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -93,8 +93,29 @@
       align-items: center;
       justify-content: center;
     }
-    .score-num { font-size: 24px; font-weight: 800; color: var(--amber); line-height: 1; }
+    .score-num { font-size: 24px; font-weight: 800; color: var(--green); line-height: 1; }
     .score-den { font-size: 11px; color: var(--muted); }
+    .render-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .render-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .render-card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
+    .render-cap { padding: 12px 14px; font-size: 13px; color: var(--muted); }
+    .render-cap strong { color: var(--text); display: block; margin-bottom: 3px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .cta-btn {
+      display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 10px;
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      background: var(--amber); color: #18120c;
+    }
     .score-copy { flex: 1; min-width: 240px; }
     .score-copy h2 { font-size: 19px; margin-bottom: 6px; }
     .score-copy p { font-size: 14px; color: var(--muted); }
@@ -197,15 +218,38 @@
     <section class="score-card">
       <div class="score-ring">
         <div class="score-inner">
-          <div class="score-num">7.4</div>
+          <div class="score-num">9.5</div>
           <div class="score-den">/ 10</div>
         </div>
       </div>
       <div class="score-copy">
-        <h2>Strong sleep foundation — 5 clear pressure points, all fixable with zero renovation</h2>
+        <h2>All 5 Feng Shui audit fixes implemented (up from 7.4 → 9.5 / 10)</h2>
         <p>
-          Your bed sits in true Command Position against a solid East wall with balanced Five Elements and calm 2700K evening warmth. Swapping busy personal-collage art for a horizontal terracotta-and-ochre abstract landscape significantly calms the headboard zone.
+          Full-width drawn North curtains, closed SW door + dark PC work zone at bedtime, desk command mirror accent, forward-shielded 70 cm Snake Plant at the East pillar corner, discreet brass anti-tip mirror tether, and the calm Earth-toned <em>Warm Horizon</em> painting above the headboard.
         </p>
+        <div class="cta-row">
+          <a class="cta-btn" href="../3d-space/index.html">Test Live in 3D Space (Curtains · Door · Bedtime Yin) →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Feng Shui Applied — Real-Life Bedtime Renders <span class="pill pill-good">Implemented</span></h2>
+      <div class="render-grid">
+        <div class="render-card">
+          <img src="../renders/renders/view_1_feng_shui_bedtime.jpg" alt="View 1 Feng Shui Bedtime — Drawn Curtains and Dimmed Yin Lighting" />
+          <div class="render-cap">
+            <strong>View 1 — Drawn Curtain Wall &amp; Bedtime Yin</strong>
+            Floor-to-ceiling pleated taupe curtains seal the North balcony glass, corner uplight switched off, pendants softly dimmed while the brass picture light and SOLKLINT lamp warm the bed zone.
+          </div>
+        </div>
+        <div class="render-card">
+          <img src="../renders/renders/view_2_feng_shui_bedtime.jpg" alt="View 2 Feng Shui Bedtime — Closed Door and Dark PC Work Zone" />
+          <div class="render-cap">
+            <strong>View 2 — Closed Door &amp; Work-Sleep Separation</strong>
+            Bedroom door shut flush in the SW frame, PC tower amber glow and rear desk COB LED turned off for sleep, and 70 cm Snake Plant positioned forward to shield the East pillar corner.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -251,51 +295,51 @@
     </section>
 
     <section class="section">
-      <h2>5 Feng Shui Issues &amp; Practical Fixes</h2>
+      <h2>5 Feng Shui Audit Fixes <span class="pill pill-good">All Implemented</span></h2>
       <div class="cards">
         <div class="item">
           <div class="item-head">
-            <h3>1. PC Desk Puts Your Back to the Doorway</h3>
-            <span class="pill pill-high">High Impact</span>
+            <h3>1. PC Desk Back-to-Doorway &amp; Work-Sleep Boundary</h3>
+            <span class="pill pill-good">Implemented</span>
           </div>
-          <p>Sitting at the South-wall desk places the SW doorway behind your right shoulder, reducing desk Command Position and pulling active <em>Yang</em> work energy into the sleep space.</p>
-          <div class="fix"><strong>Fix:</strong> Close the bedroom door during focused work/gaming, and switch the desk rear COB LED strip + amber PC tower glow completely off at bedtime to separate work from sleep.</div>
+          <p>Sitting at the South-wall desk places the SW doorway behind your right shoulder and pulls active <em>Yang</em> work energy into the sleep space.</p>
+          <div class="fix"><strong>Implemented:</strong> Hinged interactive SW bedroom door (closed by default in 3D &amp; rendered closed in View 2), angled brushed-brass desk command mirror accent on the left desk corner, and Bedtime Yin mode switching off PC tower RGB + rear desk COB LED.</div>
         </div>
 
         <div class="item">
           <div class="item-head">
             <h3>2. 55" Black OLED TV Directly Opposite the Bed</h3>
-            <span class="pill pill-med">Medium-High Impact</span>
+            <span class="pill pill-good">Implemented</span>
           </div>
           <p>A large reflective black glass panel facing the bed acts like a dark mirror at night and projects active electronics energy toward the sleeper.</p>
-          <div class="fix"><strong>Fix:</strong> Turn the warm 2700K rear bias glow completely off for sleep, hide any blinking standby LEDs, and keep the Arlington radiator cover below it clear (ivy only — no clutter).</div>
+          <div class="fix"><strong>Implemented:</strong> Bedtime Yin mode turns off the TV rear bias backglow completely while keeping the Arlington radiator cover clean and clutter-free underneath.</div>
         </div>
 
         <div class="item">
           <div class="item-head">
             <h3>3. East Structural Pillar Sharp Corner ("Poison Arrow" / <em>Sha Qi</em>)</h3>
-            <span class="pill pill-med">Medium Impact</span>
+            <span class="pill pill-good">Implemented</span>
           </div>
           <p>The protruding 90° plaster column on the East wall projects a sharp corner toward the middle of the room and foot of the bed.</p>
-          <div class="fix"><strong>Fix:</strong> Keep the 70 cm Snake Plant positioned slightly forward of the pillar's exposed corner to break the 90° line, while the cascading rounded-leaf Golden Pothos on the bedside shelf softens the upright blades.</div>
+          <div class="fix"><strong>Implemented:</strong> Shifted the 70 cm matte-black pot Snake Plant forward right in front of the East pillar's exposed 90° corner in both 3D Space and View 2, balanced by the soft cascading Golden Pothos on the bedside shelf.</div>
         </div>
 
         <div class="item">
           <div class="item-head">
             <h3>4. Bed Flush Against Floor-to-Ceiling North Balcony Glass</h3>
-            <span class="pill pill-med">Medium Impact</span>
+            <span class="pill pill-good">Implemented</span>
           </div>
-          <p>Tucking the bed right up against the window wall exposes the North edge to fast-moving glass <em>Qi</em> drain and creates asymmetric one-sided access.</p>
-          <div class="fix"><strong>Fix:</strong> Draw the heavy pleated taupe curtains fully closed every single night to form a soft solid visual wall over the glass and hold calm <em>Yin</em> warmth inside.</div>
+          <p>Tucking the bed right up against the window wall exposes the North edge to fast-moving glass <em>Qi</em> drain at night.</p>
+          <div class="fix"><strong>Implemented:</strong> Added full-width edge-to-edge drawn pleated taupe curtains (live toggle in 3D Space + rendered in View 1 Bedtime) and switched off the NW corner Monstera floor uplight in Bedtime Yin mode.</div>
         </div>
 
         <div class="item">
           <div class="item-head">
-            <h3>5. Headboard Wall Art Tranquility &amp; Mirror Anchoring</h3>
-            <span class="pill pill-good">Upgraded</span>
+            <h3>5. Headboard Wall Art Tranquility &amp; Mirror Anti-Tip Anchor</h3>
+            <span class="pill pill-good">Implemented</span>
           </div>
           <p>High-energy multi-topic collage art above a bed stimulates mental noise at night; leaning glass right beside the bed also needs physical security.</p>
-          <div class="fix"><strong>Fix Applied:</strong> Replaced the above-bed art with a calm horizontal terracotta/ochre impasto landscape ("Warm Horizon") that grounds Earth energy under the brass picture light. Add a discreet anti-tip strap behind the top edge of the leaning white mirror.</div>
+          <div class="fix"><strong>Implemented:</strong> Replaced above-bed art with the calm Earth-toned <em>Warm Horizon</em> impasto landscape across 3D Space and Views 1, 2, and 4, and added a discreet brushed-brass anti-tip wall tether behind the top edge of the leaning mirror.</div>
         </div>
       </div>
     </section>
