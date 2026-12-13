@@ -1,0 +1,1506 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "room_w",
+        "expression": "2810 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "room_l",
+        "expression": "4870 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "room_h",
+        "expression": "2500 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ext_wall_t",
+        "expression": "200 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "int_wall_t",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "win_left",
+        "expression": "365 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "win_w",
+        "expression": "2165 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "door_w",
+        "expression": "815 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bed_w",
+        "expression": "1400 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bed_l",
+        "expression": "1960 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "desk_w",
+        "expression": "1920 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "desk_d",
+        "expression": "700 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "desk_h",
+        "expression": "742 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_l",
+        "expression": "800 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_d",
+        "expression": "190 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_t",
+        "expression": "40 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "art_w",
+        "expression": "980 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "art_h",
+        "expression": "735 mm"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "-ext_wall_t",
+          "-int_wall_t",
+          -100
+        ],
+        "length": "room_w + 2*ext_wall_t",
+        "width": "room_l + ext_wall_t + int_wall_t",
+        "height": 100,
+        "operation": "new",
+        "body_name": "Floor_Carpet",
+        "name": "Box_Floor_Carpet"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w",
+          "-int_wall_t",
+          0
+        ],
+        "length": "ext_wall_t",
+        "width": "room_l + ext_wall_t + int_wall_t",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "East_Wall",
+        "name": "Box_East_Wall"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "-ext_wall_t",
+          1350,
+          0
+        ],
+        "length": "ext_wall_t",
+        "width": "room_l + ext_wall_t - 1350",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "West_Wall_Upper",
+        "name": "Box_West_Wall_Upper"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "-int_wall_t",
+          "-int_wall_t",
+          0
+        ],
+        "length": "int_wall_t",
+        "width": "1350 + int_wall_t",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "West_Wall_Lower",
+        "name": "Box_West_Wall_Lower"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "door_w",
+          "-int_wall_t",
+          0
+        ],
+        "length": "room_w - door_w",
+        "width": "int_wall_t",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "South_Wall_DeskSide",
+        "name": "Box_South_Wall_DeskSide"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          "-int_wall_t",
+          2050
+        ],
+        "length": "door_w",
+        "width": "int_wall_t",
+        "height": "room_h - 2050",
+        "operation": "new",
+        "body_name": "South_Wall_DoorLintel",
+        "name": "Box_South_Wall_DoorLintel"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          "room_l",
+          0
+        ],
+        "length": "win_left",
+        "width": "ext_wall_t",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "North_Wall_ReturnW",
+        "name": "Box_North_Wall_ReturnW"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + win_w",
+          "room_l",
+          0
+        ],
+        "length": "room_w - win_left - win_w",
+        "width": "ext_wall_t",
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "North_Wall_ReturnE",
+        "name": "Box_North_Wall_ReturnE"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left",
+          "room_l",
+          0
+        ],
+        "length": "win_w",
+        "width": "ext_wall_t",
+        "height": 80,
+        "operation": "new",
+        "body_name": "North_Window_Sill",
+        "name": "Box_North_Window_Sill"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left",
+          "room_l",
+          "room_h - 100"
+        ],
+        "length": "win_w",
+        "width": "ext_wall_t",
+        "height": 100,
+        "operation": "new",
+        "body_name": "North_Window_Header",
+        "name": "Box_North_Window_Header"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left",
+          "room_l",
+          80
+        ],
+        "length": 70,
+        "width": "ext_wall_t",
+        "height": "room_h - 180",
+        "operation": "new",
+        "body_name": "North_Window_JambW",
+        "name": "Box_North_Window_JambW"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + win_w - 70",
+          "room_l",
+          80
+        ],
+        "length": 70,
+        "width": "ext_wall_t",
+        "height": "room_h - 180",
+        "operation": "new",
+        "body_name": "North_Window_JambE",
+        "name": "Box_North_Window_JambE"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + 1060",
+          "room_l",
+          80
+        ],
+        "length": 70,
+        "width": "ext_wall_t",
+        "height": "room_h - 180",
+        "operation": "new",
+        "body_name": "North_Window_Mullion",
+        "name": "Box_North_Window_Mullion"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + 70",
+          "room_l",
+          760
+        ],
+        "length": 990,
+        "width": "ext_wall_t",
+        "height": 60,
+        "operation": "new",
+        "body_name": "North_Window_TransomW",
+        "name": "Box_North_Window_TransomW"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + 70",
+          "room_l + 90",
+          80
+        ],
+        "length": 990,
+        "width": 20,
+        "height": 680,
+        "operation": "new",
+        "body_name": "North_Glass_West_Lower",
+        "name": "Box_North_Glass_West_Lower"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + 70",
+          "room_l + 90",
+          820
+        ],
+        "length": 990,
+        "width": 20,
+        "height": "room_h - 920",
+        "operation": "new",
+        "body_name": "North_Glass_West_Upper",
+        "name": "Box_North_Glass_West_Upper"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "win_left + 1130",
+          "room_l + 90",
+          80
+        ],
+        "length": "win_w - 1200",
+        "width": 20,
+        "height": "room_h - 180",
+        "operation": "new",
+        "body_name": "North_Glass_East",
+        "name": "Box_North_Glass_East"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 300",
+          1360,
+          0
+        ],
+        "length": 300,
+        "width": 400,
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "East_Structural_Pillar",
+        "name": "Box_East_Structural_Pillar"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          15,
+          "room_l - 105",
+          10
+        ],
+        "length": 430,
+        "width": 95,
+        "height": "room_h - 30",
+        "operation": "new",
+        "body_name": "North_Curtain_Left",
+        "name": "Box_North_Curtain_Left"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 495",
+          "room_l - 105",
+          10
+        ],
+        "length": 480,
+        "width": 95,
+        "height": "room_h - 30",
+        "operation": "new",
+        "body_name": "North_Curtain_Right",
+        "name": "Box_North_Curtain_Right"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 160",
+          3320,
+          0
+        ],
+        "length": 160,
+        "width": 1440,
+        "height": 1140,
+        "operation": "new",
+        "body_name": "Walnut_Headboard",
+        "name": "Box_Walnut_Headboard"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 160",
+          3380,
+          830
+        ],
+        "length": 115,
+        "width": 1320,
+        "height": 240,
+        "operation": "cut",
+        "targets": [
+          "Walnut_Headboard"
+        ],
+        "name": "Cut_Headboard_Cubby"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - bed_l",
+          3340,
+          0
+        ],
+        "length": "bed_l - 160",
+        "width": "bed_w",
+        "height": 280,
+        "operation": "new",
+        "body_name": "Bed_Base_Walnut",
+        "name": "Box_Bed_Base_Walnut"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - bed_l + 20",
+          3360,
+          280
+        ],
+        "length": "bed_l - 180",
+        "width": "bed_w - 40",
+        "height": 260,
+        "operation": "new",
+        "body_name": "Mattress_Charcoal_Duvet",
+        "name": "Box_Mattress_Charcoal_Duvet"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - bed_l + 20",
+          3355,
+          540
+        ],
+        "length": 540,
+        "width": "bed_w - 30",
+        "height": 24,
+        "operation": "new",
+        "body_name": "Waffle_Throw_Oatmeal",
+        "name": "Box_Waffle_Throw_Oatmeal"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 460",
+          4120,
+          540
+        ],
+        "length": 160,
+        "width": 440,
+        "height": 330,
+        "operation": "new",
+        "body_name": "Pillow_Cream_North",
+        "name": "Box_Pillow_Cream_North"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 460",
+          3520,
+          540
+        ],
+        "length": 160,
+        "width": 440,
+        "height": 330,
+        "operation": "new",
+        "body_name": "Pillow_Cream_South",
+        "name": "Box_Pillow_Cream_South"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 620",
+          3800,
+          540
+        ],
+        "length": 130,
+        "width": 480,
+        "height": 220,
+        "operation": "new",
+        "body_name": "Pillow_Terracotta_Lumbar",
+        "name": "Box_Pillow_Terracotta_Lumbar"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 38",
+          3550,
+          1210
+        ],
+        "length": 38,
+        "width": "art_w",
+        "height": "art_h",
+        "operation": "new",
+        "body_name": "Warm_Horizon_Art_Frame",
+        "name": "Box_Warm_Horizon_Art_Frame"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 165",
+          3800,
+          2040
+        ],
+        "length": 165,
+        "width": 480,
+        "height": 26,
+        "operation": "new",
+        "body_name": "Picture_Light_Brass",
+        "name": "Box_Picture_Light_Brass"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          860,
+          2280,
+          0
+        ],
+        "length": 1460,
+        "width": 1020,
+        "height": 16,
+        "operation": "new",
+        "body_name": "Rug_Ivory_Geometric",
+        "name": "Box_Rug_Ivory_Geometric"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 450",
+          2280,
+          0
+        ],
+        "length": 450,
+        "width": 1000,
+        "height": 540,
+        "operation": "new",
+        "body_name": "Bedside_Chest_2x2_Oak",
+        "name": "Box_Bedside_Chest_2x2_Oak"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w - 225",
+          3120,
+          540
+        ],
+        "radius": 62,
+        "height": 90,
+        "operation": "new",
+        "body_name": "IKEA_SOLKLINT_Base",
+        "name": "Cyl_IKEA_SOLKLINT_Base"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w - 225",
+          3120,
+          630
+        ],
+        "radius": 90,
+        "height": 175,
+        "operation": "new",
+        "body_name": "IKEA_SOLKLINT_Globe",
+        "name": "Cyl_IKEA_SOLKLINT_Globe"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 370",
+          2360,
+          540
+        ],
+        "length": 280,
+        "width": 320,
+        "height": 65,
+        "operation": "new",
+        "body_name": "Bedside_Folded_Throw",
+        "name": "Box_Bedside_Folded_Throw"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - shelf_d",
+          2380,
+          1740
+        ],
+        "length": "shelf_d",
+        "width": "shelf_l",
+        "height": "shelf_t",
+        "operation": "new",
+        "body_name": "Bedside_Shelf_Oak",
+        "name": "Box_Bedside_Shelf_Oak"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 140",
+          1800,
+          0
+        ],
+        "length": 42,
+        "width": 450,
+        "height": 1540,
+        "operation": "new",
+        "body_name": "Leaning_Mirror_White",
+        "name": "Box_Leaning_Mirror_White"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 98",
+          2010,
+          1480
+        ],
+        "length": 98,
+        "width": 30,
+        "height": 14,
+        "operation": "new",
+        "body_name": "Mirror_AntiTip_Strap_Brass",
+        "name": "Box_Mirror_AntiTip_Strap_Brass"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w - 430",
+          1720,
+          0
+        ],
+        "radius": 105,
+        "height": 210,
+        "operation": "new",
+        "body_name": "Snake_Plant_Pot_70cm",
+        "name": "Cyl_Snake_Plant_Pot_70cm"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w - 430",
+          1720,
+          210
+        ],
+        "radius": 88,
+        "height": 490,
+        "operation": "new",
+        "body_name": "Snake_Plant_Foliage",
+        "name": "Cyl_Snake_Plant_Foliage"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - shelf_d",
+          520,
+          1740
+        ],
+        "length": "shelf_d",
+        "width": "shelf_l",
+        "height": "shelf_t",
+        "operation": "new",
+        "body_name": "East_Bay_Shelf_Oak",
+        "name": "Box_East_Bay_Shelf_Oak"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          26,
+          -48,
+          2
+        ],
+        "length": 762,
+        "width": 44,
+        "height": 2040,
+        "operation": "new",
+        "body_name": "Bedroom_Door_Closed",
+        "name": "Box_Bedroom_Door_Closed"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          860,
+          0
+        ],
+        "length": 450,
+        "width": 920,
+        "height": 840,
+        "operation": "new",
+        "body_name": "West_Oak_Chest_4Drawer",
+        "name": "Box_West_Oak_Chest_4Drawer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          225,
+          1420,
+          840
+        ],
+        "radius": 68,
+        "height": 120,
+        "operation": "new",
+        "body_name": "West_Chest_Pothos_Pot",
+        "name": "Cyl_West_Chest_Pothos_Pot"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          1840,
+          0
+        ],
+        "length": 560,
+        "width": 1200,
+        "height": 2120,
+        "operation": "new",
+        "body_name": "Wardrobe_2Section_Carcass",
+        "name": "Box_Wardrobe_2Section_Carcass"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          560,
+          1850,
+          10
+        ],
+        "length": 22,
+        "width": 580,
+        "height": 2100,
+        "operation": "new",
+        "body_name": "Wardrobe_Section1_Front",
+        "name": "Box_Wardrobe_Section1_Front"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          560,
+          2450,
+          10
+        ],
+        "length": 22,
+        "width": 580,
+        "height": 2100,
+        "operation": "new",
+        "body_name": "Wardrobe_Section2_Front",
+        "name": "Box_Wardrobe_Section2_Front"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          3220,
+          0
+        ],
+        "length": 200,
+        "width": 1120,
+        "height": 800,
+        "operation": "new",
+        "body_name": "Arlington_Radiator_Cover_Body",
+        "name": "Box_Arlington_Radiator_Cover_Body"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          3190,
+          800
+        ],
+        "length": 230,
+        "width": 1180,
+        "height": 35,
+        "operation": "new",
+        "body_name": "Arlington_Radiator_Cover_OakTop",
+        "name": "Box_Arlington_Radiator_Cover_OakTop"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          115,
+          4220,
+          835
+        ],
+        "radius": 65,
+        "height": 120,
+        "operation": "new",
+        "body_name": "Radiator_Ivy_Pot",
+        "name": "Cyl_Radiator_Ivy_Pot"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          0,
+          3340,
+          980
+        ],
+        "length": 80,
+        "width": 880,
+        "height": 65,
+        "operation": "new",
+        "body_name": "Soundbar_Black",
+        "name": "Box_Soundbar_Black"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          20,
+          3165,
+          1100
+        ],
+        "length": 40,
+        "width": 1230,
+        "height": 700,
+        "operation": "new",
+        "body_name": "OLED_TV_55",
+        "name": "Box_OLED_TV_55"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          260,
+          4520,
+          0
+        ],
+        "radius": 145,
+        "height": 240,
+        "operation": "new",
+        "body_name": "Monstera_Basket_NW",
+        "name": "Cyl_Monstera_Basket_NW"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          260,
+          4520,
+          240
+        ],
+        "radius": 200,
+        "height": 560,
+        "operation": "new",
+        "body_name": "Monstera_Foliage_NW",
+        "name": "Cyl_Monstera_Foliage_NW"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          75,
+          4710,
+          0
+        ],
+        "radius": 45,
+        "height": 150,
+        "operation": "new",
+        "body_name": "Floor_Uplight_GU10",
+        "name": "Cyl_Floor_Uplight_GU10"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          885,
+          40,
+          0
+        ],
+        "length": 360,
+        "width": 620,
+        "height": 700,
+        "operation": "new",
+        "body_name": "ALEX_Drawers_West",
+        "name": "Box_ALEX_Drawers_West"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 395",
+          40,
+          0
+        ],
+        "length": 360,
+        "width": 620,
+        "height": 700,
+        "operation": "new",
+        "body_name": "ALEX_Drawers_East",
+        "name": "Box_ALEX_Drawers_East"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - desk_w - 20",
+          0,
+          700
+        ],
+        "length": "desk_w",
+        "width": "desk_d",
+        "height": 42,
+        "operation": "new",
+        "body_name": "PC_Desk_Oak_Top",
+        "name": "Box_PC_Desk_Oak_Top"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "room_w - 280",
+          140,
+          "desk_h"
+        ],
+        "length": 230,
+        "width": 450,
+        "height": 460,
+        "operation": "new",
+        "body_name": "PC_Tower_White",
+        "name": "Box_PC_Tower_White"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1440,
+          160,
+          840
+        ],
+        "length": 800,
+        "width": 35,
+        "height": 360,
+        "operation": "new",
+        "body_name": "Monitor_Lower_Ultrawide",
+        "name": "Box_Monitor_Lower_Ultrawide"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1560,
+          160,
+          1230
+        ],
+        "length": 560,
+        "width": 30,
+        "height": 300,
+        "operation": "new",
+        "body_name": "Monitor_Upper_27in",
+        "name": "Box_Monitor_Upper_27in"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1160,
+          220,
+          "desk_h"
+        ],
+        "length": 140,
+        "width": 18,
+        "height": 180,
+        "operation": "new",
+        "body_name": "Desk_Command_Mirror_Brass",
+        "name": "Box_Desk_Command_Mirror_Brass"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          1800,
+          970,
+          0
+        ],
+        "radius": 250,
+        "height": 70,
+        "operation": "new",
+        "body_name": "Secretlab_Chair_Base",
+        "name": "Cyl_Secretlab_Chair_Base"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          1800,
+          970,
+          70
+        ],
+        "radius": 32,
+        "height": 350,
+        "operation": "new",
+        "body_name": "Secretlab_Chair_Stem",
+        "name": "Cyl_Secretlab_Chair_Stem"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1560,
+          740,
+          420
+        ],
+        "length": 480,
+        "width": 470,
+        "height": 80,
+        "operation": "new",
+        "body_name": "Secretlab_Chair_Seat",
+        "name": "Box_Secretlab_Chair_Seat"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1570,
+          1130,
+          500
+        ],
+        "length": 460,
+        "width": 90,
+        "height": 760,
+        "operation": "new",
+        "body_name": "Secretlab_Chair_Back",
+        "name": "Box_Secretlab_Chair_Back"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1820,
+          0,
+          1920
+        ],
+        "length": "shelf_l",
+        "width": "shelf_d",
+        "height": "shelf_t",
+        "operation": "new",
+        "body_name": "Desk_Shelf_Upper_Oak",
+        "name": "Box_Desk_Shelf_Upper_Oak"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          1120,
+          0,
+          1620
+        ],
+        "length": "shelf_l",
+        "width": "shelf_d",
+        "height": "shelf_t",
+        "operation": "new",
+        "body_name": "Desk_Shelf_Lower_Oak",
+        "name": "Box_Desk_Shelf_Lower_Oak"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w / 2",
+          3650,
+          2050
+        ],
+        "radius": 205,
+        "height": 220,
+        "operation": "new",
+        "body_name": "Pendant_Bed_Drum",
+        "name": "Cyl_Pendant_Bed_Drum"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w / 2",
+          1450,
+          2050
+        ],
+        "radius": 205,
+        "height": 220,
+        "operation": "new",
+        "body_name": "Pendant_Desk_Drum",
+        "name": "Cyl_Pendant_Desk_Drum"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Floor_Carpet"
+        ],
+        "color": "#7a7067"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "East_Wall",
+          "West_Wall_Upper",
+          "West_Wall_Lower",
+          "South_Wall_DeskSide",
+          "South_Wall_DoorLintel",
+          "North_Wall_ReturnW",
+          "North_Wall_ReturnE",
+          "East_Structural_Pillar"
+        ],
+        "color": "#eee8df"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "North_Window_Sill",
+          "North_Window_Header",
+          "North_Window_JambW",
+          "North_Window_JambE",
+          "North_Window_Mullion",
+          "North_Window_TransomW",
+          "Bedroom_Door_Closed",
+          "Wardrobe_Section1_Front",
+          "Wardrobe_Section2_Front",
+          "Arlington_Radiator_Cover_Body",
+          "ALEX_Drawers_West",
+          "ALEX_Drawers_East",
+          "PC_Tower_White",
+          "Leaning_Mirror_White"
+        ],
+        "color": "#f4f1ec"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "North_Glass_West_Lower",
+          "North_Glass_West_Upper",
+          "North_Glass_East"
+        ],
+        "color": "#2b3e55"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "North_Curtain_Left",
+          "North_Curtain_Right"
+        ],
+        "color": "#a3907c"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Walnut_Headboard",
+          "Bed_Base_Walnut"
+        ],
+        "color": "#523726"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Mattress_Charcoal_Duvet"
+        ],
+        "color": "#383a3e"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Waffle_Throw_Oatmeal",
+          "Bedside_Folded_Throw",
+          "Pillow_Cream_North",
+          "Pillow_Cream_South",
+          "Rug_Ivory_Geometric"
+        ],
+        "color": "#e6dccb"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Pillow_Terracotta_Lumbar",
+          "Warm_Horizon_Art_Frame"
+        ],
+        "color": "#b85b3d"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Picture_Light_Brass",
+          "IKEA_SOLKLINT_Base",
+          "Mirror_AntiTip_Strap_Brass",
+          "Desk_Command_Mirror_Brass"
+        ],
+        "color": "#c99f54"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "IKEA_SOLKLINT_Globe"
+        ],
+        "color": "#ffe4b8"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Bedside_Chest_2x2_Oak",
+          "Bedside_Shelf_Oak",
+          "East_Bay_Shelf_Oak",
+          "West_Oak_Chest_4Drawer",
+          "Arlington_Radiator_Cover_OakTop",
+          "PC_Desk_Oak_Top",
+          "Desk_Shelf_Upper_Oak",
+          "Desk_Shelf_Lower_Oak",
+          "Monstera_Basket_NW"
+        ],
+        "color": "#b88958"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Wardrobe_2Section_Carcass"
+        ],
+        "color": "#2d2c2e"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "OLED_TV_55",
+          "Soundbar_Black",
+          "Monitor_Lower_Ultrawide",
+          "Monitor_Upper_27in",
+          "Floor_Uplight_GU10",
+          "Snake_Plant_Pot_70cm",
+          "Secretlab_Chair_Base",
+          "Secretlab_Chair_Stem"
+        ],
+        "color": "#141518"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Secretlab_Chair_Seat",
+          "Secretlab_Chair_Back"
+        ],
+        "color": "#6b6d72"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Snake_Plant_Foliage",
+          "Monstera_Foliage_NW"
+        ],
+        "color": "#356838"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "West_Chest_Pothos_Pot",
+          "Radiator_Ivy_Pot"
+        ],
+        "color": "#d8d0c4"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Pendant_Bed_Drum",
+          "Pendant_Desk_Drum"
+        ],
+        "color": "#e0c497"
+      }
+    },
+    {
+      "command": "view.save",
+      "params": {
+        "name": "Dollhouse",
+        "camera": {
+          "target": [
+            1405,
+            2435,
+            900
+          ],
+          "yaw": 0.72,
+          "pitch": 0.56,
+          "distance": 7100,
+          "fov": 0.72,
+          "up": "z"
+        }
+      }
+    },
+    {
+      "command": "view.save",
+      "params": {
+        "name": "Bed_Wall",
+        "camera": {
+          "target": [
+            2400,
+            3000,
+            1150
+          ],
+          "yaw": -1.57,
+          "pitch": 0.08,
+          "distance": 3600,
+          "fov": 0.78,
+          "up": "z"
+        }
+      }
+    },
+    {
+      "command": "view.save",
+      "params": {
+        "name": "PC_Desk",
+        "camera": {
+          "target": [
+            1800,
+            350,
+            1150
+          ],
+          "yaw": 3.05,
+          "pitch": 0.12,
+          "distance": 3200,
+          "fov": 0.78,
+          "up": "z"
+        }
+      }
+    }
+  ]
+}
