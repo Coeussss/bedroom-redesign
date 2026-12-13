@@ -408,7 +408,7 @@
       <a class="nav-link active" href="index.html">3D Space</a>
       <a class="nav-link" href="../shop/index.html">Shopping List (£649.34)</a>
       <a class="nav-link" href="../renders/renders/gallery.html">v3 Renders</a>
-      <a class="nav-link" href="../art-canvas/index.html">Art Canvas</a>
+      <a class="nav-link" href="../feng-shui/index.html">Feng Shui Audit</a>
     </nav>
   </div>
 
@@ -452,7 +452,7 @@
     </div>
     <div class="dock-sep"></div>
     <div class="dock-group">
-      <button class="btn toggle-on" id="btnCanvas">Canvas: ON</button>
+      <button class="btn toggle-on" id="btnCanvas">Art: ON</button>
       <button class="btn toggle-on" id="btnLights">2700K Night</button>
       <button class="btn toggle-on" id="btnPins">Pins: ON</button>
     </div>
@@ -974,12 +974,12 @@
     box(0.012, 0.008, 0.44, matLED2700, -0.16, -0.004, 0, picLight, false, false);
     scene.add(picLight);
 
-    // Toggleable Personal Art Canvas (980mm x 735mm = 0.98m x 0.735m) above headboard
+    // Toggleable Warm Horizon Framed Painting (980mm x 735mm = 0.98m x 0.735m) above headboard
     const canvasGroup = new THREE.Group();
     canvasGroup.position.set(HW - 0.025, 1.56, -1.62);
     const canvasLoader = new THREE.TextureLoader();
     const canvasMat = new THREE.MeshStandardMaterial({ color: 0x3b3530, roughness: 0.65 });
-    canvasLoader.load('../art-canvas/option_b_clean_base.png', (tex) => {
+    canvasLoader.load('../art/hero_artwork.jpg', (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       canvasMat.color.setHex(0xffffff);
       canvasMat.map = tex;
@@ -1425,7 +1425,7 @@
     btnCanvas.addEventListener('click', () => {
       canvasVisible = !canvasVisible;
       canvasGroup.visible = canvasVisible;
-      btnCanvas.textContent = canvasVisible ? 'Canvas: ON' : 'Canvas: Bare Wall';
+      btnCanvas.textContent = canvasVisible ? 'Art: ON' : 'Art: Bare Wall';
       btnCanvas.classList.toggle('toggle-on', canvasVisible);
     });
 

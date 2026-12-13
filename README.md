@@ -9,7 +9,8 @@ One unified workspace combining Robbie's 2700K bedroom renders, 20-item UK shopp
 - **Master Hub:** `index.html`
 - **Interactive Shopping Storefront (20 items, £649.34 live):** `shop/index.html`
 - **5-Angle Bedroom Renders Gallery (v3 + Before/After):** `renders/renders/gallery.html`
-- **Personal Art Canvas Studio (Option B, 980 × 735 mm):** `art-canvas/index.html`
+- **Feng Shui Audit (7.4/10):** `feng-shui/index.html` (https://coeussss.github.io/bedroom-redesign/feng-shui/) & `FENG_SHUI_AUDIT.md`
+- **Hero Above-Bed Artwork:** `art/hero_artwork.jpg` (archived personal canvas remains in `art-canvas/`)
 
 ## Project Structure
 

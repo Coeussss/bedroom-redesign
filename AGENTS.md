@@ -55,3 +55,9 @@ Read `PROJECT_CONTEXT.md` for the full itemized catalog, URLs, room compass spec
 2. **Shop — Verify Rugs Direct `item-9` size:** Saved URL opens **80×220 cm (£88.99)** while planner notes specify **160×230 cm (£71.17)** — confirm variant before ordering.
 3. **Shop — Google Sites publish:** `shop/google-sites-embed.html` is ready to paste into Google Sites (Full Page Embed) or deploy to static hosting.
 4. **Canvas ↔ Bedroom integration:** Confirm whether the `980 × 735 mm` Option B personal canvas goes above the bed under the HARPER LIVING brass picture light (currently over bare plaster in v3 renders) and inspect/polish the final HTML Canvas Studio export.
+
+---
+
+## Latest Update — Hero Artwork & Feng Shui Audit
+- **Above-Bed Artwork:** Replaced Personal Art Canvas Studio with an original calm Earth-toned impasto abstract landscape (`art/hero_artwork.jpg`, "Warm Horizon") in a slim natural oak frame under the HARPER LIVING brass picture light across the 3D space (`3d-space/index.html`) and real-life renders (`view_1_doorway_wide.jpg`, `view_2_bed_to_desk.jpg`, `view_4_bed_art_wall_straight.jpg`; bare-wall v3 archived in `renders/renders/v3_bare_wall/`).
+- **Feng Shui Audit (7.4/10):** Full audit documented in `FENG_SHUI_AUDIT.md` and published at `feng-shui/index.html` (https://coeussss.github.io/bedroom-redesign/feng-shui/).

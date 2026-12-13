@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2700K Bedroom Redesign — Feng Shui Audit</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1b1714;
+      --surface-2: #25201b;
+      --border: #362d25;
+      --text: #f5efe6;
+      --muted: #b3a494;
+      --amber: #ffb454;
+      --amber-soft: rgba(255, 180, 84, 0.14);
+      --green: #63c78d;
+      --green-soft: rgba(99, 199, 141, 0.14);
+      --rust: #e07a5f;
+      --rust-soft: rgba(224, 122, 95, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #271d14 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .topnav {
+      background: #0f0d0b;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .topnav a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .topnav a.active { color: #18120c; background: var(--amber); }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 72px; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 720px; font-size: 15px; margin-bottom: 28px; }
+
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(var(--amber) 0deg 266deg, var(--surface-2) 266deg 360deg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .score-inner {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num { font-size: 24px; font-weight: 800; color: var(--amber); line-height: 1; }
+    .score-den { font-size: 11px; color: var(--muted); }
+    .score-copy { flex: 1; min-width: 240px; }
+    .score-copy h2 { font-size: 19px; margin-bottom: 6px; }
+    .score-copy p { font-size: 14px; color: var(--muted); }
+
+    .elements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .el {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .el-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
+    .el-desc { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .section h2 { font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pill-good { background: var(--green-soft); color: var(--green); }
+    .pill-high { background: var(--rust-soft); color: var(--rust); }
+    .pill-med { background: var(--amber-soft); color: var(--amber); }
+
+    .cards { display: grid; gap: 14px; }
+    .item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .item h3 { font-size: 15.5px; }
+    .item p { font-size: 13.5px; color: var(--muted); }
+    .fix {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .fix strong { color: var(--green); }
+
+    .checklist { display: grid; gap: 10px; }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Project Navigation">
+    <a href="../index.html">Hub</a>
+    <a href="../3d-space/index.html">3D Space</a>
+    <a href="../shop/index.html">Shopping List (£649.34)</a>
+    <a href="../renders/renders/gallery.html">v3 Renders</a>
+    <a class="active" href="index.html">Feng Shui Audit</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="eyebrow">Spatial Flow &amp; Sleep Balance · 3.1 m × 5.4 m × 2.5 m</div>
+    <h1>Bedroom Feng Shui Audit</h1>
+    <p class="subtitle">
+      Practical, layout-accurate Feng Shui review of your exact bedroom geometry, lighting, electronics, mirror placement, and the new Earth-toned abstract landscape artwork above the bed.
+    </p>
+
+    <section class="score-card">
+      <div class="score-ring">
+        <div class="score-inner">
+          <div class="score-num">7.4</div>
+          <div class="score-den">/ 10</div>
+        </div>
+      </div>
+      <div class="score-copy">
+        <h2>Strong sleep foundation — 5 clear pressure points, all fixable with zero renovation</h2>
+        <p>
+          Your bed sits in true Command Position against a solid East wall with balanced Five Elements and calm 2700K evening warmth. Swapping busy personal-collage art for a horizontal terracotta-and-ochre abstract landscape significantly calms the headboard zone.
+        </p>
+      </div>
+    </section>
+
+    <section class="elements">
+      <div class="el">
+        <div class="el-name">Fire</div>
+        <div class="el-desc">Unified 2700K warm lighting &amp; terracotta lumbar cushion</div>
+      </div>
+      <div class="el">
+        <div class="el-name">Earth</div>
+        <div class="el-desc">Taupe carpet, ivory rug, warm plaster &amp; Dusk Canyon artwork</div>
+      </div>
+      <div class="el">
+        <div class="el-name">Wood</div>
+        <div class="el-desc">Oak shelves/chests, walnut headboard &amp; greenery</div>
+      </div>
+      <div class="el">
+        <div class="el-name">Metal</div>
+        <div class="el-desc">Brushed brass lamp/light &amp; matte-white wardrobe/ALEX units</div>
+      </div>
+      <div class="el">
+        <div class="el-name">Water</div>
+        <div class="el-desc">Deep charcoal duvet &amp; night balcony glass</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What Already Works Well <span class="pill pill-good">Keep</span></h2>
+      <div class="cards">
+        <div class="item">
+          <div class="item-head"><h3>True Bed Command Position + Solid Walnut Backing</h3></div>
+          <p>Headboard sits flat on the solid East wall diagonally across from the SW doorway — you can see the door without your feet pointing straight out ("coffin position" avoided).</p>
+        </div>
+        <div class="item">
+          <div class="item-head"><h3>Safe Leaning Mirror Placement</h3></div>
+          <p>The white full-length mirror leans along the <em>same</em> East wall beside the bedside chest instead of facing the bed directly, avoiding sleep-disruptive reflections.</p>
+        </div>
+        <div class="item">
+          <div class="item-head"><h3>Unblocked Walkway &amp; Zero Surface Clutter</h3></div>
+          <p>Removing the old red-and-black gaming chair and clearing the wardrobe top, West chest, and radiator cover opens clean <em>Qi</em> flow down the full length of the room.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5 Feng Shui Issues &amp; Practical Fixes</h2>
+      <div class="cards">
+        <div class="item">
+          <div class="item-head">
+            <h3>1. PC Desk Puts Your Back to the Doorway</h3>
+            <span class="pill pill-high">High Impact</span>
+          </div>
+          <p>Sitting at the South-wall desk places the SW doorway behind your right shoulder, reducing desk Command Position and pulling active <em>Yang</em> work energy into the sleep space.</p>
+          <div class="fix"><strong>Fix:</strong> Close the bedroom door during focused work/gaming, and switch the desk rear COB LED strip + amber PC tower glow completely off at bedtime to separate work from sleep.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <h3>2. 55" Black OLED TV Directly Opposite the Bed</h3>
+            <span class="pill pill-med">Medium-High Impact</span>
+          </div>
+          <p>A large reflective black glass panel facing the bed acts like a dark mirror at night and projects active electronics energy toward the sleeper.</p>
+          <div class="fix"><strong>Fix:</strong> Turn the warm 2700K rear bias glow completely off for sleep, hide any blinking standby LEDs, and keep the Arlington radiator cover below it clear (ivy only — no clutter).</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <h3>3. East Structural Pillar Sharp Corner ("Poison Arrow" / <em>Sha Qi</em>)</h3>
+            <span class="pill pill-med">Medium Impact</span>
+          </div>
+          <p>The protruding 90° plaster column on the East wall projects a sharp corner toward the middle of the room and foot of the bed.</p>
+          <div class="fix"><strong>Fix:</strong> Keep the 70 cm Snake Plant positioned slightly forward of the pillar's exposed corner to break the 90° line, while the cascading rounded-leaf Golden Pothos on the bedside shelf softens the upright blades.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <h3>4. Bed Flush Against Floor-to-Ceiling North Balcony Glass</h3>
+            <span class="pill pill-med">Medium Impact</span>
+          </div>
+          <p>Tucking the bed right up against the window wall exposes the North edge to fast-moving glass <em>Qi</em> drain and creates asymmetric one-sided access.</p>
+          <div class="fix"><strong>Fix:</strong> Draw the heavy pleated taupe curtains fully closed every single night to form a soft solid visual wall over the glass and hold calm <em>Yin</em> warmth inside.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <h3>5. Headboard Wall Art Tranquility &amp; Mirror Anchoring</h3>
+            <span class="pill pill-good">Upgraded</span>
+          </div>
+          <p>High-energy multi-topic collage art above a bed stimulates mental noise at night; leaning glass right beside the bed also needs physical security.</p>
+          <div class="fix"><strong>Fix Applied:</strong> Replaced the above-bed art with a calm horizontal terracotta/ochre impasto landscape ("Warm Horizon") that grounds Earth energy under the brass picture light. Add a discreet anti-tip strap behind the top edge of the leaning white mirror.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>30-Second Nightly Reset</h2>
+      <div class="checklist">
+        <div class="check"><div class="dot"></div><span>Pull the North pleated taupe curtains fully closed across the balcony glass.</span></div>
+        <div class="check"><div class="dot"></div><span>Switch off the PC tower amber glow, desk rear LED strip, and TV rear bias light.</span></div>
+        <div class="check"><div class="dot"></div><span>Wind down with only the dimmed IKEA SOLKLINT lamp or brushed-brass picture light.</span></div>
+        <div class="check"><div class="dot"></div><span>Close the bedroom door to seal a calm, protected <em>Yin</em> sleep zone.</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
