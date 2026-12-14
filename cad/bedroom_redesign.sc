@@ -1116,13 +1116,13 @@
     },
     {
       "id": 40,
-      "name": "Cyl_Snake_Plant_Pot_70cm",
+      "name": "Cyl_Snake_Plant_Wood_Stand",
       "suppressed": false,
       "body_names": [
-        "Snake_Plant_Pot_70cm"
+        "Snake_Plant_Wood_Stand"
       ],
       "requested_body_names": [
-        "Snake_Plant_Pot_70cm"
+        "Snake_Plant_Wood_Stand"
       ],
       "param_names": [
         "d116",
@@ -1135,19 +1135,19 @@
         0.0
       ],
       "axis": [0.0, 0.0, 1.0],
-      "radius": "105",
-      "height": "210",
+      "radius": "118",
+      "height": "130",
       "operation": "new_body"
     },
     {
       "id": 41,
-      "name": "Cyl_Snake_Plant_Foliage",
+      "name": "Cyl_Snake_Plant_Pot_70cm",
       "suppressed": false,
       "body_names": [
-        "Snake_Plant_Foliage"
+        "Snake_Plant_Pot_70cm"
       ],
       "requested_body_names": [
-        "Snake_Plant_Foliage"
+        "Snake_Plant_Pot_70cm"
       ],
       "param_names": [
         "d118",
@@ -1157,15 +1157,40 @@
       "base": [
         "room_w - 260",
         1420.0,
-        210.0
+        130.0
       ],
       "axis": [0.0, 0.0, 1.0],
-      "radius": "88",
-      "height": "490",
+      "radius": "120",
+      "height": "200",
       "operation": "new_body"
     },
     {
       "id": 42,
+      "name": "Cyl_Snake_Plant_Foliage",
+      "suppressed": false,
+      "body_names": [
+        "Snake_Plant_Foliage"
+      ],
+      "requested_body_names": [
+        "Snake_Plant_Foliage"
+      ],
+      "param_names": [
+        "d120",
+        "d121"
+      ],
+      "type": "cylinder",
+      "base": [
+        "room_w - 260",
+        1420.0,
+        330.0
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "90",
+      "height": "550",
+      "operation": "new_body"
+    },
+    {
+      "id": 43,
       "name": "Box_East_Bay_Shelf_Oak",
       "suppressed": false,
       "body_names": [
@@ -1175,9 +1200,9 @@
         "East_Bay_Shelf_Oak"
       ],
       "param_names": [
-        "d120",
-        "d121",
-        "d122"
+        "d122",
+        "d123",
+        "d124"
       ],
       "type": "box",
       "corner": [
@@ -1191,7 +1216,7 @@
       "operation": "new_body"
     },
     {
-      "id": 43,
+      "id": 44,
       "name": "Box_Bedroom_Door_Closed",
       "suppressed": false,
       "body_names": [
@@ -1201,9 +1226,9 @@
         "Bedroom_Door_Closed"
       ],
       "param_names": [
-        "d123",
-        "d124",
-        "d125"
+        "d125",
+        "d126",
+        "d127"
       ],
       "type": "box",
       "corner": [26.0, -48.0, 2.0],
@@ -1213,7 +1238,7 @@
       "operation": "new_body"
     },
     {
-      "id": 44,
+      "id": 45,
       "name": "Box_West_Pedal_Bin",
       "suppressed": false,
       "body_names": [
@@ -1223,9 +1248,9 @@
         "West_Pedal_Bin"
       ],
       "param_names": [
-        "d126",
-        "d127",
-        "d128"
+        "d128",
+        "d129",
+        "d130"
       ],
       "type": "box",
       "corner": [0.0, 948.0, 0.0],
@@ -1235,7 +1260,7 @@
       "operation": "new_body"
     },
     {
-      "id": 45,
+      "id": 46,
       "name": "Box_West_Oak_Chest_4Drawer",
       "suppressed": false,
       "body_names": [
@@ -1245,9 +1270,9 @@
         "West_Oak_Chest_4Drawer"
       ],
       "param_names": [
-        "d129",
-        "d130",
-        "d131"
+        "d131",
+        "d132",
+        "d133"
       ],
       "type": "box",
       "corner": [70.0, 1208.0, 0.0],
@@ -1257,7 +1282,7 @@
       "operation": "new_body"
     },
     {
-      "id": 46,
+      "id": 47,
       "name": "Cyl_West_Chest_Pothos_Pot",
       "suppressed": false,
       "body_names": [
@@ -1267,8 +1292,8 @@
         "West_Chest_Pothos_Pot"
       ],
       "param_names": [
-        "d132",
-        "d133"
+        "d134",
+        "d135"
       ],
       "type": "cylinder",
       "base": [250.0, 1408.0, 960.0],
@@ -1278,7 +1303,7 @@
       "operation": "new_body"
     },
     {
-      "id": 47,
+      "id": 48,
       "name": "Box_Wardrobe_2Section_Carcass",
       "suppressed": false,
       "body_names": [
@@ -1288,9 +1313,9 @@
         "Wardrobe_2Section_Carcass"
       ],
       "param_names": [
-        "d134",
-        "d135",
-        "d136"
+        "d136",
+        "d137",
+        "d138"
       ],
       "type": "box",
       "corner": [0.0, 1608.0, 0.0],
@@ -1300,7 +1325,7 @@
       "operation": "new_body"
     },
     {
-      "id": 48,
+      "id": 49,
       "name": "Box_Wardrobe_Section1_Front",
       "suppressed": false,
       "body_names": [
@@ -1310,9 +1335,9 @@
         "Wardrobe_Section1_Front"
       ],
       "param_names": [
-        "d137",
-        "d138",
-        "d139"
+        "d139",
+        "d140",
+        "d141"
       ],
       "type": "box",
       "corner": [560.0, 1618.0, 10.0],
@@ -1322,7 +1347,7 @@
       "operation": "new_body"
     },
     {
-      "id": 49,
+      "id": 50,
       "name": "Box_Wardrobe_Section2_Front",
       "suppressed": false,
       "body_names": [
@@ -1332,9 +1357,9 @@
         "Wardrobe_Section2_Front"
       ],
       "param_names": [
-        "d140",
-        "d141",
-        "d142"
+        "d142",
+        "d143",
+        "d144"
       ],
       "type": "box",
       "corner": [560.0, 2218.0, 10.0],
@@ -1344,7 +1369,7 @@
       "operation": "new_body"
     },
     {
-      "id": 50,
+      "id": 51,
       "name": "Box_Arlington_Radiator_Cover_Body",
       "suppressed": false,
       "body_names": [
@@ -1354,9 +1379,9 @@
         "Arlington_Radiator_Cover_Body"
       ],
       "param_names": [
-        "d143",
-        "d144",
-        "d145"
+        "d145",
+        "d146",
+        "d147"
       ],
       "type": "box",
       "corner": [0.0, 3260.0, 0.0],
@@ -1366,7 +1391,7 @@
       "operation": "new_body"
     },
     {
-      "id": 51,
+      "id": 52,
       "name": "Box_Arlington_Radiator_Cover_OakTop",
       "suppressed": false,
       "body_names": [
@@ -1376,9 +1401,9 @@
         "Arlington_Radiator_Cover_OakTop"
       ],
       "param_names": [
-        "d146",
-        "d147",
-        "d148"
+        "d148",
+        "d149",
+        "d150"
       ],
       "type": "box",
       "corner": [0.0, 3230.0, 800.0],
@@ -1388,7 +1413,7 @@
       "operation": "new_body"
     },
     {
-      "id": 52,
+      "id": 53,
       "name": "Cyl_Radiator_Ivy_Pot",
       "suppressed": false,
       "body_names": [
@@ -1398,8 +1423,8 @@
         "Radiator_Ivy_Pot"
       ],
       "param_names": [
-        "d149",
-        "d150"
+        "d151",
+        "d152"
       ],
       "type": "cylinder",
       "base": [115.0, 4290.0, 835.0],
@@ -1409,7 +1434,7 @@
       "operation": "new_body"
     },
     {
-      "id": 53,
+      "id": 54,
       "name": "Box_Soundbar_Black",
       "suppressed": false,
       "body_names": [
@@ -1419,9 +1444,9 @@
         "Soundbar_Black"
       ],
       "param_names": [
-        "d151",
-        "d152",
-        "d153"
+        "d153",
+        "d154",
+        "d155"
       ],
       "type": "box",
       "corner": [0.0, 3380.0, 980.0],
@@ -1431,7 +1456,7 @@
       "operation": "new_body"
     },
     {
-      "id": 54,
+      "id": 55,
       "name": "Box_OLED_TV_55",
       "suppressed": false,
       "body_names": [
@@ -1441,9 +1466,9 @@
         "OLED_TV_55"
       ],
       "param_names": [
-        "d154",
-        "d155",
-        "d156"
+        "d156",
+        "d157",
+        "d158"
       ],
       "type": "box",
       "corner": [20.0, 3205.0, 1100.0],
@@ -1453,7 +1478,7 @@
       "operation": "new_body"
     },
     {
-      "id": 55,
+      "id": 56,
       "name": "Cyl_Monstera_Basket_NW",
       "suppressed": false,
       "body_names": [
@@ -1463,8 +1488,8 @@
         "Monstera_Basket_NW"
       ],
       "param_names": [
-        "d157",
-        "d158"
+        "d159",
+        "d160"
       ],
       "type": "cylinder",
       "base": [435.0, 4560.0, 0.0],
@@ -1474,7 +1499,7 @@
       "operation": "new_body"
     },
     {
-      "id": 56,
+      "id": 57,
       "name": "Cyl_Monstera_Foliage_NW",
       "suppressed": false,
       "body_names": [
@@ -1484,8 +1509,8 @@
         "Monstera_Foliage_NW"
       ],
       "param_names": [
-        "d159",
-        "d160"
+        "d161",
+        "d162"
       ],
       "type": "cylinder",
       "base": [435.0, 4560.0, 240.0],
@@ -1495,7 +1520,7 @@
       "operation": "new_body"
     },
     {
-      "id": 57,
+      "id": 58,
       "name": "Cyl_Floor_Uplight_GU10",
       "suppressed": false,
       "body_names": [
@@ -1505,8 +1530,8 @@
         "Floor_Uplight_GU10"
       ],
       "param_names": [
-        "d161",
-        "d162"
+        "d163",
+        "d164"
       ],
       "type": "cylinder",
       "base": [75.0, 4710.0, 0.0],
@@ -1516,7 +1541,7 @@
       "operation": "new_body"
     },
     {
-      "id": 58,
+      "id": 59,
       "name": "Box_ALEX_Drawers_West",
       "suppressed": false,
       "body_names": [
@@ -1526,9 +1551,9 @@
         "ALEX_Drawers_West"
       ],
       "param_names": [
-        "d163",
-        "d164",
-        "d165"
+        "d165",
+        "d166",
+        "d167"
       ],
       "type": "box",
       "corner": [885.0, 40.0, 0.0],
@@ -1538,7 +1563,7 @@
       "operation": "new_body"
     },
     {
-      "id": 59,
+      "id": 60,
       "name": "Box_ALEX_Drawers_East",
       "suppressed": false,
       "body_names": [
@@ -1548,9 +1573,9 @@
         "ALEX_Drawers_East"
       ],
       "param_names": [
-        "d166",
-        "d167",
-        "d168"
+        "d168",
+        "d169",
+        "d170"
       ],
       "type": "box",
       "corner": [
@@ -1564,7 +1589,7 @@
       "operation": "new_body"
     },
     {
-      "id": 60,
+      "id": 61,
       "name": "Box_PC_Desk_Oak_Top",
       "suppressed": false,
       "body_names": [
@@ -1574,9 +1599,9 @@
         "PC_Desk_Oak_Top"
       ],
       "param_names": [
-        "d169",
-        "d170",
-        "d171"
+        "d171",
+        "d172",
+        "d173"
       ],
       "type": "box",
       "corner": [
@@ -1590,7 +1615,7 @@
       "operation": "new_body"
     },
     {
-      "id": 61,
+      "id": 62,
       "name": "Box_PC_Tower_White",
       "suppressed": false,
       "body_names": [
@@ -1600,9 +1625,9 @@
         "PC_Tower_White"
       ],
       "param_names": [
-        "d172",
-        "d173",
-        "d174"
+        "d174",
+        "d175",
+        "d176"
       ],
       "type": "box",
       "corner": [
@@ -1616,7 +1641,7 @@
       "operation": "new_body"
     },
     {
-      "id": 62,
+      "id": 63,
       "name": "Box_Monitor_Lower_Ultrawide",
       "suppressed": false,
       "body_names": [
@@ -1626,9 +1651,9 @@
         "Monitor_Lower_Ultrawide"
       ],
       "param_names": [
-        "d175",
-        "d176",
-        "d177"
+        "d177",
+        "d178",
+        "d179"
       ],
       "type": "box",
       "corner": [1440.0, 160.0, 840.0],
@@ -1638,7 +1663,7 @@
       "operation": "new_body"
     },
     {
-      "id": 63,
+      "id": 64,
       "name": "Box_Monitor_Upper_27in",
       "suppressed": false,
       "body_names": [
@@ -1648,9 +1673,9 @@
         "Monitor_Upper_27in"
       ],
       "param_names": [
-        "d178",
-        "d179",
-        "d180"
+        "d180",
+        "d181",
+        "d182"
       ],
       "type": "box",
       "corner": [1560.0, 160.0, 1230.0],
@@ -1660,7 +1685,7 @@
       "operation": "new_body"
     },
     {
-      "id": 64,
+      "id": 65,
       "name": "Box_Desk_Command_Mirror_Brass",
       "suppressed": false,
       "body_names": [
@@ -1670,9 +1695,9 @@
         "Desk_Command_Mirror_Brass"
       ],
       "param_names": [
-        "d181",
-        "d182",
-        "d183"
+        "d183",
+        "d184",
+        "d185"
       ],
       "type": "box",
       "corner": [
@@ -1686,7 +1711,7 @@
       "operation": "new_body"
     },
     {
-      "id": 65,
+      "id": 66,
       "name": "Cyl_Secretlab_Chair_Base",
       "suppressed": false,
       "body_names": [
@@ -1696,8 +1721,8 @@
         "Secretlab_Chair_Base"
       ],
       "param_names": [
-        "d184",
-        "d185"
+        "d186",
+        "d187"
       ],
       "type": "cylinder",
       "base": [1800.0, 970.0, 0.0],
@@ -1707,7 +1732,7 @@
       "operation": "new_body"
     },
     {
-      "id": 66,
+      "id": 67,
       "name": "Cyl_Secretlab_Chair_Stem",
       "suppressed": false,
       "body_names": [
@@ -1717,8 +1742,8 @@
         "Secretlab_Chair_Stem"
       ],
       "param_names": [
-        "d186",
-        "d187"
+        "d188",
+        "d189"
       ],
       "type": "cylinder",
       "base": [1800.0, 970.0, 70.0],
@@ -1728,7 +1753,7 @@
       "operation": "new_body"
     },
     {
-      "id": 67,
+      "id": 68,
       "name": "Box_Secretlab_Chair_Seat",
       "suppressed": false,
       "body_names": [
@@ -1738,9 +1763,9 @@
         "Secretlab_Chair_Seat"
       ],
       "param_names": [
-        "d188",
-        "d189",
-        "d190"
+        "d190",
+        "d191",
+        "d192"
       ],
       "type": "box",
       "corner": [1560.0, 740.0, 420.0],
@@ -1750,7 +1775,7 @@
       "operation": "new_body"
     },
     {
-      "id": 68,
+      "id": 69,
       "name": "Box_Secretlab_Chair_Back",
       "suppressed": false,
       "body_names": [
@@ -1760,9 +1785,9 @@
         "Secretlab_Chair_Back"
       ],
       "param_names": [
-        "d191",
-        "d192",
-        "d193"
+        "d193",
+        "d194",
+        "d195"
       ],
       "type": "box",
       "corner": [1570.0, 1130.0, 500.0],
@@ -1772,7 +1797,7 @@
       "operation": "new_body"
     },
     {
-      "id": 69,
+      "id": 70,
       "name": "Box_Desk_Shelf_Upper_Oak",
       "suppressed": false,
       "body_names": [
@@ -1782,9 +1807,9 @@
         "Desk_Shelf_Upper_Oak"
       ],
       "param_names": [
-        "d194",
-        "d195",
-        "d196"
+        "d196",
+        "d197",
+        "d198"
       ],
       "type": "box",
       "corner": [1820.0, 0.0, 1920.0],
@@ -1794,7 +1819,7 @@
       "operation": "new_body"
     },
     {
-      "id": 70,
+      "id": 71,
       "name": "Box_Desk_Shelf_Lower_Oak",
       "suppressed": false,
       "body_names": [
@@ -1804,9 +1829,9 @@
         "Desk_Shelf_Lower_Oak"
       ],
       "param_names": [
-        "d197",
-        "d198",
-        "d199"
+        "d199",
+        "d200",
+        "d201"
       ],
       "type": "box",
       "corner": [1120.0, 0.0, 1620.0],
@@ -1816,7 +1841,7 @@
       "operation": "new_body"
     },
     {
-      "id": 71,
+      "id": 72,
       "name": "Cyl_Pendant_Bed_Drum",
       "suppressed": false,
       "body_names": [
@@ -1826,8 +1851,8 @@
         "Pendant_Bed_Drum"
       ],
       "param_names": [
-        "d200",
-        "d201"
+        "d202",
+        "d203"
       ],
       "type": "cylinder",
       "base": [
@@ -1841,7 +1866,7 @@
       "operation": "new_body"
     },
     {
-      "id": 72,
+      "id": 73,
       "name": "Cyl_Pendant_Desk_Drum",
       "suppressed": false,
       "body_names": [
@@ -1851,8 +1876,8 @@
         "Pendant_Desk_Drum"
       ],
       "param_names": [
-        "d202",
-        "d203"
+        "d204",
+        "d205"
       ],
       "type": "cylinder",
       "base": [
@@ -1866,7 +1891,7 @@
       "operation": "new_body"
     }
   ],
-  "next_id": 73,
+  "next_id": 74,
   "next_component_color_index": 0,
   "appearances": {
     "bodies": {

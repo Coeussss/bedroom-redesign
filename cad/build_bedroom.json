@@ -758,8 +758,23 @@
           1420,
           0
         ],
-        "radius": 105,
-        "height": 210,
+        "radius": 118,
+        "height": 130,
+        "operation": "new",
+        "body_name": "Snake_Plant_Wood_Stand",
+        "name": "Cyl_Snake_Plant_Wood_Stand"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          "room_w - 260",
+          1420,
+          130
+        ],
+        "radius": 120,
+        "height": 200,
         "operation": "new",
         "body_name": "Snake_Plant_Pot_70cm",
         "name": "Cyl_Snake_Plant_Pot_70cm"
@@ -771,10 +786,10 @@
         "base": [
           "room_w - 260",
           1420,
-          210
+          330
         ],
-        "radius": 88,
-        "height": 490,
+        "radius": 90,
+        "height": 550,
         "operation": "new",
         "body_name": "Snake_Plant_Foliage",
         "name": "Cyl_Snake_Plant_Foliage"

@@ -1242,8 +1242,32 @@
     scene.add(mirror);
     box(0.10, 0.014, 0.024, matBrass, HW - 0.055, 1.48, 0.615, scene, false, false);
 
-    // 70 cm Leaf Zeylanica Snake Plant shielding East 325x65mm pillar 90° corner
-    const tallSnakePlant = createSnakePlant(HW - 0.26, 0, 1.015, 1.15, 0x18181a);
+    // 70 cm Leaf Zeylanica Snake Plant (item-19) in Dunelm Valetta Ivory Speckled Ceramic Pot + 4-Leg Wooden Stand (item-28, H33×D24cm)
+    const snakeAssembly = new THREE.Group();
+    snakeAssembly.position.set(HW - 0.26, 0, 1.015);
+    const valettaStandGroup = new THREE.Group();
+    // 4 cylindrical turned oak legs + intersecting mid-century crossbars (H 33cm total, pot base at y=0.13m)
+    const legR = 0.011, legH = 0.22, legOff = 0.112;
+    for (const [lx, lz] of [[legOff, 0], [-legOff, 0], [0, legOff], [0, -legOff]]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(legR, legR * 0.92, legH, 12), matOak);
+      leg.position.set(lx, legH / 2, lz); leg.castShadow = true; valettaStandGroup.add(leg);
+    }
+    box(legOff * 2, 0.024, 0.016, matOak, 0, 0.122, 0, valettaStandGroup);
+    box(0.016, 0.024, legOff * 2, matOak, 0, 0.122, 0, valettaStandGroup);
+    // Warm speckled ivory-stone ceramic cylinder planter (Ø 24cm, H 20cm -> top at 33cm AFFL)
+    const matValettaPot = new THREE.MeshStandardMaterial({ color: 0xd8cfc2, roughness: 0.72, metalness: 0.02 });
+    const valettaPot = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.116, 0.20, 28), matValettaPot);
+    valettaPot.position.y = 0.23; valettaPot.castShadow = true; valettaPot.receiveShadow = true;
+    valettaStandGroup.add(valettaPot);
+    const valettaRim = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.006, 8, 28), matValettaPot);
+    valettaRim.rotation.x = Math.PI / 2; valettaRim.position.y = 0.33;
+    valettaStandGroup.add(valettaRim);
+    snakeAssembly.add(valettaStandGroup);
+
+    const tallSnakePlant = createSnakePlant(0, 0.13, 0, 1.05, 0x18181a);
+    scene.remove(tallSnakePlant);
+    snakeAssembly.add(tallSnakePlant);
+    scene.add(snakeAssembly);
 
     // East Bay 80 cm Floating Oak Shelf south of pillar
     const eastBayShelf = createFloatingShelf(HW - 0.095, 1.74, 1.595, -Math.PI / 2);
@@ -1577,7 +1601,8 @@
       { id: 12, layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Chunky Waffle Oatmeal Throw', priceNum: 30.00, price: '£30.00', dims: '1500 × 2000 mm draped', fit: '✓ UK King bed foot', store: 'Dunelm', loc: 'Draped across foot of UK King charcoal duvet', pos: [throwX, 0.58, bedCenterZ], cam: [-0.82, 1.28, -0.50], url: 'https://www.dunelm.com/product/chunky-waffle-throw-1000278984?defaultSkuId=30998572' },
       { id: 17, layer: 'furniture', cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', priceNum: 11.99, price: '£11.99', dims: '12-pack Medium/Large', fit: '✓ Light mounts only', store: 'Screwfix', loc: 'Lightweight wall mounting & cable clips (use wall plugs for shelves/TV)', pos: [HW - 0.05, 1.18, bedCenterZ], cam: [-0.45, 1.38, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
       { id: 18, layer: 'plants',    cat: 'Faux Plants',          title: 'Leaf 80cm Artificial Monstera', priceNum: 35.99, price: '£35.99', dims: 'Ø 370 × 800 mm', fit: '✓ 0 clashes w/ curtains', store: 'Tesco', loc: 'NW window corner in woven seagrass basket', pos: [-HW + 0.32, 0.56, -HL + 0.32], cam: [0.20, 1.22, -0.95], url: 'https://www.tesco.com/shop/en-GB/products/325613049' },
-      { id: 19, layer: 'plants',    cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', priceNum: 27.99, price: '£27.99', dims: 'Ø 210 × 700 mm', fit: '✓ Shields E. 325×65 pillar', store: 'Amazon UK', loc: 'Matte-black pot shielding East 325×65 mm structural pillar', pos: [HW - 0.26, 0.46, 1.015], cam: [-0.30, 1.22, 0.35], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
+      { id: 19, layer: 'plants',    cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', priceNum: 27.99, price: '£27.99', dims: 'Ø 210 × 700 mm', fit: '✓ Drops in Valetta pot', store: 'Amazon UK', loc: 'Seated inside Dunelm Valetta ivory ceramic pot + wood stand at East 325×65 mm pillar', pos: [HW - 0.26, 0.62, 1.015], cam: [-0.30, 1.22, 0.35], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
+      { id: 28, layer: 'plants',    cat: 'Faux Plants & Planters', title: 'Valetta Ivory Ceramic Pot & Wood Stand', priceNum: 37.00, price: '£37.00', dims: 'Ø 240 × 330 mm', fit: '✓ Fits 70cm Snake Plant', store: 'Dunelm', loc: 'Speckled ivory ceramic cylinder pot + 4-leg oak stand shielding East 325×65 mm pillar', pos: [HW - 0.26, 0.24, 1.015], cam: [-0.30, 1.10, 0.42], url: 'https://www.dunelm.com/product/valetta-speckled-ceramic-plant-pot-with-stand-1000258073?defaultSkuId=30976804&colour=White&size=Small' },
       { id: 20, layer: 'plants',    cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', priceNum: 57.98, price: '£57.98', dims: '700 mm drape (×3)', fit: '✓ Fits · 400×360 cabinet', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West 400×360 mm oak cabinet', pos: [-HW + 0.25, 1.08, 1.027], cam: [0.35, 1.26, 1.45], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
       { id: 21, layer: 'plants',    cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', priceNum: 32.99, price: '£32.99', dims: '430 mm drape (×2)', fit: '✓ Radiator oak ledge', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.86], cam: [0.30, 1.15, -1.00], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
       { id: 22, layer: 'plants',    cat: 'Faux Plants',          title: 'Oairse 33cm White-Pot Snake Plant', priceNum: 18.99, price: '£18.99', dims: 'Ø 110 × 330 mm', fit: '✓ Fits · Lower desk shelf', store: 'Amazon UK', loc: 'Lower staggered floating oak shelf above PC desk', pos: [-0.14, 1.82, HL - 0.12], cam: [0.18, 1.42, 0.78], url: 'https://www.amazon.co.uk/Artificial-Sansevieria-Decorative-Bathroom-Decoration/dp/B0BHNVNHK8/ref=sr_1_1?sr=8-1' },
@@ -1603,6 +1628,7 @@
       17: [],
       18: [monstera],
       19: [tallSnakePlant],
+      28: [valettaStandGroup],
       20: [bedShelfPothos, westCabinetPothos, deskShelfPothos],
       21: [radiatorIvy],
       22: [deskSnakePlant],
@@ -1669,7 +1695,7 @@
     mover.register({ id: 'chair',     name: 'Secretlab Ergonomic Chair',      object: chair,          dims: '680 × 680 × 1260 mm',   fit: '✓ 1070 mm rollback', cat: 'Existing Furniture', loc: 'Woven charcoal fabric chair centered at 175 cm desk', price: 'Existing' });
     mover.register({ id: 'rug',       name: 'Nora / Tatum Ivory Fringe Rug',  object: rugGroup,       dims: '1600 × 2130 × 18 mm',   fit: '✓ Verified 160×213 cm', cat: 'Rug & Soft Textiles', loc: 'Anchored across central aisle beside UK King bed', price: '£178.99', productId: 9 });
     mover.register({ id: 'monstera',  name: 'Leaf 80cm Monstera Deliciosa',   object: monstera,       dims: 'Ø 370 × 800 mm',        fit: '✓ 0 CAD clashes', cat: 'Faux Plants', loc: 'NW window corner in seagrass basket', price: '£35.99', productId: 18 });
-    mover.register({ id: 'snake',     name: 'Leaf 70cm Zeylanica Snake Plant', object: tallSnakePlant, dims: 'Ø 210 × 700 mm',       fit: '✓ Shields East pillar', cat: 'Faux Plants', loc: 'Shields 325×65 mm East structural pillar corner', price: '£27.99', productId: 19 });
+    mover.register({ id: 'snake',     name: '70cm Snake Plant + Valetta Ceramic Pot & Stand', object: snakeAssembly, dims: 'Ø 240 × 920 mm total', fit: '✓ Shields East pillar', cat: 'Faux Plants & Planters', loc: 'Leaf 70cm Snake Plant seated inside Dunelm Valetta ivory ceramic pot + 4-leg oak stand', price: '£27.99 + £37.00', productId: 28 });
     mover.register({ id: 'solklint',  name: 'IKEA SOLKLINT Table Lamp',       object: solklint,       dims: 'Ø 180 × 280 mm',        fit: '✓ Bedtime Yin', cat: '2700K Warm Lighting', loc: 'Fluted smoked-glass lamp on 2×2 oak chest', price: '£15.00', productId: 4 });
     mover.register({ id: 'uplight',   name: 'Happy Homewares GU10 Uplight',   object: uplightGroup,   dims: 'Ø 96 × 150 mm',         fit: '✓ Behind Monstera', cat: '2700K Warm Lighting', loc: 'Hidden behind NW Monstera basket', price: '£30.90', productId: 7 });
     mover.register({ id: 'canvas',    name: '"Warm Horizon" Framed Canvas',   object: canvasGroup,    dims: '1000 × 750 × 32 mm',    fit: '✓ 100×75 Oak Float', cat: 'Wall Art & Feature', loc: 'Centered above UK King headboard under brass picture light', price: '£55.00', productId: 27 });
@@ -1728,6 +1754,10 @@
         const objs = ITEM_OBJECTS[p.id] || [];
         objs.forEach((o) => { o.visible = vis; });
       });
+
+      // Drop Snake Plant cleanly to floor if Valetta pot & stand (item-28) is toggled off
+      const standOn = isProductVisible(PRODUCTS.find(x => x.id === 28));
+      tallSnakePlant.position.y = standOn ? 0.13 : 0;
 
       // Bare radiator appears when Arlington cover (item-1) is hidden or in Base mode
       baseRadiator.visible = !isProductVisible(PRODUCTS[0]);

@@ -9,10 +9,10 @@ Read `PROJECT_CONTEXT.md` for full design history and itemized specs.
 ## Workspace Map
 
 - `index.html` — Master Project Hub (https://coeussss.github.io/bedroom-redesign/)
-- `3d-space/index.html` — HD True-to-Scale Three.js walkthrough (`2.81 × 4.87 × 2.50 m`, PMREM PBR lighting, 6 cameras, 21 deep-linked pins via `?focus=item-N`, Feng Shui & Scale toggles, responsive mobile HUD)
-- `shop/index.html` — Smart Shopping List & One-Click Real-Website Basket Builder (21 UK items, **£794.34** live checkout across 7 retailers, `?item=item-N` deep links, `3D →` spotlight buttons, `shop/images_web/` thumbnails, `shop/data/catalog.json`)
+- `3d-space/index.html` — HD True-to-Scale Three.js walkthrough (`2.81 × 4.87 × 2.50 m`, PMREM PBR lighting, 6 cameras, 22 deep-linked pins via `?focus=item-N`, Feng Shui & Scale toggles, responsive mobile HUD)
+- `shop/index.html` — Smart Shopping List & One-Click Real-Website Basket Builder (21 UK items, **£831.34** live checkout across 7 retailers, `?item=item-N` deep links, `3D →` spotlight buttons, `shop/images_web/` thumbnails, `shop/data/catalog.json`)
 - `install-guide/index.html` — Printable A4 Weekend Install & 2D Clearance Guide (true-scale mm SVG plan, mounting heights, 1-tap Bedtime Yin wiring map, interactive 5-phase checklist)
-- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, `floor_plan_reference.png`, `solidcraft_iso.png`, `solidcraft_top.png`) — verified **0 interferences across all 71 solid bodies**
+- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, `floor_plan_reference.png`, `solidcraft_iso.png`, `solidcraft_top.png`) — verified **0 interferences across all 72 solid bodies**
 - `art/` — *Warm Horizon* calm Earth-toned impasto painting (`hero_artwork.jpg` web version + `hero_artwork_print_100x75cm.jpg`, `5906 × 4429 px` 150 DPI exact 4:3 print master)
 - `renders/renders/` — All 7 photorealistic true-scale JPGs (`view_1`–`view_5` evening + `view_1_feng_shui_bedtime` + `view_2_feng_shui_bedtime`) + `gallery.html` + `renders/selected_products/sheet_ALL_18_visible_products.png`
 - `feng-shui/index.html` & `FENG_SHUI_AUDIT.md` — Full Feng Shui audit (**9.5 / 10**, up from 7.4/10 with all 5 fixes implemented)
@@ -33,12 +33,12 @@ Read `PROJECT_CONTEXT.md` for full design history and itemized specs.
   - **West (Left Wall from doorway, South → North):** SW 815 mm doorway → **stainless pedal bin (`240 × 360 × 650 mm`)** → **West structural pillar (`318 × 70 mm`, `1290 mm` from SW door)** with **narrow oak shelving & 2-drawer cabinet (`400 × 360 × 960 mm`)** backed against it (cascading Golden Pothos on top) → **strictly TWO-SECTION charcoal/white wardrobe (`56 × 120 × 212 cm`, bare top, flush against North side of West pillar)** → **55" OLED TV (`121.8 × 68.5 cm`, center 1440 mm AFFL)** + matte-black soundbar (990 mm AFFL) + slim white vertical cable trunking + **Vida Designs Arlington white vertical-slatted radiator cover (`19 × 112 × 80 cm`, oak top 816 mm)** with Trailing English Ivy on window end.
   - **South (Desk Wall, 1995 mm):** **175 × 65 cm natural oak desktop** resting on **two white IKEA ALEX 5-drawer units (`36 × 58 × 70 cm`, 1030 mm knee well)**, stacked dual monitors, boom mic, white PC tower, Secretlab chair, TTWAY 2700K rear COB LED strip, and two staggered 80 cm Dunelm oak floating shelves with Gritin 2700K under-shelf LEDs.
 
-### 2. Selected UK Products (21 Items · £794.34 Live Checkout)
-- **7 UK retailers** (**£794.34** live checkout = **£705.66 under £1,500 budget**):
+### 2. Selected UK Products (22 Items · £831.34 Live Checkout)
+- **7 UK retailers** (**£831.34** live checkout = **£668.66 under £1,500 budget**):
   - **Amazon UK (10 items):** 1-click multi-ASIN basket URL with exact pack math (2× 2-packs Gritin, 2× 2-packs Pothos, 1× 2-pack Ivy).
   - **Rugs Direct (1 item — `item-9`):** Verified **160 × 213 cm** Nora/Tatum ivory geometric fringe rug (`£178.99`, Shopify variant `55296612827518`, 1-click `/cart/55296612827518:1?storefront=true`).
   - **MYPICTURE UK (1 item — `item-27`):** *Warm Horizon* **100 × 75 cm** Framed Canvas Print in Oak Vintage Flair floating frame (`£55.00`, free UK delivery, upload `art/hero_artwork_print_100x75cm.jpg`).
-  - **Dunelm (5 items):** Arlington radiator cover, 4× 80 cm Oak floating shelves, 2× Cartmel linen cushions, terracotta lumbar, chunky waffle throw.
+  - **Dunelm (6 items):** Arlington radiator cover, 4× 80 cm Oak floating shelves, 2× Cartmel linen cushions, terracotta lumbar, chunky waffle throw.
   - **Screwfix (2 items):** 4× Philips B22 2700K LED bulbs, Command hanging strips (use proper wall plugs/stud screws for shelves, TV, and radiator cover).
   - **IKEA UK (1 item):** SOLKLINT fluted smoked-glass & brass table lamp.
   - **Tesco (1 item):** Leaf 80 cm Monstera Deliciosa in seagrass basket.

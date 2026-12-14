@@ -9,14 +9,14 @@ Unified project context consolidated from three threads:
 
 ## 1. Executive Summary (Updated — True-to-Scale & Buy-Ready)
 
-- **Goal:** Redesign Robbie's **Bedroom 2** (exact architectural floor plan: **2.81 m × 4.87 m × 2.50 m** / `9'3" × 16'0"`) into a cohesive **2700K warm evening** sanctuary using existing core furniture (**UK King bed `150 × 200 cm`**, **55" OLED TV `121.8 × 68.5 cm`**, **175 cm oak desk on 2× `36 × 58 × 70 cm` IKEA ALEX units**) + **21 verified UK retail purchases**, including the framed above-bed impasto painting *Warm Horizon* (`100 × 75 cm`).
-- **Budget Status:** **£794.34** live UK checkout across **21 items & 7 retailers** against a **£1,500** budget — **£705.66 under budget** (includes the corrected `160 × 213 cm` Nora/Tatum bedroom rug at £178.99 [variant `55296612827518`] and MYPICTURE UK's `100 × 75 cm` Oak Vintage Flair framed canvas print at £55.00).
+- **Goal:** Redesign Robbie's **Bedroom 2** (exact architectural floor plan: **2.81 m × 4.87 m × 2.50 m** / `9'3" × 16'0"`) into a cohesive **2700K warm evening** sanctuary using existing core furniture (**UK King bed `150 × 200 cm`**, **55" OLED TV `121.8 × 68.5 cm`**, **175 cm oak desk on 2× `36 × 58 × 70 cm` IKEA ALEX units**) + **22 verified UK retail purchases**, including the framed above-bed impasto painting *Warm Horizon* (`100 × 75 cm`).
+- **Budget Status:** **£831.34** live UK checkout across **22 items & 7 retailers** against a **£1,500** budget — **£668.66 under budget** (includes the corrected `160 × 213 cm` Nora/Tatum bedroom rug at £178.99 [variant `55296612827518`] and MYPICTURE UK's `100 × 75 cm` Oak Vintage Flair framed canvas print at £55.00).
 - **Interactive Deliverables (All Live on GitHub Pages):**
   - **Master Hub:** `index.html` (links all tools + SolidCraft CAD downloads)
-  - **HD True-to-Scale 3D Space:** `3d-space/index.html` (Three.js PBR, 6 cameras, Feng Shui & Scale toggles, mobile HUD, 21 pins deep-linked via `?focus=item-N`)
+  - **HD True-to-Scale 3D Space:** `3d-space/index.html` (Three.js PBR, 6 cameras, Feng Shui & Scale toggles, mobile HUD, 22 pins deep-linked via `?focus=item-N`)
   - **Smart Shopping List & 1-Click Basket Builder:** `shop/index.html` (Amazon UK multi-ASIN cart, Rugs Direct 1-click Shopify cart, `?item=item-N` highlight, `3D →` spotlight links, external `images_web/` thumbnails)
   - **Printable Weekend Install & 2D Clearance Guide:** `install-guide/index.html` (interactive mm SVG floor plan, mounting heights, 1-tap Bedtime Yin wiring map, checkable 5-phase sequence)
-  - **Native Parametric SolidCraft CAD:** `cad/bedroom_redesign.sc` & `.step` (verified **0 / 71 solid body interferences**, including 318×70 mm West pillar, 325×65 mm East pillar, 300 mm bed–window gap, 400×360 mm West oak cabinet & 240×360×650 mm bin)
+  - **Native Parametric SolidCraft CAD:** `cad/bedroom_redesign.sc` & `.step` (verified **0 / 72 solid body interferences**, including 318×70 mm West pillar, 325×65 mm East pillar, 300 mm bed–window gap, 400×360 mm West oak cabinet & 240×360×650 mm bin)
   - **True-to-Scale Renders:** All 5 evening angles (`view_1`–`view_5` `.jpg`) + 2 Feng Shui Bedtime Yin renders in `renders/renders/gallery.html`
   - **Feng Shui Audit (9.5/10):** All 5 upgrades implemented (`feng-shui/index.html`, `FENG_SHUI_AUDIT.md`)
   - **Automated Price & Stock Monitor:** `scripts/check_prices.py` + `.github/workflows/check-prices.yml` (runs weekly Mondays)
