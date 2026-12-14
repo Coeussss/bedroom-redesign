@@ -297,7 +297,7 @@
       </nav>
 
       <button class="hbtn active" id="drawerToggle" type="button">
-        <span id="drawerBtnLabel">Budget (21) · £794.34</span>
+        <span id="drawerBtnLabel">Budget (22) · £831.34</span>
       </button>
     </div>
   </header>
@@ -332,7 +332,7 @@
       <div class="rail-stack">
         <button class="rail-btn toggle-on" id="btnCurtains"><span>Curtains: Drawn</span></button>
         <button class="rail-btn toggle-on" id="btnDoor"><span>Door: Closed</span></button>
-        <button class="rail-btn toggle-on" id="btnLights"><span>Bedtime Yin</span></button>
+        <button class="rail-btn toggle-on" id="btnLights"><span>Light: 2700K Evening</span></button>
         <button class="rail-btn" id="btnCeiling"><span>Ceiling: Auto</span></button>
         <button class="rail-btn toggle-on" id="btnPins"><span>3D Pins: ON</span></button>
       </div>
@@ -344,9 +344,9 @@
     <div class="drawer-head">
       <div>
         <h2>Shopping &amp; Budget</h2>
-        <div style="font-size:10.5px;color:var(--muted);" id="drawerCountSub">21 / 21 active in 3D</div>
+        <div style="font-size:10.5px;color:var(--muted);" id="drawerCountSub">22 / 22 active in 3D</div>
       </div>
-      <span class="drawer-total" id="drawerTotal">£794.34</span>
+      <span class="drawer-total" id="drawerTotal">£831.34</span>
     </div>
     <div class="drawer-filters">
       <input class="drawer-search" id="drawerSearch" type="search" placeholder="Filter by item, store, or category…" />
@@ -659,6 +659,35 @@
       return tex;
     }
 
+    function makeLinearLedGlowTexture(r = 255, g = 186, b = 96) {
+      const Wc = 512, Hc = 256;
+      const c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
+      const ctx = c.getContext('2d');
+      // Soft vertical fade centered near the strip line
+      const vg = ctx.createLinearGradient(0, 0, 0, Hc);
+      vg.addColorStop(0.00, `rgba(${r},${g},${b},0)`);
+      vg.addColorStop(0.28, `rgba(${r},${g},${b},0.22)`);
+      vg.addColorStop(0.55, `rgba(${r},${g},${b},0.65)`);
+      vg.addColorStop(0.76, `rgba(${r},${g},${b},0.88)`);
+      vg.addColorStop(0.90, `rgba(${r},${g},${b},0.42)`);
+      vg.addColorStop(1.00, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, Wc, Hc);
+      // Taper left & right ends smoothly so the strip halo looks natural
+      ctx.globalCompositeOperation = 'destination-in';
+      const hg = ctx.createLinearGradient(0, 0, Wc, 0);
+      hg.addColorStop(0.00, 'rgba(0,0,0,0)');
+      hg.addColorStop(0.09, 'rgba(0,0,0,0.92)');
+      hg.addColorStop(0.50, 'rgba(0,0,0,1)');
+      hg.addColorStop(0.91, 'rgba(0,0,0,0.92)');
+      hg.addColorStop(1.00, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, 0, Wc, Hc);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     function makeDrumShadeTexture() {
       const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
       const ctx = c.getContext('2d');
@@ -726,6 +755,7 @@
     const waffleMaps = makeWaffleMaps();
     const plasterMap = makePlasterMaps();
     const radialGlowTex = makeRadialGlowTexture(255, 182, 92);
+    const linearLedGlowTex = makeLinearLedGlowTexture(255, 168, 74);
 
     const matPlaster = new THREE.MeshStandardMaterial({ map: plasterMap, roughness: 0.90, metalness: 0.0 });
     const matWallSingle = new THREE.MeshStandardMaterial({ map: plasterMap, roughness: 0.90, metalness: 0.0, side: THREE.FrontSide });
@@ -1424,9 +1454,39 @@
     // EXACT 175 CM x 65 CM x 3.8 CM Natural Oak Butcher-Block Tabletop
     box(1.75, 0.038, 0.65, matOak, 0, 0.719, 0, deskGroup);
 
-    // TTWAY 2700K Rear Desk COB LED Strip + Soft Radial Wall Wash (item-6)
-    const deskLedBar = box(1.68, 0.012, 0.012, matLED2700, 0, 0.728, 0.322, deskGroup, false, false);
-    const deskWallGlow = addGlowPlane(1.95, 0.72, 0, 0.96, 0.325, 0, Math.PI, 0.42, deskGroup);
+    // TTWAY 2700K Rear Desk COB LED Strip in Angled Diffuser Channel + Linear Wall Wash (item-6)
+    const deskLedGroup = new THREE.Group();
+    deskGroup.add(deskLedGroup);
+    // Slim anodized dark-aluminum rear diffuser channel sitting cleanly along the rear bevel of the 175cm oak slab
+    const matLedChannel = new THREE.MeshStandardMaterial({ color: 0x26262a, roughness: 0.35, metalness: 0.65 });
+    const matLedOffDiffuser = new THREE.MeshStandardMaterial({ color: 0xd8d1c4, roughness: 0.55, metalness: 0.05 });
+    const matCobBright = new THREE.MeshBasicMaterial({ color: 0xffe2a6 });
+    box(1.73, 0.014, 0.020, matLedChannel, 0, 0.744, 0.314, deskLedGroup, false, true);
+    const deskLedOffBar = box(1.71, 0.010, 0.012, matLedOffDiffuser, 0, 0.747, 0.311, deskLedGroup, false, false);
+
+    // Continuous spotless 2700K COB luminous ribbon (top-angled strip + rear-gap wall-grazing emitter)
+    const deskLedBar = new THREE.Group();
+    box(1.71, 0.011, 0.013, matCobBright, 0, 0.748, 0.311, deskLedBar, false, false);
+    box(1.71, 0.018, 0.008, matCobBright, 0, 0.730, 0.328, deskLedBar, false, false);
+    deskLedGroup.add(deskLedBar);
+
+    // Multi-layered 2700K linear rear wall wash & oak-edge bounce
+    const deskWallGlow = new THREE.Group();
+    function addDeskLinearWash(w, h, x, y, z, rotX, rotY, opacity) {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ map: linearLedGlowTex, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      m.position.set(x, y, z);
+      m.rotation.set(rotX, rotY, 0);
+      deskWallGlow.add(m);
+      return m;
+    }
+    addDeskLinearWash(2.14, 0.92, 0, 1.06, 0.329, 0, Math.PI, 0.48);       // tall warm amber wall wash behind monitors & PC
+    addDeskLinearWash(1.86, 0.22, 0, 0.80, 0.328, 0, Math.PI, 0.72);       // tight grazing COB light line directly above desk edge
+    addDeskLinearWash(1.80, 0.42, 0, 0.56, 0.328, Math.PI, Math.PI, 0.28); // subtle downward bounce behind knee space & ALEX units
+    addDeskLinearWash(1.74, 0.16, 0, 0.7405, 0.245, -Math.PI / 2, 0, 0.24); // soft warm bounce along rear of oak butcher-block
+    deskLedGroup.add(deskWallGlow);
 
     // Matte-black XXL desk mat + mechanical keyboard (warm amber backlight) + wireless mouse
     box(0.84, 0.004, 0.35, matBlackMatte, -0.08, 0.740, -0.05, deskGroup);
@@ -1573,18 +1633,20 @@
     const lightRefs = {
       pendantBed:  addWarmPoint(0, 2.02, -1.22, 3.0, 6.8, true),
       pendantDesk: addWarmPoint(0, 2.02, 1.00, 2.8, 6.8, true),
-      solklint:    addWarmPoint(HW - 0.28, 0.86, -0.56, 1.35, 2.8),
+      solklint:    addWarmPoint(HW - 0.28, 0.86, -0.455, 1.35, 2.8),
       picLight:    addWarmPoint(HW - 0.28, 1.94, bedCenterZ, 1.25, 2.6),
-      tvBias:      addWarmPoint(-HW + 0.22, 1.44, -1.46, 0.95, 2.6),
+      tvBias:      addWarmPoint(-HW + 0.22, 1.44, bedCenterZ, 0.95, 2.6),
       monsteraUp:  addWarmPoint(-HW + 0.20, 0.40, -HL + 0.26, 1.15, 2.5),
-      deskGlow:    addWarmPoint(0.45, 0.96, HL - 0.22, 1.05, 3.0),
+      deskGlowL:   addWarmPoint(-0.15, 0.90, HL - 0.16, 0.52, 2.4),
+      deskGlow:    addWarmPoint(0.45, 0.94, HL - 0.16, 0.82, 2.9),
+      deskGlowR:   addWarmPoint(1.05, 0.90, HL - 0.16, 0.52, 2.4),
       bedShelf:    addWarmPoint(HW - 0.24, 1.60, -0.18, 0.65, 2.0),
       deskShelf:   addWarmPoint(0.45, 1.64, HL - 0.26, 0.65, 2.2),
       hallway:     addWarmPoint(-HW + 0.44, 1.85, HL + 0.50, 1.20, 3.0)
     };
 
     // =========================================================================
-    // 8. 21 SELECTED UK PRODUCTS, LAYER GROUPS, INTERACTION TOOLS & ARCHITECTURAL CONTROLLER
+    // 8. 22 SELECTED UK PRODUCTS, LAYER GROUPS, INTERACTION TOOLS & ARCHITECTURAL CONTROLLER
     // =========================================================================
     const PRODUCTS = [
       { id: 1,  layer: 'furniture', cat: 'Furniture & Shelving', title: 'Vida Designs Arlington Radiator Cover', priceNum: 40.00, price: '£40.00', dims: '1120 × 190 × 800 mm', fit: '✓ 620 mm aisle clear', store: 'Dunelm', loc: 'West wall beneath 55" OLED TV (overhanging oak top at 816 mm)', pos: [-HW + 0.20, 0.60, bedCenterZ], cam: [0.30, 1.12, -0.78], url: 'https://www.dunelm.com/product/vida-designs-arlington-radiator-cover-1000249223?defaultSkuId=30949006&colour=White&size=Medium' },
@@ -1592,7 +1654,7 @@
       { id: 3,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'HARPER LIVING Brass Picture Light', priceNum: 38.99, price: '£38.99', dims: '480 × 165 × 26 mm', fit: '✓ 105 mm above canvas', store: 'Amazon UK', loc: 'Centered above UK King walnut headboard & Warm Horizon art', pos: [HW - 0.18, 2.04, bedCenterZ], cam: [-0.42, 1.45, bedCenterZ], url: 'https://www.amazon.co.uk/HARPER-LIVING-Rechargeable-Dimmable-Dartboard/dp/B0D5S3KX2N?source=ps-sl-shoppingads-lpcontext&smid=A1EJP8Z9KO0GQ5' },
       { id: 4,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'IKEA SOLKLINT Brass & Smoked Glass Lamp', priceNum: 15.00, price: '£15.00', dims: 'Ø 180 × 280 mm', fit: '✓ Fits · Bedside Yin', store: 'IKEA UK', loc: '28 cm fluted glass lamp on 2×2 oak bedside chest', pos: [HW - 0.22, 0.74, -0.455], cam: [-0.20, 1.15, -0.22], url: 'https://www.ikea.com/gb/en/p/solklint-table-lamp-brass-grey-clear-glass-90464279/' },
       { id: 5,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Gritin Under-Shelf LED Bars (4× / 2 packs)', priceNum: 45.98, price: '£45.98', dims: '280 × 32 × 12 mm (×4)', fit: '✓ Magnetic under-shelf', store: 'Amazon UK', loc: 'Magnetic 2700K bars beneath all 4 floating oak shelves', pos: [HW - 0.13, 1.71, -0.115], cam: [-0.18, 1.45, -0.10], url: 'https://www.amazon.co.uk/Gritin-5-Brightness-Rechargeable-Lasting-Easy-Installation/dp/B0F1C8ZPBN/ref=sr_1_1_sspa?sr=8-1-spons&aref=myo7tmqNc7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
-      { id: 6,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', priceNum: 20.99, price: '£20.99', dims: '1680 × 12 × 12 mm', fit: '✓ Rear desk bevel', store: 'Amazon UK', loc: 'Rear edge of 175 cm oak desk over IKEA ALEX units', pos: [0.45, 0.80, HL - 0.05], cam: [0.15, 1.32, 0.90], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
+      { id: 6,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', priceNum: 20.99, price: '£20.99', dims: '1730 × 15 × 20 mm rear channel', fit: '✓ Rear desk bevel', store: 'Amazon UK', loc: 'Full-width 2700K COB strip in angled rear diffuser channel along 175 cm oak desk', pos: [0.45, 0.78, HL - 0.04], cam: [0.35, 1.24, 1.05], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
       { id: 7,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Happy Homewares GU10 Floor Uplight', priceNum: 30.90, price: '£30.90', dims: 'Ø 96 × 150 mm', fit: '✓ Tucked behind Monstera', store: 'Amazon UK', loc: 'Behind NW corner Monstera (off in Bedtime Yin mode)', pos: [-HW + 0.12, 0.16, -HL + 0.18], cam: [-0.10, 0.98, -1.05], url: 'https://www.amazon.co.uk/Black-Uplighter-Capability-Happy-Homewares/dp/B07CYXWBZP?source=ps-sl-shoppingads-lpcontext&psc=1&smid=A175QCGS6J39RX' },
       { id: 8,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Philips B22 2700K LED Bulbs (×4)', priceNum: 23.52, price: '£23.52', dims: 'B22 Bayonet · 2700K', fit: '✓ Standard UK pendants', store: 'Screwfix', loc: 'Overhead perforated drum pendants & lamp', pos: [0, 2.08, -1.22], cam: [-0.72, 1.40, 0.65], url: 'https://www.screwfix.com/c/electrical-lighting/light-bulbs/cat8350001?brand=philips&capfittingtype=b22' },
       { id: 9,  layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Nora / Tatum Ivory Geometric Rug (160×213 cm)', priceNum: 178.99, price: '£178.99', dims: '1600 × 2130 × 18 mm', fit: '✓ Verified 160×213 cm', store: 'Rugs Direct', loc: '160×213 cm full bedroom rug anchored beside UK King bed & oak chest', pos: [0.02, 0.05, -0.115], cam: [-0.68, 1.35, 1.05], url: 'https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612827518&country=GB' },
@@ -1618,7 +1680,7 @@
       3:  [picLight, picLightWash],
       4:  [solklint],
       5:  shelfWashes.flatMap(w => [w.led, w.wash]),
-      6:  [deskLedBar, deskWallGlow],
+      6:  [deskLedGroup],
       7:  [uplightGroup],
       8:  [],
       9:  [rugGroup],
@@ -1710,7 +1772,7 @@
     let gridVisible = false;
     let measureMode = false;
     let moveMode = false;
-    let curtainsDrawn = true, doorClosed = true, lightMode = 'bedtime', pinsVisible = true, dimsVisible = false;
+    let curtainsDrawn = true, doorClosed = true, lightMode = 'evening', pinsVisible = true, dimsVisible = false;
     const layerState = { furniture: true, lighting: true, textiles: true, plants: true, art: true };
     const itemIncluded = {};
     PRODUCTS.forEach((p) => { itemIncluded[p.id] = true; });
@@ -2024,15 +2086,19 @@
       lightRefs.picLight.intensity    = (lightsOn && itemIncluded[3]) ? (isBedtime ? 1.35 : 1.25) : 0;
       lightRefs.tvBias.intensity      = (!isBase && !isBedtime) ? 0.95 : 0;
       lightRefs.monsteraUp.intensity  = (lightsOn && itemIncluded[7] && !isBedtime) ? 1.15 : 0;
-      lightRefs.deskGlow.intensity    = (lightsOn && itemIncluded[6] && !isBedtime) ? 1.05 : 0;
+      const deskLedLit = lightsOn && itemIncluded[6] && !isBedtime;
+      lightRefs.deskGlowL.intensity   = deskLedLit ? 0.52 : 0;
+      lightRefs.deskGlow.intensity    = deskLedLit ? 0.82 : 0;
+      lightRefs.deskGlowR.intensity   = deskLedLit ? 0.52 : 0;
       lightRefs.bedShelf.intensity    = (lightsOn && itemIncluded[5]) ? (isBedtime ? 0.50 : 0.65) : 0;
       lightRefs.deskShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.65 : 0;
       lightRefs.hallway.intensity     = doorClosed ? 0.20 : 1.20;
 
       tvGlow.visible = !isBase && !isBedtime;
       pcGlow.visible = !isBedtime;
-      deskLedBar.visible = lightsOn && itemIncluded[6] && !isBedtime;
-      deskWallGlow.visible = lightsOn && itemIncluded[6] && !isBedtime;
+      deskLedBar.visible = deskLedLit;
+      deskWallGlow.visible = deskLedLit;
+      deskLedOffBar.visible = !deskLedLit;
       kbGlow.visible = !isBedtime;
       uplightTop.visible = lightsOn && itemIncluded[7] && !isBedtime;
       ceilHalo1.material.opacity = isBedtime ? 0.24 : 0.45;
@@ -2092,7 +2158,7 @@
 
     btnCurtains.addEventListener('click', () => applyCurtains(!curtainsDrawn));
     btnDoor.addEventListener('click', () => applyDoor(!doorClosed));
-    btnLights.addEventListener('click', () => applyLightMode(lightMode === 'bedtime' ? 'evening' : (lightMode === 'evening' ? 'bright' : 'bedtime')));
+    btnLights.addEventListener('click', () => applyLightMode(lightMode === 'evening' ? 'bedtime' : (lightMode === 'bedtime' ? 'bright' : 'evening')));
     btnCeiling.addEventListener('click', () => {
       ceilingOverride = ceilingOverride === null ? 'hide' : (ceilingOverride === 'hide' ? 'show' : null);
       btnCeiling.querySelector('span').textContent = ceilingOverride === 'hide' ? 'Ceiling: Hidden' : (ceilingOverride === 'show' ? 'Ceiling: Shown' : 'Ceiling: Auto');
@@ -2208,7 +2274,7 @@
     applyCurtains(true);
     applyDoor(true);
     syncVisibilityAndBudget();
-    applyLightMode('bedtime');
+    applyLightMode('evening');
     setPreset('doorway', true);
 
     const urlParams = new URLSearchParams(window.location.search);
