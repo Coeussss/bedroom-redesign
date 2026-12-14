@@ -7,14 +7,18 @@
   <style>
     :root {
       --bg: #110f0d;
-      --panel: rgba(19, 16, 13, 0.88);
+      --panel: rgba(19, 16, 13, 0.84);
+      --panel-strong: rgba(24, 20, 16, 0.94);
       --border: rgba(255, 224, 184, 0.14);
-      --border-strong: rgba(255, 180, 84, 0.45);
+      --border-strong: rgba(255, 180, 84, 0.48);
       --text: #f5efe6;
       --muted: #b3a494;
       --amber: #ffb454;
       --amber-soft: rgba(255, 180, 84, 0.16);
       --green: #63c78d;
+      --green-soft: rgba(99, 199, 141, 0.16);
+      --sky: #7cb7ff;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -26,108 +30,170 @@
     #canvas-host { position: fixed; inset: 0; width: 100%; height: 100%; }
     canvas { display: block; width: 100%; height: 100%; }
 
-    .topbar {
-      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; pointer-events: none; flex-wrap: wrap;
-    }
-    .brand, .nav-pills {
-      pointer-events: auto;
+    .glass {
       background: var(--panel);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-radius: 14px;
+      box-shadow: var(--shadow);
     }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--amber); box-shadow: 0 0 12px var(--amber);
+
+    /* Architectural Top Bar (De-Putte-91 inspired) */
+    .topbar {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 7px 10px; border-radius: 14px; flex-wrap: wrap;
     }
-    .brand-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
+    .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; padding-right: 4px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); flex-shrink: 0; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
     .fs-pill {
-      margin-left: 6px; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 800;
-      background: rgba(99, 199, 141, 0.16);
-      border: 1px solid rgba(99, 199, 141, 0.45);
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: var(--green-soft); border: 1px solid rgba(99, 199, 141, 0.45);
       color: var(--green); white-space: nowrap;
     }
 
-    .nav-pills { display: flex; align-items: center; gap: 4px; padding: 5px; }
-    .nav-link {
-      color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 600;
-      padding: 6px 11px; border-radius: 9px; transition: 0.15s ease; white-space: nowrap;
+    .seg {
+      display: inline-flex; background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
     }
-    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
-    .nav-link.active { color: #18120c; background: var(--amber); }
+    .hbtn {
+      appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 5px 9px; border-radius: 7px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: 0.14s ease; white-space: nowrap; text-decoration: none;
+    }
+    .hbtn:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+    .hbtn.active { background: var(--amber); color: #18120c; font-weight: 700; }
+    .hbtn.on { background: var(--amber-soft); border-color: var(--border-strong); color: var(--amber); }
+    .hbtn.green-on { background: var(--green-soft); border-color: rgba(99, 199, 141, 0.45); color: var(--green); }
+    .hbtn.pill-bg { background: rgba(255, 255, 255, 0.05); border-color: var(--border); color: var(--text); }
+    .hbtn.pill-bg:hover { border-color: var(--border-strong); color: var(--amber); }
+    .kbd { font-size: 9.5px; opacity: 0.72; padding: 1px 4px; border-radius: 4px; background: rgba(255,255,255,0.1); }
+    .hbtn.active .kbd { background: rgba(0,0,0,0.16); opacity: 0.85; }
 
-    .dock {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 20; display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
-      gap: 6px; max-width: calc(100vw - 24px); overflow-x: auto;
-      background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-radius: 14px; padding: 6px 9px;
+    .nav-mini { display: flex; align-items: center; gap: 2px; }
+    .nav-mini a {
+      color: var(--muted); text-decoration: none; font-size: 11.5px; font-weight: 600;
+      padding: 5px 8px; border-radius: 7px; transition: 0.14s ease; white-space: nowrap;
     }
-    .dock-group { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
-    .dock-sep { width: 1px; height: 20px; background: var(--border); margin: 0 3px; flex-shrink: 0; }
-    .btn {
-      appearance: none; border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.05); color: var(--text);
-      font-size: 11.5px; font-weight: 600; padding: 6px 9px; border-radius: 8px;
-      cursor: pointer; transition: 0.15s ease; white-space: nowrap;
-    }
-    .btn:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--border); }
-    .btn.active { background: var(--amber-soft); border-color: var(--border-strong); color: var(--amber); }
-    .btn.toggle-on { background: rgba(99, 199, 141, 0.16); border-color: rgba(99, 199, 141, 0.45); color: var(--green); }
+    .nav-mini a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 
-    .drawer-toggle {
-      position: fixed; top: 70px; right: 14px; z-index: 25;
-      background: var(--panel); border: 1px solid var(--border); color: var(--amber);
-      backdrop-filter: blur(12px); padding: 8px 13px; border-radius: 12px;
-      font-size: 12.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    /* Left Architectural Rail: Camera Jumps, Layers, Feng Shui */
+    .left-rail {
+      position: fixed; top: calc(var(--topbar-h, 66px) + 18px); left: 10px; z-index: 22;
+      width: 204px; max-height: calc(100vh - var(--topbar-h, 66px) - 86px); overflow-y: auto;
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 11px;
     }
-    .drawer-toggle:hover { border-color: var(--border-strong); }
+    .left-rail.collapsed { display: none; }
+    .rail-sec-title {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .rail-stack { display: flex; flex-direction: column; gap: 4px; }
+    .rail-btn {
+      width: 100%; justify-content: space-between; text-align: left;
+      padding: 6px 8px; border-radius: 8px; font-size: 11.5px;
+      background: rgba(255,255,255,0.035); border: 1px solid transparent; color: var(--text);
+      cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.14s ease;
+    }
+    .rail-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--border); }
+    .rail-btn.active { background: var(--amber-soft); border-color: var(--border-strong); color: var(--amber); font-weight: 700; }
+    .rail-btn.toggle-on { background: var(--green-soft); border-color: rgba(99, 199, 141, 0.35); color: var(--green); }
+    .rail-btn.layer-off { opacity: 0.48; text-decoration: line-through; }
+    .layer-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
+    /* Right Collapsible Shopping & Budget Drawer */
     .drawer {
-      position: fixed; top: 112px; right: 14px; bottom: 84px; width: 315px; max-width: calc(100vw - 28px);
-      z-index: 24; background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(16px); border-radius: 16px; display: flex; flex-direction: column;
+      position: fixed; top: calc(var(--topbar-h, 66px) + 18px); right: 10px; bottom: 14px; width: 320px; max-width: calc(100vw - 20px);
+      z-index: 24; border-radius: 16px; display: flex; flex-direction: column;
       overflow: hidden; transition: transform 0.22s ease, opacity 0.22s ease;
     }
-    .drawer.collapsed { transform: translateX(340px); opacity: 0; pointer-events: none; }
-    .drawer-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; }
-    .drawer-head h2 { font-size: 14px; font-weight: 700; }
-    .drawer-total { font-size: 13px; font-weight: 700; color: var(--amber); }
-    .drawer-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .item-row { padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid transparent; cursor: pointer; transition: 0.14s ease; }
+    .drawer.collapsed { transform: translateX(350px); opacity: 0; pointer-events: none; }
+    .drawer-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .drawer-head h2 { font-size: 13.5px; font-weight: 700; }
+    .drawer-total { font-size: 13.5px; font-weight: 800; color: var(--amber); }
+    .drawer-filters { padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .drawer-search {
+      width: 100%; background: rgba(0,0,0,0.34); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 9px; border-radius: 8px; font-size: 12px; outline: none;
+    }
+    .drawer-search:focus { border-color: var(--border-strong); }
+    .filter-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .fpill {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted);
+      font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 999px; cursor: pointer;
+    }
+    .fpill.active { background: var(--amber-soft); border-color: var(--border-strong); color: var(--amber); }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .item-row {
+      padding: 8px 9px; border-radius: 10px; background: rgba(255,255,255,0.03);
+      border: 1px solid transparent; cursor: pointer; transition: 0.14s ease;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
     .item-row:hover, .item-row.selected { background: var(--amber-soft); border-color: var(--border-strong); }
-    .item-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; }
+    .item-row.excluded { opacity: 0.45; }
+    .item-chk { margin-top: 2px; accent-color: var(--green); width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; }
+    .item-body { flex: 1; min-width: 0; }
+    .item-top { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; }
     .item-price { color: var(--amber); white-space: nowrap; }
-    .item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; justify-content: space-between; gap: 8px; }
-    .drawer-foot { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
-    .drawer-foot a { flex: 1; text-align: center; text-decoration: none; background: var(--amber); color: #18120c; font-weight: 700; font-size: 12.5px; padding: 8px 10px; border-radius: 10px; }
+    .item-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; display: flex; justify-content: space-between; gap: 6px; }
+    .drawer-foot { padding: 9px 10px; border-top: 1px solid var(--border); display: flex; gap: 6px; }
+    .drawer-foot a { flex: 1; text-align: center; text-decoration: none; background: var(--amber); color: #18120c; font-weight: 700; font-size: 12px; padding: 8px 10px; border-radius: 9px; }
 
+    /* Product & Furniture Inspector Card */
     .inspector {
-      position: fixed; top: 70px; left: 14px; z-index: 22; width: 290px; max-width: calc(100vw - 28px);
-      background: var(--panel); border: 1px solid var(--border-strong); backdrop-filter: blur(16px);
-      border-radius: 14px; padding: 14px; display: none;
+      position: fixed; bottom: 14px; right: 14px; z-index: 23; width: 325px; max-width: calc(100vw - 24px);
+      border-radius: 14px; padding: 13px 14px; display: none;
+      border: 1px solid var(--border-strong); background: var(--panel-strong);
+      backdrop-filter: blur(16px); box-shadow: var(--shadow);
     }
     .inspector.visible { display: block; }
-    .inspector-cat { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); font-weight: 700; }
+    .inspector.drawer-open { right: 342px; }
+    .ins-top { display: flex; align-items: center; gap: 6px; padding-right: 22px; flex-wrap: wrap; }
+    .inspector-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--amber); font-weight: 800; }
+    .fit-badge { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--green-soft); color: var(--green); border: 1px solid rgba(99,199,141,0.4); }
     .inspector-title { font-size: 14px; font-weight: 700; margin-top: 4px; }
-    .inspector-loc { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
-    .inspector-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .inspector-price { font-size: 16px; font-weight: 800; color: var(--amber); }
-    .inspector-btns { display: flex; gap: 6px; }
-    .inspector-link { text-decoration: none; background: var(--amber); color: #18120c; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+    .ins-dims { font-size: 11px; color: var(--sky); margin-top: 4px; font-weight: 600; }
+    .inspector-loc { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .ins-move-hint { font-size: 10.5px; color: #f6d399; background: rgba(255,180,84,0.1); border: 1px solid rgba(255,180,84,0.28); border-radius: 7px; padding: 5px 8px; margin-top: 8px; display: none; }
+    .inspector-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .inspector-price { font-size: 15.5px; font-weight: 800; color: var(--amber); }
+    .inspector-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .inspector-link { text-decoration: none; background: var(--amber); color: #18120c; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; white-space: nowrap; border: none; cursor: pointer; }
     .inspector-link.ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
     .inspector-link.ghost:hover { border-color: var(--border-strong); color: var(--amber); }
-    .inspector-close { position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+    .inspector-close { position: absolute; top: 9px; right: 10px; background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
 
-    .hint {
-      position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 15;
+    /* Bottom-Left Compass + Active Tool Readouts (Measure Pins / Move Bar) */
+    .bottom-left {
+      position: fixed; bottom: 14px; left: 10px; z-index: 22;
+      display: flex; align-items: flex-end; gap: 8px; pointer-events: none; max-width: calc(100vw - 20px);
+    }
+    .compass-badge {
+      pointer-events: auto; width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center; position: relative; flex-shrink: 0;
+      font-size: 9px; font-weight: 800; color: var(--muted);
+    }
+    .compass-n { position: absolute; top: 4px; color: var(--sky); font-size: 10px; }
+    .compass-s { position: absolute; bottom: 4px; }
+    .compass-w { position: absolute; left: 5px; }
+    .compass-e { position: absolute; right: 5px; color: var(--amber); }
+    .compass-needle { width: 2px; height: 14px; background: linear-gradient(to bottom, var(--sky) 50%, var(--amber) 50%); border-radius: 2px; }
+
+    .tool-tray {
+      pointer-events: auto; border-radius: 12px; padding: 8px 10px; font-size: 11.5px;
+      display: none; flex-direction: column; gap: 6px; max-width: 380px;
+    }
+    .tool-tray.visible { display: flex; }
+    .tool-tray-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; color: var(--amber); font-size: 11px; }
+    .pins-list { max-height: 125px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--text); }
+    .tool-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .hint-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 16;
       font-size: 11px; color: var(--muted); background: rgba(18, 16, 14, 0.72);
       border: 1px solid var(--border); padding: 4px 10px; border-radius: 9px;
       pointer-events: none; white-space: nowrap;
@@ -150,53 +216,40 @@
       white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
     }
     .pin:hover .pin-label { opacity: 1; }
-
     .dim-tag {
       position: absolute; transform: translate(-50%, -50%);
-      background: rgba(12, 16, 22, 0.86);
-      border: 1px solid rgba(130, 195, 255, 0.55);
-      color: #cfe8ff;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em;
-      padding: 3px 8px; border-radius: 7px; white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      background: rgba(12, 16, 22, 0.86); border: 1px solid rgba(130, 195, 255, 0.55);
+      color: #cfe8ff; font-size: 10.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 7px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.45);
     }
 
-    .mobile-dock-toggle {
-      display: none;
-      position: fixed; bottom: 12px; left: 12px; z-index: 26;
-      background: rgba(18, 16, 14, 0.92); border: 1px solid var(--border-strong);
-      color: var(--amber); font-size: 12px; font-weight: 700; padding: 8px 13px;
-      border-radius: 999px; cursor: pointer; backdrop-filter: blur(10px);
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40;
+      background: var(--panel-strong); border: 1px solid var(--border-strong); color: var(--amber);
+      font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
+    .toast.show { opacity: 1; }
+
+    .mobile-rail-btn { display: none; }
 
     body.hud-hidden .topbar,
-    body.hud-hidden .drawer-toggle,
+    body.hud-hidden .left-rail,
     body.hud-hidden .drawer,
     body.hud-hidden .inspector,
-    body.hud-hidden .hint,
-    body.hud-hidden .dock,
-    body.hud-hidden .mobile-dock-toggle,
+    body.hud-hidden .bottom-left,
+    body.hud-hidden .hint-bar,
     body.hud-hidden #hotspots { display: none !important; }
 
-    @media (max-width: 780px) {
-      .hint, .dock-sep, .brand-sub, .fs-pill { display: none; }
-      .topbar { padding: 8px 10px; gap: 6px; }
-      .brand-title { font-size: 12.5px; }
-      .nav-pills { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      .nav-pills::-webkit-scrollbar { display: none; }
-      .nav-link { font-size: 11px; padding: 5px 8px; white-space: nowrap; }
-      .drawer-toggle { top: auto; bottom: 12px; right: 12px; padding: 8px 12px; font-size: 11.5px; }
-      .drawer { top: 56px; bottom: 58px; right: 10px; left: 10px; width: auto; max-height: none; }
-      .mobile-dock-toggle { display: inline-flex; align-items: center; gap: 6px; }
-      .dock {
-        bottom: 54px; left: 10px; right: 10px; transform: none; max-width: none;
-        flex-direction: column; align-items: stretch; gap: 6px; padding: 8px;
-        border-radius: 14px;
-      }
-      .dock.mobile-collapsed { display: none; }
-      .dock-group { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-      .dock-group .btn { white-space: nowrap; font-size: 11px; padding: 6px 9px; }
-      .inspector { top: auto; left: 12px; right: 12px; bottom: 56px; width: auto; }
+    @media (max-width: 960px) {
+      .hint-bar, .nav-mini, .fs-pill, .kbd { display: none; }
+      .topbar { padding: 6px 8px; gap: 5px; }
+      .brand-title { font-size: 12px; }
+      .hbtn { font-size: 11px; padding: 5px 7px; }
+      .mobile-rail-btn { display: inline-flex; }
+      .left-rail { top: 106px; width: 215px; max-height: calc(100vh - 175px); }
+      .drawer { top: 106px; bottom: 12px; left: 10px; right: 10px; width: auto; }
+      .inspector, .inspector.drawer-open { left: 10px; right: 10px; bottom: 12px; width: auto; }
     }
   </style>
 </head>
@@ -204,80 +257,169 @@
   <div id="canvas-host"></div>
   <div id="hotspots"></div>
   <div id="dims" style="display:none;"></div>
+  <div class="toast" id="toast"></div>
 
-  <div class="topbar">
-    <div class="brand">
-      <div class="brand-dot"></div>
-      <div>
-        <div class="brand-title">2700K Bedroom 3D Space · HD True-to-Scale</div>
-        <div class="brand-sub">2.81 m × 4.87 m × 2.50 m · UK King Bed · 55" OLED · 175 cm ALEX Desk</div>
+  <!-- Architectural Top Bar -->
+  <header class="topbar glass">
+    <div class="tb-group">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-title">Bedroom 2 · 2.81×4.87 m</span>
+        <span class="fs-pill" id="fsBadge">Feng Shui 9.5/10</span>
       </div>
-      <span class="fs-pill" id="fsBadge">Feng Shui 9.5/10</span>
+
+      <div class="seg" role="group" aria-label="Before / After">
+        <button class="hbtn" id="btnModeBase" title="Current room before redesign (B)">Base</button>
+        <button class="hbtn active" id="btnModeNew" title="2700K Redesign (B)">Redesign <span class="kbd">B</span></button>
+      </div>
+
+      <div class="seg" role="group" aria-label="Camera Mode">
+        <button class="hbtn active" id="camModeDollhouse" title="3D Cutaway Orbit">3D Dollhouse</button>
+        <button class="hbtn" id="camModePlan" title="True Orthographic 2D Floor Plan">2D Plan</button>
+        <button class="hbtn" id="camModeWalk" title="Eye-level 1.65 m Walkthrough">Walkthrough</button>
+      </div>
     </div>
 
-    <nav class="nav-pills" aria-label="Project Navigation">
-      <a class="nav-link" href="../index.html">Hub</a>
-      <a class="nav-link active" href="index.html">3D Space</a>
-      <a class="nav-link" href="../shop/index.html">Shopping List (£794.34)</a>
-      <a class="nav-link" href="../install-guide/index.html">Install Guide</a>
-      <a class="nav-link" href="../renders/renders/gallery.html">Renders</a>
-      <a class="nav-link" href="../feng-shui/index.html">Feng Shui</a>
-    </nav>
-  </div>
+    <div class="tb-group">
+      <button class="hbtn pill-bg" id="btnCutaway" title="Lower outer walls to waist height (C)">Cutaway <span class="kbd">C</span></button>
+      <button class="hbtn pill-bg" id="btnGrid" title="Floor grid A-C/1-5 & Compass (G)">Grid <span class="kbd">G</span></button>
+      <button class="hbtn pill-bg" id="btnMeasure" title="Click floor to measure distances (P)">Measure <span class="kbd">P</span></button>
+      <button class="hbtn pill-bg" id="btnMove" title="Drag furniture, R=Rotate 90°, Arrows=5cm (M)">Move <span class="kbd">M</span></button>
+      <button class="hbtn pill-bg" id="btnDims" title="Show true-scale mm/cm labels">Scale</button>
+      <button class="hbtn pill-bg mobile-rail-btn" id="btnRailToggle">Views &amp; Layers ▾</button>
 
-  <button class="drawer-toggle" id="drawerToggle" type="button">
-    <span>Items (21)</span>
-    <span>£794.34</span>
-  </button>
+      <nav class="nav-mini" aria-label="Project Navigation">
+        <a href="../index.html">Hub</a>
+        <a href="../shop/index.html">Shop</a>
+        <a href="../install-guide/index.html">Install</a>
+        <a href="../renders/renders/gallery.html">Renders</a>
+        <a href="../feng-shui/index.html">Feng Shui</a>
+      </nav>
 
-  <button class="mobile-dock-toggle" id="mobileDockToggle" type="button">Cameras &amp; Toggles ▾</button>
-
-  <aside class="drawer collapsed" id="drawer">
-    <div class="drawer-head">
-      <h2>21 Selected UK Picks</h2>
-      <span class="drawer-total">£794.34 live</span>
+      <button class="hbtn active" id="drawerToggle" type="button">
+        <span id="drawerBtnLabel">Budget (21) · £794.34</span>
+      </button>
     </div>
-    <div class="drawer-list" id="drawerList"></div>
-    <div class="drawer-foot">
-      <a href="../shop/index.html">Open Full Storefront →</a>
+  </header>
+
+  <!-- Left Rail: Views, Layers & Feng Shui -->
+  <aside class="left-rail glass" id="leftRail">
+    <div>
+      <div class="rail-sec-title"><span>Room Jumps</span></div>
+      <div class="rail-stack" id="camButtons">
+        <button class="rail-btn active" data-cam="doorway"><span>1. Doorway Wide</span></button>
+        <button class="rail-btn" data-cam="bedToDesk"><span>2. Bed → Desk</span></button>
+        <button class="rail-btn" data-cam="tvWall"><span>3. TV &amp; Wardrobe</span></button>
+        <button class="rail-btn" data-cam="bedWall"><span>4. Bed Wall</span></button>
+        <button class="rail-btn" data-cam="desk"><span>5. 175cm ALEX Desk</span></button>
+        <button class="rail-btn" data-cam="dollhouse"><span>6. Isometric Orbit</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="rail-sec-title"><span>Redesign Layers</span></div>
+      <div class="rail-stack" id="layerButtons">
+        <button class="rail-btn toggle-on" data-layer="furniture"><span><span class="layer-dot" style="background:#ffb454;display:inline-block;margin-right:6px;"></span>Furniture &amp; Shelves</span><span>ON</span></button>
+        <button class="rail-btn toggle-on" data-layer="lighting"><span><span class="layer-dot" style="background:#ffe08a;display:inline-block;margin-right:6px;"></span>2700K Lighting</span><span>ON</span></button>
+        <button class="rail-btn toggle-on" data-layer="textiles"><span><span class="layer-dot" style="background:#e6b89c;display:inline-block;margin-right:6px;"></span>Rug &amp; Textiles</span><span>ON</span></button>
+        <button class="rail-btn toggle-on" data-layer="plants"><span><span class="layer-dot" style="background:#63c78d;display:inline-block;margin-right:6px;"></span>Faux Plants</span><span>ON</span></button>
+        <button class="rail-btn toggle-on" data-layer="art"><span><span class="layer-dot" style="background:#e68a5c;display:inline-block;margin-right:6px;"></span>Warm Horizon Art</span><span>ON</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="rail-sec-title"><span>Feng Shui &amp; Scene</span></div>
+      <div class="rail-stack">
+        <button class="rail-btn toggle-on" id="btnCurtains"><span>Curtains: Drawn</span></button>
+        <button class="rail-btn toggle-on" id="btnDoor"><span>Door: Closed</span></button>
+        <button class="rail-btn toggle-on" id="btnLights"><span>Bedtime Yin</span></button>
+        <button class="rail-btn" id="btnCeiling"><span>Ceiling: Auto</span></button>
+        <button class="rail-btn toggle-on" id="btnPins"><span>3D Pins: ON</span></button>
+      </div>
     </div>
   </aside>
 
+  <!-- Right Shopping & Budget Drawer -->
+  <aside class="drawer glass collapsed" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <h2>Shopping &amp; Budget</h2>
+        <div style="font-size:10.5px;color:var(--muted);" id="drawerCountSub">21 / 21 active in 3D</div>
+      </div>
+      <span class="drawer-total" id="drawerTotal">£794.34</span>
+    </div>
+    <div class="drawer-filters">
+      <input class="drawer-search" id="drawerSearch" type="search" placeholder="Filter by item, store, or category…" />
+      <div class="filter-pills" id="drawerFilterPills">
+        <button class="fpill active" data-cat="all">All</button>
+        <button class="fpill" data-cat="furniture">Furniture</button>
+        <button class="fpill" data-cat="lighting">Lighting</button>
+        <button class="fpill" data-cat="textiles">Textiles</button>
+        <button class="fpill" data-cat="plants">Plants</button>
+        <button class="fpill" data-cat="art">Art</button>
+      </div>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+    <div class="drawer-foot">
+      <a href="../shop/index.html">Open Full Storefront &amp; 1-Click Baskets →</a>
+    </div>
+  </aside>
+
+  <!-- Raycast Furniture & Product Inspector -->
   <div class="inspector" id="inspector">
     <button class="inspector-close" id="inspectorClose" aria-label="Close">×</button>
-    <div class="inspector-cat" id="insCat"></div>
+    <div class="ins-top">
+      <span class="inspector-cat" id="insCat"></span>
+      <span class="fit-badge" id="insFit">✓ Fits · 0 Clashes</span>
+    </div>
     <div class="inspector-title" id="insTitle"></div>
+    <div class="ins-dims" id="insDims"></div>
     <div class="inspector-loc" id="insLoc"></div>
+    <div class="ins-move-hint" id="insMoveHint">Drag on floor to move · <strong>R</strong> = Rotate 90° · <strong>Arrows</strong> = 5 cm nudge · <strong>Ctrl+Z</strong> = Undo</div>
     <div class="inspector-row">
       <div class="inspector-price" id="insPrice"></div>
       <div class="inspector-btns">
-        <a class="inspector-link ghost" id="insShopLink" href="../shop/index.html">In Shop List →</a>
+        <button class="inspector-link ghost" id="insCopyPos" type="button">Copy Pos</button>
+        <a class="inspector-link ghost" id="insShopLink" href="../shop/index.html">Shop List →</a>
         <a class="inspector-link" id="insLink" target="_blank" rel="noopener noreferrer">Store →</a>
       </div>
     </div>
   </div>
 
-  <div class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan · WASD to walk · Toggle Scale for exact mm/cm callouts</div>
-
-  <div class="dock">
-    <div class="dock-group" id="camButtons">
-      <button class="btn active" data-cam="doorway">1. Doorway</button>
-      <button class="btn" data-cam="bedToDesk">2. Bed → Desk</button>
-      <button class="btn" data-cam="tvWall">3. TV &amp; Wardrobe</button>
-      <button class="btn" data-cam="bedWall">4. Bed Wall</button>
-      <button class="btn" data-cam="desk">5. 175cm Desk</button>
-      <button class="btn" data-cam="dollhouse">Dollhouse</button>
+  <!-- Bottom-Left Compass + Measure Pins / Move Controls -->
+  <div class="bottom-left">
+    <div class="compass-badge glass" title="North = Balcony Window (2165 mm)">
+      <span class="compass-n">N</span>
+      <span class="compass-s">S</span>
+      <span class="compass-w">W</span>
+      <span class="compass-e">E</span>
+      <div class="compass-needle"></div>
     </div>
-    <div class="dock-sep"></div>
-    <div class="dock-group">
-      <button class="btn toggle-on" id="btnCurtains">Curtains: Drawn</button>
-      <button class="btn toggle-on" id="btnDoor">Door: Closed</button>
-      <button class="btn toggle-on" id="btnLights">2700K Evening</button>
-      <button class="btn toggle-on" id="btnCanvas">Art: ON</button>
-      <button class="btn" id="btnDims">Scale: OFF</button>
-      <button class="btn toggle-on" id="btnPins">Pins: ON</button>
+
+    <div class="tool-tray glass" id="measureTray">
+      <div class="tool-tray-head">
+        <span>📏 Measure Mode — Click floor (or Shift+Click anytime)</span>
+      </div>
+      <div class="pins-list" id="measureList">No points dropped yet. Click anywhere on the floor to measure wall distances &amp; spans.</div>
+      <div class="tool-actions">
+        <button class="hbtn pill-bg" id="btnCopyPins" type="button">Copy All</button>
+        <button class="hbtn pill-bg" id="btnClearPins" type="button">Clear Pins</button>
+      </div>
+    </div>
+
+    <div class="tool-tray glass" id="moveTray">
+      <div class="tool-tray-head">
+        <span>✋ Move Mode — Drag furniture · R = 90° · Arrows = 5 cm</span>
+      </div>
+      <div class="tool-actions">
+        <button class="hbtn pill-bg" id="btnRotate90" type="button">Rotate 90° (R)</button>
+        <button class="hbtn pill-bg" id="btnUndoMove" type="button">Undo (Ctrl+Z)</button>
+        <button class="hbtn pill-bg" id="btnResetLayout" type="button">Reset Layout</button>
+      </div>
     </div>
   </div>
+
+  <div class="hint-bar" id="hintBar">Click any furniture to inspect · Drag to orbit · Scroll to zoom · B = Base/Redesign · G = Grid · P = Measure · M = Move</div>
 
   <script type="importmap">
     {
@@ -292,6 +434,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { createGridAndCompass, createPinManager, createFurnitureMover } from './tools.js';
 
     // =========================================================================
     // TRUE-TO-SCALE FLOOR PLAN DIMENSIONS (Bedroom 2: 2.81 m x 4.87 m x 2.50 m)
@@ -306,7 +449,18 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0b0908);
 
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.04, 40);
+    const perspCam = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.04, 40);
+    const orthoFrustum = 7.4;
+    const aspect0 = window.innerWidth / window.innerHeight;
+    const orthoCam = new THREE.OrthographicCamera(
+      (-orthoFrustum * aspect0) / 2, (orthoFrustum * aspect0) / 2,
+      orthoFrustum / 2, -orthoFrustum / 2, 0.1, 40
+    );
+    orthoCam.position.set(0, 14, 0.001);
+    orthoCam.up.set(0, 0, -1);
+    orthoCam.lookAt(0, 0, 0);
+    let activeCam = perspCam;
+    const camera = perspCam;
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -675,9 +829,9 @@
     scene.add(hallway);
 
     // East structural plaster pillar (exact 325mm wide x 65mm deep, 1260mm from South wall -> z = +1.0125)
-    box(0.065, H, 0.325, matPlaster, HW - 0.0325, H / 2, 1.0125, scene, true, true);
+    const eastPillar = box(0.065, H, 0.325, matPlaster, HW - 0.0325, H / 2, 1.0125, scene, true, true);
     // West structural plaster pillar (exact 318mm wide x 70mm deep, 1290mm from SW door/South wall -> z = +0.986)
-    box(0.070, H, 0.318, matPlaster, -HW + 0.035, H / 2, 0.986, scene, true, true);
+    const westPillar = box(0.070, H, 0.318, matPlaster, -HW + 0.035, H / 2, 0.986, scene, true, true);
 
     // Detailed skirting boards with top bevel
     box(0.018, 0.11, L, matWhiteMatte, HW - 0.009, 0.055, 0, scene, false, true);
@@ -920,15 +1074,16 @@
     duvetMesh.castShadow = true; duvetMesh.receiveShadow = true;
     bedGroup.add(duvetMesh);
 
-    // Chunky Waffle Oatmeal Throw draped across foot of UK King bed + side overhangs + fringe tassels
+    // Chunky Waffle Oatmeal Throw draped across foot of UK King bed + side overhangs + fringe tassels (item-12)
+    const throwGroup = new THREE.Group();
     const throwX = HW - 0.14 - 1.52;
-    box(0.58, 0.026, 1.52, matWaffle, throwX, 0.562, bedCenterZ, bedGroup);
-    box(0.58, 0.24, 0.022, matWaffle, throwX, 0.44, bedCenterZ - 0.76, bedGroup);
-    box(0.58, 0.24, 0.022, matWaffle, throwX, 0.44, bedCenterZ + 0.76, bedGroup);
-    // Individual knotted tassels on South draped edge
+    box(0.58, 0.026, 1.52, matWaffle, throwX, 0.562, bedCenterZ, throwGroup);
+    box(0.58, 0.24, 0.022, matWaffle, throwX, 0.44, bedCenterZ - 0.76, throwGroup);
+    box(0.58, 0.24, 0.022, matWaffle, throwX, 0.44, bedCenterZ + 0.76, throwGroup);
     for (let t = 0; t < 18; t++) {
-      box(0.012, 0.055, 0.012, matCreamLinen, throwX - 0.26 + t * 0.0305, 0.30, bedCenterZ + 0.76, bedGroup, false, false);
+      box(0.012, 0.055, 0.012, matCreamLinen, throwX - 0.26 + t * 0.0305, 0.30, bedCenterZ + 0.76, throwGroup, false, false);
     }
+    bedGroup.add(throwGroup);
 
     // Tailored beveled rectangular pillows (real upholstered square/lumbar cushion silhouettes)
     function addPlushPillow(w, h, d, mat, x, y, z, rotZ = 0.16) {
@@ -956,14 +1111,14 @@
     addPlushPillow(0.18, 0.38, 0.62, matCharcoal, HW - 0.26, 0.69, bedCenterZ - 0.36, 0.12);
     addPlushPillow(0.18, 0.38, 0.62, matCharcoal, HW - 0.26, 0.69, bedCenterZ + 0.36, 0.12);
     // 2x Dunelm Cartmel washed cream linen cushions (item-10)
-    addPlushPillow(0.16, 0.38, 0.46, matCreamLinen, HW - 0.42, 0.67, bedCenterZ - 0.30, 0.20);
-    addPlushPillow(0.16, 0.38, 0.46, matCreamLinen, HW - 0.42, 0.67, bedCenterZ + 0.30, 0.20);
+    const creamCushion1 = addPlushPillow(0.16, 0.38, 0.46, matCreamLinen, HW - 0.42, 0.67, bedCenterZ - 0.30, 0.20);
+    const creamCushion2 = addPlushPillow(0.16, 0.38, 0.46, matCreamLinen, HW - 0.42, 0.67, bedCenterZ + 0.30, 0.20);
     // 1x Dunelm terracotta chenille lumbar cushion (item-11)
-    addPlushPillow(0.14, 0.25, 0.54, matTerracotta, HW - 0.57, 0.62, bedCenterZ, 0.24);
+    const lumbarCushion = addPlushPillow(0.14, 0.25, 0.54, matTerracotta, HW - 0.57, 0.62, bedCenterZ, 0.24);
     scene.add(bedGroup);
 
     // IKEA FEJKA 9cm trailing vine in North headboard cubby (item-23)
-    createTrailingPlant(HW - 0.08, 0.85, bedCenterZ - 0.56, -1, 0, 0x1a1a1c, 0.20);
+    const feikaVine = createTrailingPlant(HW - 0.08, 0.85, bedCenterZ - 0.56, -1, 0, 0x1a1a1c, 0.20);
 
     // Ivory Geometric Fringe Area Rug (item-9) with real knotted tassels along both short ends
     const rugGroup = new THREE.Group();
@@ -1075,7 +1230,7 @@
 
     const bedShelf = createFloatingShelf(HW - 0.095, 1.74, -0.115, -Math.PI / 2);
     addBooks(bedShelf, -0.26, 5);
-    createTrailingPlant(HW - 0.10, 1.76, 0.16, -1, 0, 0xe4ddd2, 0.46);
+    const bedShelfPothos = createTrailingPlant(HW - 0.10, 1.76, 0.16, -1, 0, 0xe4ddd2, 0.46);
 
     // Leaning White Full-Length Standing Mirror + Brass Anti-Tip Strap (between chest & East 325x65mm pillar)
     const mirror = new THREE.Group();
@@ -1088,13 +1243,13 @@
     box(0.10, 0.014, 0.024, matBrass, HW - 0.055, 1.48, 0.615, scene, false, false);
 
     // 70 cm Leaf Zeylanica Snake Plant shielding East 325x65mm pillar 90° corner
-    createSnakePlant(HW - 0.26, 0, 1.015, 1.15, 0x18181a);
+    const tallSnakePlant = createSnakePlant(HW - 0.26, 0, 1.015, 1.15, 0x18181a);
 
     // East Bay 80 cm Floating Oak Shelf south of pillar
     const eastBayShelf = createFloatingShelf(HW - 0.095, 1.74, 1.595, -Math.PI / 2);
     addBooks(eastBayShelf, -0.24, 4);
-    createMiniSucculent(HW - 0.10, 1.76, 1.79);
-    createMiniSucculent(HW - 0.10, 1.76, 1.89);
+    const eastSucc1 = createMiniSucculent(HW - 0.10, 1.76, 1.79);
+    const eastSucc2 = createMiniSucculent(HW - 0.10, 1.76, 1.89);
 
     // =========================================================================
     // 5. WEST WALL — Hinged Door, Oak Chest, 2-Section Wardrobe, 55" OLED TV, Arlington Cover
@@ -1141,7 +1296,7 @@
     box(0.34, 0.018, 0.36, matOak, 0, 0.565, 0, westChest);
     box(0.34, 0.018, 0.36, matOak, 0, 0.755, 0, westChest);
     scene.add(westChest);
-    createTrailingPlant(-HW + 0.25, 0.96, 1.027, 1, 0, 0xe4ddd2, 0.36);
+    const westCabinetPothos = createTrailingPlant(-HW + 0.25, 0.96, 1.027, 1, 0, 0xe4ddd2, 0.36);
 
     // Tall Strictly TWO-SECTION Charcoal/White Wardrobe (56cm x 120cm x 212cm, flush against West pillar at Y=1608mm -> z=+0.227)
     const wardrobe = new THREE.Group();
@@ -1174,30 +1329,39 @@
     box(0.075, 0.062, 0.88, matBlackMatte, 0.048, 0.99, 0, mediaZone);
     box(0.018, 0.20, 0.032, matWhiteMatte, 0.010, 0.90, 0, mediaZone);
 
+    // Bare white UK panel radiator (visible in Base / Before mode)
+    const baseRadiator = new THREE.Group();
+    box(0.09, 0.60, 1.00, matWhiteAlex, 0.055, 0.42, 0, baseRadiator);
+    for (let f = -11; f <= 11; f++) box(0.012, 0.56, 0.018, matWhiteMatte, 0.104, 0.42, f * 0.042, baseRadiator, false, true);
+    baseRadiator.visible = false;
+    mediaZone.add(baseRadiator);
+
     // Detailed Vida Designs Arlington White Slatted Radiator Cover w/ Overhanging Beveled Oak Top (item-1)
-    // 19cm deep x 112cm wide x 80cm tall
-    box(0.17, 0.78, 1.06, matRecessDark, 0.085, 0.39, 0, mediaZone, false, false); // dark radiator recess
-    box(0.19, 0.80, 0.065, matWhiteMatte, 0.095, 0.40, -0.528, mediaZone); // left stile
-    box(0.19, 0.80, 0.065, matWhiteMatte, 0.095, 0.40, 0.528, mediaZone);  // right stile
-    box(0.19, 0.095, 1.02, matWhiteMatte, 0.095, 0.752, 0, mediaZone);     // top rail
-    box(0.19, 0.095, 1.02, matWhiteMatte, 0.095, 0.048, 0, mediaZone);     // bottom rail
-    // 19 real white vertical MDF slats with dark air-gap depth
+    const arlingtonGroup = new THREE.Group();
+    box(0.17, 0.78, 1.06, matRecessDark, 0.085, 0.39, 0, arlingtonGroup, false, false);
+    box(0.19, 0.80, 0.065, matWhiteMatte, 0.095, 0.40, -0.528, arlingtonGroup);
+    box(0.19, 0.80, 0.065, matWhiteMatte, 0.095, 0.40, 0.528, arlingtonGroup);
+    box(0.19, 0.095, 1.02, matWhiteMatte, 0.095, 0.752, 0, arlingtonGroup);
+    box(0.19, 0.095, 1.02, matWhiteMatte, 0.095, 0.048, 0, arlingtonGroup);
     for (let s = -9; s <= 9; s++) {
-      box(0.022, 0.62, 0.028, matWhiteMatte, 0.179, 0.40, s * 0.052, mediaZone);
+      box(0.022, 0.62, 0.028, matWhiteMatte, 0.179, 0.40, s * 0.052, arlingtonGroup);
     }
-    // Overhanging beveled natural oak top shelf (22cm x 118cm x 3.2cm)
-    box(0.22, 0.032, 1.18, matOak, 0.11, 0.816, 0, mediaZone);
+    box(0.22, 0.032, 1.18, matOak, 0.11, 0.816, 0, arlingtonGroup);
+    mediaZone.add(arlingtonGroup);
     scene.add(mediaZone);
 
     // Trailing English Ivy on window-side end of radiator cover oak top (item-21)
-    createTrailingPlant(-HW + 0.12, 0.832, -1.86, 1, 0, 0x8e8880, 0.38);
+    const radiatorIvy = createTrailingPlant(-HW + 0.12, 0.832, -1.86, 1, 0, 0x8e8880, 0.38);
 
     // NW Corner 80cm Monstera Deliciosa (item-18) + Happy Homewares GU10 Floor Canister Uplight (item-7)
-    createMonstera(-HW + 0.32, 0, -HL + 0.32);
+    const monstera = createMonstera(-HW + 0.32, 0, -HL + 0.32);
+    const uplightGroup = new THREE.Group();
+    uplightGroup.position.set(-HW + 0.12, 0, -HL + 0.18);
     const uplight = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.048, 0.15, 18), matBlackMatte);
-    uplight.position.set(-HW + 0.12, 0.075, -HL + 0.18); scene.add(uplight);
+    uplight.position.y = 0.075; uplightGroup.add(uplight);
     const uplightTop = new THREE.Mesh(new THREE.CircleGeometry(0.036, 16), matLED2700);
-    uplightTop.rotation.x = -Math.PI / 2; uplightTop.position.set(-HW + 0.12, 0.152, -HL + 0.18); scene.add(uplightTop);
+    uplightTop.rotation.x = -Math.PI / 2; uplightTop.position.y = 0.152; uplightGroup.add(uplightTop);
+    scene.add(uplightGroup);
 
     // =========================================================================
     // 6. SOUTH WALL — TRUE 175 CM OAK DESK ON EXACT IKEA ALEX 5-DRAWER UNITS (36 x 58 x 70 cm)
@@ -1298,7 +1462,7 @@
     scene.add(deskGroup);
 
     // Mini succulent on desk doorway corner (item-24)
-    createMiniSucculent(-0.34, 0.738, HL - 0.14);
+    const deskSucc = createMiniSucculent(-0.34, 0.738, HL - 0.14);
 
     // Contoured Secretlab Woven-Fabric Ergonomic Gaming Chair
     const chair = new THREE.Group();
@@ -1333,11 +1497,11 @@
     // Two Staggered 80 cm Dunelm Oak Floating Shelves above 175 cm Desk (item-2 x2)
     const deskShelfUpper = createFloatingShelf(0.76, 1.92, HL - 0.095, Math.PI);
     addBooks(deskShelfUpper, -0.18, 4);
-    createTrailingPlant(1.06, 1.94, HL - 0.10, 0, -1, 0xe4ddd2, 0.44);
+    const deskShelfPothos = createTrailingPlant(1.06, 1.94, HL - 0.10, 0, -1, 0xe4ddd2, 0.44);
 
     const deskShelfLower = createFloatingShelf(0.12, 1.62, HL - 0.095, Math.PI);
     addBooks(deskShelfLower, -0.24, 3);
-    createSnakePlant(-0.14, 1.64, HL - 0.10, 0.52, 0xf2efe9);
+    const deskSnakePlant = createSnakePlant(-0.14, 1.64, HL - 0.10, 0.52, 0xf2efe9);
 
     // =========================================================================
     // 7. CEILING PERFORATED DRUM PENDANTS & UNIFIED 2700K LIGHTING RIG
@@ -1396,31 +1560,56 @@
     };
 
     // =========================================================================
-    // 8. 20 SELECTED UK PRODUCTS PINS + TRUE-TO-SCALE DIMENSION CALLOUTS
+    // 8. 21 SELECTED UK PRODUCTS, LAYER GROUPS, INTERACTION TOOLS & ARCHITECTURAL CONTROLLER
     // =========================================================================
     const PRODUCTS = [
-      { id: 1,  cat: 'Furniture & Shelving', title: 'Vida Designs Arlington Radiator Cover', price: '£40.00', store: 'Dunelm', loc: 'West wall beneath 55" OLED TV (19×112×80 cm)', pos: [-HW + 0.20, 0.60, bedCenterZ], cam: [0.30, 1.12, -0.78], url: 'https://www.dunelm.com/product/vida-designs-arlington-radiator-cover-1000249223?defaultSkuId=30949006&colour=White&size=Medium' },
-      { id: 2,  cat: 'Furniture & Shelving', title: 'Floating Natural Oak Shelves (×4, 80cm)', price: '£64.00', store: 'Dunelm', loc: '1× bedside, 1× East bay, 2× staggered above 175 cm desk', pos: [0.76, 1.95, HL - 0.14], cam: [0.22, 1.50, 0.68], url: 'https://www.dunelm.com/product/oak-floating-shelf-1000187492?branchCode=0675&defaultSkuId=30733544&colour=Oak+Brown&size=L+80cm' },
-      { id: 3,  cat: '2700K Warm Lighting',  title: 'HARPER LIVING Brass Picture Light', price: '£38.99', store: 'Amazon UK', loc: 'Centered above UK King walnut headboard & Warm Horizon art', pos: [HW - 0.18, 2.04, bedCenterZ], cam: [-0.42, 1.45, bedCenterZ], url: 'https://www.amazon.co.uk/HARPER-LIVING-Rechargeable-Dimmable-Dartboard/dp/B0D5S3KX2N?source=ps-sl-shoppingads-lpcontext&smid=A1EJP8Z9KO0GQ5' },
-      { id: 4,  cat: '2700K Warm Lighting',  title: 'IKEA SOLKLINT Brass & Smoked Glass Lamp', price: '£15.00', store: 'IKEA UK', loc: '28 cm fluted glass lamp on 2×2 oak bedside chest', pos: [HW - 0.22, 0.74, -0.455], cam: [-0.20, 1.15, -0.22], url: 'https://www.ikea.com/gb/en/p/solklint-table-lamp-brass-grey-clear-glass-90464279/' },
-      { id: 5,  cat: '2700K Warm Lighting',  title: 'Gritin Under-Shelf LED Bars (4× / 2 packs)', price: '£45.98', store: 'Amazon UK', loc: 'Magnetic 2700K bars beneath all 4 floating oak shelves', pos: [HW - 0.13, 1.71, -0.115], cam: [-0.18, 1.45, -0.10], url: 'https://www.amazon.co.uk/Gritin-5-Brightness-Rechargeable-Lasting-Easy-Installation/dp/B0F1C8ZPBN/ref=sr_1_1_sspa?sr=8-1-spons&aref=myo7tmqNc7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
-      { id: 6,  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', price: '£20.99', store: 'Amazon UK', loc: 'Rear edge of 175 cm oak desk over IKEA ALEX units', pos: [0.45, 0.80, HL - 0.05], cam: [0.15, 1.32, 0.90], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
-      { id: 7,  cat: '2700K Warm Lighting',  title: 'Happy Homewares GU10 Floor Uplight', price: '£30.90', store: 'Amazon UK', loc: 'Behind NW corner Monstera (off in Bedtime Yin mode)', pos: [-HW + 0.12, 0.16, -HL + 0.18], cam: [-0.10, 0.98, -1.05], url: 'https://www.amazon.co.uk/Black-Uplighter-Capability-Happy-Homewares/dp/B07CYXWBZP?source=ps-sl-shoppingads-lpcontext&psc=1&smid=A175QCGS6J39RX' },
-      { id: 8,  cat: '2700K Warm Lighting',  title: 'Philips B22 2700K LED Bulbs (×4)', price: '£23.52', store: 'Screwfix', loc: 'Overhead perforated drum pendants & lamp', pos: [0, 2.08, -1.22], cam: [-0.72, 1.40, 0.65], url: 'https://www.screwfix.com/c/electrical-lighting/light-bulbs/cat8350001?brand=philips&capfittingtype=b22' },
-      { id: 9,  cat: 'Rug & Soft Textiles',  title: 'Nora / Tatum Ivory Geometric Rug (160×213 cm)', price: '£178.99', store: 'Rugs Direct', loc: '160×213 cm full bedroom rug anchored beside UK King bed & oak chest', pos: [0.02, 0.05, -0.22], cam: [-0.68, 1.35, 1.05], url: 'https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612827518&country=GB' },
-      { id: 10, cat: 'Rug & Soft Textiles',  title: 'Cartmel Cream Linen Cushions (×2)', price: '£40.00', store: 'Dunelm', loc: 'Upright against UK King walnut headboard', pos: [HW - 0.42, 0.72, bedCenterZ - 0.30], cam: [-0.45, 1.25, -1.35], url: 'https://www.dunelm.com/product/cartmel-linen-cushion-43x43cm-apricot-1000164747?defaultSkuId=30697838&branchCode=0675' },
-      { id: 11, cat: 'Rug & Soft Textiles',  title: 'Chenille Terracotta Lumbar Cushion', price: '£8.00', store: 'Dunelm', loc: 'Centered in front of linen cushions', pos: [HW - 0.57, 0.66, bedCenterZ], cam: [-0.45, 1.25, -1.35], url: 'https://www.dunelm.com/product/chenille-spot-rectangular-cushion-1000211078?defaultSkuId=30663312&branchCode=0675' },
-      { id: 12, cat: 'Rug & Soft Textiles',  title: 'Chunky Waffle Oatmeal Throw', price: '£30.00', store: 'Dunelm', loc: 'Draped across foot of UK King charcoal duvet', pos: [throwX, 0.58, bedCenterZ], cam: [-0.82, 1.28, -0.52], url: 'https://www.dunelm.com/product/chunky-waffle-throw-1000278984?defaultSkuId=30998572' },
-      { id: 17, cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', price: '£11.99', store: 'Screwfix', loc: 'Lightweight wall mounting & cable clips (use wall plugs for shelves/TV)', pos: [HW - 0.05, 1.18, bedCenterZ], cam: [-0.45, 1.38, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
-      { id: 18, cat: 'Faux Plants',          title: 'Leaf 80cm Artificial Monstera', price: '£35.99', store: 'Tesco', loc: 'NW window corner in woven seagrass basket', pos: [-HW + 0.32, 0.56, -HL + 0.32], cam: [0.20, 1.22, -0.95], url: 'https://www.tesco.com/shop/en-GB/products/325613049' },
-      { id: 19, cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', price: '£27.99', store: 'Amazon UK', loc: 'Matte-black pot shielding East 325×65 mm structural pillar', pos: [HW - 0.26, 0.46, 1.015], cam: [-0.30, 1.22, 0.35], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
-      { id: 20, cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', price: '£57.98', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West 400×360 mm oak cabinet', pos: [-HW + 0.25, 1.08, 1.027], cam: [0.35, 1.26, 1.45], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
-      { id: 21, cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', price: '£32.99', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.86], cam: [0.30, 1.15, -1.00], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
-      { id: 22, cat: 'Faux Plants',          title: 'Oairse 33cm White-Pot Snake Plant', price: '£18.99', store: 'Amazon UK', loc: 'Lower staggered floating oak shelf above PC desk', pos: [-0.14, 1.82, HL - 0.12], cam: [0.18, 1.42, 0.78], url: 'https://www.amazon.co.uk/Artificial-Sansevieria-Decorative-Bathroom-Decoration/dp/B0BHNVNHK8/ref=sr_1_1?sr=8-1' },
-      { id: 23, cat: 'Faux Plants',          title: 'IKEA FEJKA 9cm Hanging Vine', price: '£9.15', store: 'Amazon UK', loc: 'North cubby of UK King walnut headboard', pos: [HW - 0.08, 0.96, bedCenterZ - 0.56], cam: [0.08, 1.24, -1.62], url: 'https://www.amazon.co.uk/IKEA-artificial-potted-outdoor-hanging/dp/B07QQRD8GL/ref=sr_1_6?sr=8-6' },
-      { id: 24, cat: 'Faux Plants',          title: 'Mini White-Pot Succulents (Set of 4)', price: '£7.89', store: 'Amazon UK', loc: 'East bay oak shelf & doorway corner of 175 cm desk', pos: [-0.34, 0.82, HL - 0.14], cam: [0.05, 1.22, 0.95], url: 'https://www.amazon.co.uk/Artificial-Succulent-Ceramic-Decorative-Accessories/dp/B0894N9VRW/ref=sr_1_8?sr=8-8' },
-      { id: 27, cat: 'Wall Art & Feature',   title: '"Warm Horizon" Framed Canvas (100×75 cm)', price: '£55.00', store: 'MYPICTURE UK', loc: 'Oak vintage flair floating frame centered above UK King headboard', pos: [HW - 0.05, 1.60, bedCenterZ], cam: [-0.45, 1.50, bedCenterZ], url: 'https://www.my-picture.co.uk/wall-decor/framed-canvas-prints.jsf' }
+      { id: 1,  layer: 'furniture', cat: 'Furniture & Shelving', title: 'Vida Designs Arlington Radiator Cover', priceNum: 40.00, price: '£40.00', dims: '1120 × 190 × 800 mm', fit: '✓ 620 mm aisle clear', store: 'Dunelm', loc: 'West wall beneath 55" OLED TV (overhanging oak top at 816 mm)', pos: [-HW + 0.20, 0.60, bedCenterZ], cam: [0.30, 1.12, -0.78], url: 'https://www.dunelm.com/product/vida-designs-arlington-radiator-cover-1000249223?defaultSkuId=30949006&colour=White&size=Medium' },
+      { id: 2,  layer: 'furniture', cat: 'Furniture & Shelving', title: 'Floating Natural Oak Shelves (×4, 80cm)', priceNum: 64.00, price: '£64.00', dims: '800 × 190 × 38 mm (×4)', fit: '✓ Fits · Wall plugs req.', store: 'Dunelm', loc: '1× bedside, 1× East bay, 2× staggered above 175 cm desk', pos: [0.76, 1.95, HL - 0.14], cam: [0.22, 1.50, 0.68], url: 'https://www.dunelm.com/product/oak-floating-shelf-1000187492?branchCode=0675&defaultSkuId=30733544&colour=Oak+Brown&size=L+80cm' },
+      { id: 3,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'HARPER LIVING Brass Picture Light', priceNum: 38.99, price: '£38.99', dims: '480 × 165 × 26 mm', fit: '✓ 105 mm above canvas', store: 'Amazon UK', loc: 'Centered above UK King walnut headboard & Warm Horizon art', pos: [HW - 0.18, 2.04, bedCenterZ], cam: [-0.42, 1.45, bedCenterZ], url: 'https://www.amazon.co.uk/HARPER-LIVING-Rechargeable-Dimmable-Dartboard/dp/B0D5S3KX2N?source=ps-sl-shoppingads-lpcontext&smid=A1EJP8Z9KO0GQ5' },
+      { id: 4,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'IKEA SOLKLINT Brass & Smoked Glass Lamp', priceNum: 15.00, price: '£15.00', dims: 'Ø 180 × 280 mm', fit: '✓ Fits · Bedside Yin', store: 'IKEA UK', loc: '28 cm fluted glass lamp on 2×2 oak bedside chest', pos: [HW - 0.22, 0.74, -0.455], cam: [-0.20, 1.15, -0.22], url: 'https://www.ikea.com/gb/en/p/solklint-table-lamp-brass-grey-clear-glass-90464279/' },
+      { id: 5,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Gritin Under-Shelf LED Bars (4× / 2 packs)', priceNum: 45.98, price: '£45.98', dims: '280 × 32 × 12 mm (×4)', fit: '✓ Magnetic under-shelf', store: 'Amazon UK', loc: 'Magnetic 2700K bars beneath all 4 floating oak shelves', pos: [HW - 0.13, 1.71, -0.115], cam: [-0.18, 1.45, -0.10], url: 'https://www.amazon.co.uk/Gritin-5-Brightness-Rechargeable-Lasting-Easy-Installation/dp/B0F1C8ZPBN/ref=sr_1_1_sspa?sr=8-1-spons&aref=myo7tmqNc7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
+      { id: 6,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', priceNum: 20.99, price: '£20.99', dims: '1680 × 12 × 12 mm', fit: '✓ Rear desk bevel', store: 'Amazon UK', loc: 'Rear edge of 175 cm oak desk over IKEA ALEX units', pos: [0.45, 0.80, HL - 0.05], cam: [0.15, 1.32, 0.90], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
+      { id: 7,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Happy Homewares GU10 Floor Uplight', priceNum: 30.90, price: '£30.90', dims: 'Ø 96 × 150 mm', fit: '✓ Tucked behind Monstera', store: 'Amazon UK', loc: 'Behind NW corner Monstera (off in Bedtime Yin mode)', pos: [-HW + 0.12, 0.16, -HL + 0.18], cam: [-0.10, 0.98, -1.05], url: 'https://www.amazon.co.uk/Black-Uplighter-Capability-Happy-Homewares/dp/B07CYXWBZP?source=ps-sl-shoppingads-lpcontext&psc=1&smid=A175QCGS6J39RX' },
+      { id: 8,  layer: 'lighting',  cat: '2700K Warm Lighting',  title: 'Philips B22 2700K LED Bulbs (×4)', priceNum: 23.52, price: '£23.52', dims: 'B22 Bayonet · 2700K', fit: '✓ Standard UK pendants', store: 'Screwfix', loc: 'Overhead perforated drum pendants & lamp', pos: [0, 2.08, -1.22], cam: [-0.72, 1.40, 0.65], url: 'https://www.screwfix.com/c/electrical-lighting/light-bulbs/cat8350001?brand=philips&capfittingtype=b22' },
+      { id: 9,  layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Nora / Tatum Ivory Geometric Rug (160×213 cm)', priceNum: 178.99, price: '£178.99', dims: '1600 × 2130 × 18 mm', fit: '✓ Verified 160×213 cm', store: 'Rugs Direct', loc: '160×213 cm full bedroom rug anchored beside UK King bed & oak chest', pos: [0.02, 0.05, -0.115], cam: [-0.68, 1.35, 1.05], url: 'https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612827518&country=GB' },
+      { id: 10, layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Cartmel Cream Linen Cushions (×2)', priceNum: 40.00, price: '£40.00', dims: '430 × 430 × 160 mm (×2)', fit: '✓ UK King proportional', store: 'Dunelm', loc: 'Upright against UK King walnut headboard', pos: [HW - 0.42, 0.72, bedCenterZ - 0.30], cam: [-0.45, 1.25, -1.30], url: 'https://www.dunelm.com/product/cartmel-linen-cushion-43x43cm-apricot-1000164747?defaultSkuId=30697838&branchCode=0675' },
+      { id: 11, layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Chenille Terracotta Lumbar Cushion', priceNum: 8.00, price: '£8.00', dims: '540 × 250 × 140 mm', fit: '✓ Fits · Earth accent', store: 'Dunelm', loc: 'Centered in front of linen cushions', pos: [HW - 0.57, 0.66, bedCenterZ], cam: [-0.45, 1.25, -1.30], url: 'https://www.dunelm.com/product/chenille-spot-rectangular-cushion-1000211078?defaultSkuId=30663312&branchCode=0675' },
+      { id: 12, layer: 'textiles',  cat: 'Rug & Soft Textiles',  title: 'Chunky Waffle Oatmeal Throw', priceNum: 30.00, price: '£30.00', dims: '1500 × 2000 mm draped', fit: '✓ UK King bed foot', store: 'Dunelm', loc: 'Draped across foot of UK King charcoal duvet', pos: [throwX, 0.58, bedCenterZ], cam: [-0.82, 1.28, -0.50], url: 'https://www.dunelm.com/product/chunky-waffle-throw-1000278984?defaultSkuId=30998572' },
+      { id: 17, layer: 'furniture', cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', priceNum: 11.99, price: '£11.99', dims: '12-pack Medium/Large', fit: '✓ Light mounts only', store: 'Screwfix', loc: 'Lightweight wall mounting & cable clips (use wall plugs for shelves/TV)', pos: [HW - 0.05, 1.18, bedCenterZ], cam: [-0.45, 1.38, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
+      { id: 18, layer: 'plants',    cat: 'Faux Plants',          title: 'Leaf 80cm Artificial Monstera', priceNum: 35.99, price: '£35.99', dims: 'Ø 370 × 800 mm', fit: '✓ 0 clashes w/ curtains', store: 'Tesco', loc: 'NW window corner in woven seagrass basket', pos: [-HW + 0.32, 0.56, -HL + 0.32], cam: [0.20, 1.22, -0.95], url: 'https://www.tesco.com/shop/en-GB/products/325613049' },
+      { id: 19, layer: 'plants',    cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', priceNum: 27.99, price: '£27.99', dims: 'Ø 210 × 700 mm', fit: '✓ Shields E. 325×65 pillar', store: 'Amazon UK', loc: 'Matte-black pot shielding East 325×65 mm structural pillar', pos: [HW - 0.26, 0.46, 1.015], cam: [-0.30, 1.22, 0.35], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
+      { id: 20, layer: 'plants',    cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', priceNum: 57.98, price: '£57.98', dims: '700 mm drape (×3)', fit: '✓ Fits · 400×360 cabinet', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West 400×360 mm oak cabinet', pos: [-HW + 0.25, 1.08, 1.027], cam: [0.35, 1.26, 1.45], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
+      { id: 21, layer: 'plants',    cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', priceNum: 32.99, price: '£32.99', dims: '430 mm drape (×2)', fit: '✓ Radiator oak ledge', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.86], cam: [0.30, 1.15, -1.00], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
+      { id: 22, layer: 'plants',    cat: 'Faux Plants',          title: 'Oairse 33cm White-Pot Snake Plant', priceNum: 18.99, price: '£18.99', dims: 'Ø 110 × 330 mm', fit: '✓ Fits · Lower desk shelf', store: 'Amazon UK', loc: 'Lower staggered floating oak shelf above PC desk', pos: [-0.14, 1.82, HL - 0.12], cam: [0.18, 1.42, 0.78], url: 'https://www.amazon.co.uk/Artificial-Sansevieria-Decorative-Bathroom-Decoration/dp/B0BHNVNHK8/ref=sr_1_1?sr=8-1' },
+      { id: 23, layer: 'plants',    cat: 'Faux Plants',          title: 'IKEA FEJKA 9cm Hanging Vine', priceNum: 9.15, price: '£9.15', dims: 'Ø 90 × 200 mm', fit: '✓ Headboard cubby', store: 'Amazon UK', loc: 'North cubby of UK King walnut headboard', pos: [HW - 0.08, 0.96, bedCenterZ - 0.56], cam: [0.08, 1.24, -1.55], url: 'https://www.amazon.co.uk/IKEA-artificial-potted-outdoor-hanging/dp/B07QQRD8GL/ref=sr_1_6?sr=8-6' },
+      { id: 24, layer: 'plants',    cat: 'Faux Plants',          title: 'Mini White-Pot Succulents (Set of 4)', priceNum: 7.89, price: '£7.89', dims: '64 × 64 × 85 mm (×4)', fit: '✓ East bay & desk corner', store: 'Amazon UK', loc: 'East bay oak shelf & doorway corner of 175 cm desk', pos: [-0.34, 0.82, HL - 0.14], cam: [0.05, 1.22, 0.95], url: 'https://www.amazon.co.uk/Artificial-Succulent-Ceramic-Decorative-Accessories/dp/B0894N9VRW/ref=sr_1_8?sr=8-8' },
+      { id: 27, layer: 'art',       cat: 'Wall Art & Feature',   title: '"Warm Horizon" Framed Canvas (100×75 cm)', priceNum: 55.00, price: '£55.00', dims: '1000 × 750 × 32 mm', fit: '✓ 300 DPI print master', store: 'MYPICTURE UK', loc: 'Oak vintage flair floating frame centered above UK King headboard', pos: [HW - 0.05, 1.60, bedCenterZ], cam: [-0.45, 1.50, bedCenterZ], url: 'https://www.my-picture.co.uk/wall-decor/framed-canvas-prints.jsf' }
     ];
+
+    // Map every purchase item ID to its 3D scene objects (for per-item, per-layer, and Base/Redesign toggles!)
+    const ITEM_OBJECTS = {
+      1:  [arlingtonGroup],
+      2:  [bedShelf, eastBayShelf, deskShelfUpper, deskShelfLower],
+      3:  [picLight, picLightWash],
+      4:  [solklint],
+      5:  shelfWashes.flatMap(w => [w.led, w.wash]),
+      6:  [deskLedBar, deskWallGlow],
+      7:  [uplightGroup],
+      8:  [],
+      9:  [rugGroup],
+      10: [creamCushion1, creamCushion2],
+      11: [lumbarCushion],
+      12: [throwGroup],
+      17: [],
+      18: [monstera],
+      19: [tallSnakePlant],
+      20: [bedShelfPothos, westCabinetPothos, deskShelfPothos],
+      21: [radiatorIvy],
+      22: [deskSnakePlant],
+      23: [feikaVine],
+      24: [eastSucc1, eastSucc2, deskSucc],
+      27: [canvasGroup]
+    };
 
     const DIMENSIONS = [
       { label: 'UK King Bed · 150 × 200 cm (300 mm from window)', pos: [0.30, 0.62, bedCenterZ] },
@@ -1437,6 +1626,72 @@
       { label: 'SW Door · 76.2 cm Leaf', pos: [-1.00, 1.20, HL - 0.06] }
     ];
 
+    // Cutaway walls list (smoothly lowered to waist height when Cutaway C is toggled)
+    const CUTAWAY_ITEMS = [
+      { obj: eastWall, h: H },
+      { obj: westWall, h: H },
+      { obj: southDeskWall, h: H },
+      { obj: eastPillar, h: H },
+      { obj: westPillar, h: H }
+    ];
+
+    // Spatial Tools (Grid & Compass, Measure Pins, Furniture Move/Rotate/Undo)
+    const gridOverlay = createGridAndCompass(scene, W, L);
+    const pinManager = createPinManager(scene, W, L);
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    const mover = createFurnitureMover(scene, () => activeCam, controls, renderer.domElement, W, L, (evType, sel) => {
+      if (evType === 'select') {
+        if (sel) showInspectorForSelectable(sel);
+      } else if (evType === 'transform' && sel) {
+        showInspectorForSelectable(sel);
+      } else if (evType === 'reset') {
+        showToast('Layout reset to true-scale CAD positions');
+        if (sel) showInspectorForSelectable(sel);
+      }
+    });
+
+    // Register movable & raycast-clickable furniture & hero items
+    mover.register({ id: 'bed',       name: 'UK King Bed (Walnut Headboard)', object: bedGroup,       dims: '1500 × 2000 × 1140 mm', fit: '✓ 300 mm from window', cat: 'Existing Furniture', loc: 'Starts 300 mm from North window wall, 620 mm clear to radiator cover', price: 'Existing', productId: 12 });
+    mover.register({ id: 'bedChest',  name: '2×2 Oak Bedside Chest',          object: bedChest,       dims: '980 × 440 × 540 mm',    fit: '✓ Fits · South of bed', cat: 'Existing Furniture', loc: 'Full-length 4-drawer oak bedside unit holding IKEA SOLKLINT lamp', price: 'Existing', productId: 4 });
+    mover.register({ id: 'mirror',    name: 'Leaning White Full Mirror',      object: mirror,         dims: '450 × 140 × 1540 mm',   fit: '✓ Tethered w/ brass strap', cat: 'Existing Furniture', loc: 'Between 2×2 oak chest and East 325×65 mm structural pillar', price: 'Existing' });
+    mover.register({ id: 'wardrobe',  name: '2-Section Charcoal/White Wardrobe', object: wardrobe,    dims: '1200 × 560 × 2120 mm',  fit: '✓ Flush to West pillar', cat: 'Existing Furniture', loc: 'Flush against North edge of 318×70 mm West pillar (bare top)', price: 'Existing' });
+    mover.register({ id: 'westCab',   name: 'West Narrow Oak Cabinet',        object: westChest,      dims: '400 × 360 × 960 mm',    fit: '✓ Backed to 70mm pillar', cat: 'Existing Furniture', loc: '2 bottom drawers + 3 open shelves, backed against 318×70 mm West pillar', price: 'Existing', productId: 20 });
+    mover.register({ id: 'pedalBin',  name: 'Stainless Steel Pedal Bin',      object: pedalBin,       dims: '240 × 360 × 650 mm',    fit: '✓ 186 mm to SW door', cat: 'Existing Furniture', loc: 'Immediately South of the 400×360 mm oak cabinet along West wall', price: 'Existing' });
+    mover.register({ id: 'desk',      name: '175 cm Oak Desk + 2× IKEA ALEX', object: deskGroup,      dims: '1750 × 650 × 740 mm',   fit: '✓ 165 mm to door · 1030 mm knee', cat: 'Existing Furniture', loc: 'Two 36×58×70 cm IKEA ALEX 5-drawer units under 175 cm oak top', price: 'Existing', productId: 6 });
+    mover.register({ id: 'chair',     name: 'Secretlab Ergonomic Chair',      object: chair,          dims: '680 × 680 × 1260 mm',   fit: '✓ 1070 mm rollback', cat: 'Existing Furniture', loc: 'Woven charcoal fabric chair centered at 175 cm desk', price: 'Existing' });
+    mover.register({ id: 'rug',       name: 'Nora / Tatum Ivory Fringe Rug',  object: rugGroup,       dims: '1600 × 2130 × 18 mm',   fit: '✓ Verified 160×213 cm', cat: 'Rug & Soft Textiles', loc: 'Anchored across central aisle beside UK King bed', price: '£178.99', productId: 9 });
+    mover.register({ id: 'monstera',  name: 'Leaf 80cm Monstera Deliciosa',   object: monstera,       dims: 'Ø 370 × 800 mm',        fit: '✓ 0 CAD clashes', cat: 'Faux Plants', loc: 'NW window corner in seagrass basket', price: '£35.99', productId: 18 });
+    mover.register({ id: 'snake',     name: 'Leaf 70cm Zeylanica Snake Plant', object: tallSnakePlant, dims: 'Ø 210 × 700 mm',       fit: '✓ Shields East pillar', cat: 'Faux Plants', loc: 'Shields 325×65 mm East structural pillar corner', price: '£27.99', productId: 19 });
+    mover.register({ id: 'solklint',  name: 'IKEA SOLKLINT Table Lamp',       object: solklint,       dims: 'Ø 180 × 280 mm',        fit: '✓ Bedtime Yin', cat: '2700K Warm Lighting', loc: 'Fluted smoked-glass lamp on 2×2 oak chest', price: '£15.00', productId: 4 });
+    mover.register({ id: 'uplight',   name: 'Happy Homewares GU10 Uplight',   object: uplightGroup,   dims: 'Ø 96 × 150 mm',         fit: '✓ Behind Monstera', cat: '2700K Warm Lighting', loc: 'Hidden behind NW Monstera basket', price: '£30.90', productId: 7 });
+    mover.register({ id: 'canvas',    name: '"Warm Horizon" Framed Canvas',   object: canvasGroup,    dims: '1000 × 750 × 32 mm',    fit: '✓ 100×75 Oak Float', cat: 'Wall Art & Feature', loc: 'Centered above UK King headboard under brass picture light', price: '£55.00', productId: 27 });
+    mover.register({ id: 'arlington', name: 'Arlington Radiator Cover',       object: arlingtonGroup, dims: '1120 × 190 × 800 mm',   fit: '✓ 620 mm aisle clear', cat: 'Furniture & Shelving', loc: 'West wall directly beneath 55" OLED TV & soundbar', price: '£40.00', productId: 1 });
+    mover.loadSavedLayout();
+
+    // State
+    let sceneVersion = 'new'; // 'base' | 'new'
+    let cameraMode = 'dollhouse'; // 'dollhouse' | 'plan' | 'walkthrough'
+    let cutaway = false;
+    let ceilingOverride = null; // null (auto) | 'hide' | 'show'
+    let gridVisible = false;
+    let measureMode = false;
+    let moveMode = false;
+    let curtainsDrawn = true, doorClosed = true, lightMode = 'bedtime', pinsVisible = true, dimsVisible = false;
+    const layerState = { furniture: true, lighting: true, textiles: true, plants: true, art: true };
+    const itemIncluded = {};
+    PRODUCTS.forEach((p) => { itemIncluded[p.id] = true; });
+    let drawerFilter = 'all', drawerQuery = '';
+    let activeInspectorObj = null;
+
+    const drawerEl = document.getElementById('drawer');
     const drawerList = document.getElementById('drawerList');
     const hotspotsEl = document.getElementById('hotspots');
     const dimsEl = document.getElementById('dims');
@@ -1445,12 +1700,6 @@
     const dimEls = [];
 
     PRODUCTS.forEach((p) => {
-      const row = document.createElement('div');
-      row.className = 'item-row'; row.dataset.id = p.id;
-      row.innerHTML = `<div class="item-top"><span>#${p.id} ${p.title}</span><span class="item-price">${p.price}</span></div><div class="item-meta"><span>${p.store}</span><span>${p.cat}</span></div>`;
-      row.addEventListener('click', () => focusProduct(p));
-      drawerList.appendChild(row);
-
       const pin = document.createElement('button');
       pin.type = 'button'; pin.className = 'pin'; pin.dataset.id = p.id;
       pin.innerHTML = `${p.id}<span class="pin-label">${p.title} · ${p.price}</span>`;
@@ -1466,39 +1715,125 @@
       dimEls.push({ el, vec: new THREE.Vector3(...d.pos) });
     });
 
+    function isProductVisible(p) {
+      return sceneVersion === 'new' && layerState[p.layer] && itemIncluded[p.id];
+    }
+
+    function syncVisibilityAndBudget() {
+      let activeTotal = 0;
+      let activeCount = 0;
+      PRODUCTS.forEach((p) => {
+        const vis = isProductVisible(p);
+        if (vis) { activeTotal += p.priceNum; activeCount++; }
+        const objs = ITEM_OBJECTS[p.id] || [];
+        objs.forEach((o) => { o.visible = vis; });
+      });
+
+      // Bare radiator appears when Arlington cover (item-1) is hidden or in Base mode
+      baseRadiator.visible = !isProductVisible(PRODUCTS[0]);
+
+      // Sync light intensities with Base / Lighting layer / item visibility
+      applyLightMode(lightMode, true);
+
+      // Update live budget readouts
+      const fmt = '£' + activeTotal.toFixed(2);
+      document.getElementById('drawerTotal').textContent = fmt;
+      document.getElementById('drawerCountSub').textContent =
+        sceneVersion === 'base' ? 'Base mode (0 additions shown)' : `${activeCount} / ${PRODUCTS.length} active in 3D`;
+      document.getElementById('drawerBtnLabel').textContent = `Budget (${activeCount}) · ${fmt}`;
+
+      renderDrawerList();
+      mover.updateBox();
+    }
+
+    function renderDrawerList() {
+      drawerList.innerHTML = '';
+      const q = drawerQuery.trim().toLowerCase();
+      PRODUCTS.forEach((p) => {
+        if (drawerFilter !== 'all' && p.layer !== drawerFilter) return;
+        if (q && !(p.title + ' ' + p.store + ' ' + p.cat).toLowerCase().includes(q)) return;
+        const vis = isProductVisible(p);
+        const row = document.createElement('div');
+        row.className = 'item-row' + (vis ? '' : ' excluded');
+        row.dataset.id = p.id;
+        row.innerHTML = `
+          <input type="checkbox" class="item-chk" ${itemIncluded[p.id] ? 'checked' : ''} title="Include in 3D & Budget" />
+          <div class="item-body">
+            <div class="item-top"><span>#${p.id} ${p.title}</span><span class="item-price">${p.price}</span></div>
+            <div class="item-meta"><span>${p.store}</span><span>${p.dims}</span></div>
+          </div>
+        `;
+        const chk = row.querySelector('.item-chk');
+        chk.addEventListener('click', (e) => {
+          e.stopPropagation();
+          itemIncluded[p.id] = chk.checked;
+          if (sceneVersion === 'base' && chk.checked) setSceneVersion('new');
+          else syncVisibilityAndBudget();
+        });
+        row.addEventListener('click', () => focusProduct(p));
+        drawerList.appendChild(row);
+      });
+    }
+
+    function showInspectorForProduct(p) {
+      activeInspectorObj = { type: 'product', data: p };
+      document.getElementById('insCat').textContent = `${p.cat} · ${p.store}`;
+      document.getElementById('insFit').textContent = p.fit || '✓ Fits';
+      document.getElementById('insTitle').textContent = p.title;
+      document.getElementById('insDims').textContent = `Dimensions: ${p.dims}`;
+      document.getElementById('insLoc').textContent = p.loc;
+      document.getElementById('insPrice').textContent = p.price;
+      const shopLink = document.getElementById('insShopLink');
+      const storeLink = document.getElementById('insLink');
+      shopLink.style.display = 'inline-flex';
+      storeLink.style.display = 'inline-flex';
+      shopLink.href = `../shop/index.html?item=item-${p.id}`;
+      storeLink.href = p.url;
+      document.getElementById('insMoveHint').style.display = moveMode ? 'block' : 'none';
+      inspector.classList.add('visible');
+      inspector.classList.toggle('drawer-open', !drawerEl.classList.contains('collapsed'));
+    }
+
+    function showInspectorForSelectable(sel) {
+      activeInspectorObj = { type: 'selectable', data: sel };
+      const p = sel.productId ? PRODUCTS.find((x) => x.id === sel.productId) : null;
+      const pos = sel.object.position;
+      const distW = Math.round((pos.x + HW) * 1000);
+      const distN = Math.round((pos.z + HL) * 1000);
+      const rotDeg = Math.round(((sel.object.rotation.y * 180) / Math.PI) % 360);
+      document.getElementById('insCat').textContent = sel.cat;
+      document.getElementById('insFit').textContent = sel.fit;
+      document.getElementById('insTitle').textContent = sel.name;
+      document.getElementById('insDims').textContent = `${sel.dims} · Pos W:${distW}mm N:${distN}mm (${rotDeg}°)`;
+      document.getElementById('insLoc').textContent = sel.loc;
+      document.getElementById('insPrice').textContent = sel.price;
+      const shopLink = document.getElementById('insShopLink');
+      const storeLink = document.getElementById('insLink');
+      if (p) {
+        shopLink.style.display = 'inline-flex';
+        storeLink.style.display = 'inline-flex';
+        shopLink.href = `../shop/index.html?item=item-${p.id}`;
+        storeLink.href = p.url;
+      } else {
+        shopLink.style.display = 'none';
+        storeLink.style.display = 'none';
+      }
+      document.getElementById('insMoveHint').style.display = 'block';
+      inspector.classList.add('visible');
+      inspector.classList.toggle('drawer-open', !drawerEl.classList.contains('collapsed'));
+    }
+
     function focusProduct(p, instant = false) {
       document.querySelectorAll('.item-row').forEach((r) => r.classList.toggle('selected', Number(r.dataset.id) === p.id));
       pinEls.forEach(({ pin, product }) => pin.classList.toggle('active', product.id === p.id));
-      document.getElementById('insCat').textContent = `${p.cat} · ${p.store}`;
-      document.getElementById('insTitle').textContent = p.title;
-      document.getElementById('insLoc').textContent = p.loc;
-      document.getElementById('insPrice').textContent = p.price;
-      document.getElementById('insLink').href = p.url;
-      document.getElementById('insShopLink').href = `../shop/index.html?item=item-${p.id}`;
-      inspector.classList.add('visible');
+      mover.selectByProductId(p.id);
+      showInspectorForProduct(p);
+      if (cameraMode === 'plan') setCameraMode('dollhouse');
       flyTo(new THREE.Vector3(...p.cam), new THREE.Vector3(...p.pos), instant);
     }
 
-    document.getElementById('inspectorClose').addEventListener('click', () => {
-      inspector.classList.remove('visible');
-      document.querySelectorAll('.item-row.selected, .pin.active').forEach((el) => el.classList.remove('selected', 'active'));
-    });
-    document.getElementById('drawerToggle').addEventListener('click', () => {
-      document.getElementById('drawer').classList.toggle('collapsed');
-    });
-    const dockEl = document.querySelector('.dock');
-    const mobileDockBtn = document.getElementById('mobileDockToggle');
-    if (window.innerWidth <= 780) {
-      dockEl.classList.add('mobile-collapsed');
-      mobileDockBtn.textContent = 'Cameras & Toggles ▸';
-    }
-    mobileDockBtn.addEventListener('click', () => {
-      const collapsed = dockEl.classList.toggle('mobile-collapsed');
-      mobileDockBtn.textContent = collapsed ? 'Cameras & Toggles ▸' : 'Hide Controls ▾';
-    });
-
     // =========================================================================
-    // 9. CAMERA PRESETS & INTERACTIVE TOGGLES
+    // 9. CAMERA MODES (3D Dollhouse / 2D Ortho Plan / Walkthrough) & PRESETS
     // =========================================================================
     const CAMERAS = {
       doorway:   { pos: [-0.90, 1.48, 2.18],  target: [0.12, 1.04, -1.55] },
@@ -1510,31 +1845,121 @@
     };
 
     let animStart = null;
-    const animDur = 650;
+    const animDur = 620;
     const fromPos = new THREE.Vector3(), toPos = new THREE.Vector3();
     const fromTgt = new THREE.Vector3(), toTgt = new THREE.Vector3();
 
     function flyTo(pos, target, instant = false) {
       if (instant) {
-        camera.position.copy(pos); controls.target.copy(target); controls.update();
+        perspCam.position.copy(pos); controls.target.copy(target); controls.update();
         animStart = null; return;
       }
-      fromPos.copy(camera.position); fromTgt.copy(controls.target);
+      fromPos.copy(perspCam.position); fromTgt.copy(controls.target);
       toPos.copy(pos); toTgt.copy(target); animStart = performance.now();
+    }
+
+    function setCameraMode(mode) {
+      cameraMode = mode;
+      document.getElementById('camModeDollhouse').classList.toggle('active', mode === 'dollhouse');
+      document.getElementById('camModePlan').classList.toggle('active', mode === 'plan');
+      document.getElementById('camModeWalk').classList.toggle('active', mode === 'walkthrough');
+
+      if (mode === 'plan') {
+        activeCam = orthoCam;
+        controls.object = orthoCam;
+        controls.enableRotate = false;
+        orthoCam.position.set(0, 14, -0.18);
+        orthoCam.zoom = 1.0;
+        orthoCam.updateProjectionMatrix();
+        controls.target.set(0, 0, -0.18);
+        controls.update();
+      } else {
+        activeCam = perspCam;
+        controls.object = perspCam;
+        controls.enableRotate = true;
+        if (mode === 'walkthrough') {
+          setPreset('doorway', false);
+        } else if (mode === 'dollhouse') {
+          setPreset('dollhouse', false);
+        }
+      }
     }
 
     function setPreset(name, instant = false) {
       const c = CAMERAS[name]; if (!c) return;
-      document.querySelectorAll('#camButtons .btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
+      if (cameraMode === 'plan') {
+        cameraMode = name === 'dollhouse' ? 'dollhouse' : 'walkthrough';
+        activeCam = perspCam;
+        controls.object = perspCam;
+        controls.enableRotate = true;
+        document.getElementById('camModeDollhouse').classList.toggle('active', cameraMode === 'dollhouse');
+        document.getElementById('camModePlan').classList.remove('active');
+        document.getElementById('camModeWalk').classList.toggle('active', cameraMode === 'walkthrough');
+      }
+      document.querySelectorAll('#camButtons .rail-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
       flyTo(new THREE.Vector3(...c.pos), new THREE.Vector3(...c.target), instant);
     }
-    document.querySelectorAll('#camButtons .btn').forEach((btn) => btn.addEventListener('click', () => setPreset(btn.dataset.cam)));
 
-    let curtainsDrawn = true, doorClosed = true, lightMode = 'evening', canvasVisible = true, pinsVisible = true, dimsVisible = false;
+    function setSceneVersion(v) {
+      sceneVersion = v;
+      document.getElementById('btnModeBase').classList.toggle('active', v === 'base');
+      document.getElementById('btnModeNew').classList.toggle('active', v === 'new');
+      syncVisibilityAndBudget();
+      showToast(v === 'base' ? 'Base Mode — Current Room (Before Redesign)' : 'Redesign Mode — 2700K Warm Evening');
+    }
+
+    function setCutaway(v) {
+      cutaway = Boolean(v);
+      document.getElementById('btnCutaway').classList.toggle('on', cutaway);
+      const factor = cutaway ? 0.25 : 1.0;
+      CUTAWAY_ITEMS.forEach(({ obj, h }) => {
+        obj.scale.y = factor;
+        obj.position.y = (h * factor) * 0.5;
+      });
+      southLintel.visible = !cutaway;
+      northWall.scale.y = factor;
+      doorPivot.scale.y = factor;
+      doorPivot.position.y = 1.02 * factor;
+    }
+
+    function setGridVisible(v) {
+      gridVisible = Boolean(v);
+      gridOverlay.setVisible(gridVisible);
+      document.getElementById('btnGrid').classList.toggle('on', gridVisible);
+    }
+
+    function setMeasureMode(v) {
+      measureMode = Boolean(v);
+      if (measureMode && moveMode) setMoveMode(false);
+      document.getElementById('btnMeasure').classList.toggle('on', measureMode);
+      document.getElementById('measureTray').classList.toggle('visible', measureMode || pinManager.getPins().length > 0);
+      renderer.domElement.style.cursor = measureMode ? 'crosshair' : (moveMode ? 'grab' : '');
+    }
+
+    function setMoveMode(v) {
+      moveMode = Boolean(v);
+      if (moveMode && measureMode) setMeasureMode(false);
+      mover.setEnabled(moveMode);
+      document.getElementById('btnMove').classList.toggle('on', moveMode);
+      document.getElementById('moveTray').classList.toggle('visible', moveMode);
+      document.getElementById('insMoveHint').style.display = moveMode ? 'block' : 'none';
+    }
+
+    function refreshMeasureUI() {
+      const list = pinManager.getPins();
+      const box = document.getElementById('measureList');
+      if (!list.length) {
+        box.textContent = 'Click anywhere on the floor to drop pins & measure mm spans.';
+      } else {
+        box.innerHTML = list.map((p) => `<div>${p.text}</div>`).join('');
+      }
+      document.getElementById('measureTray').classList.toggle('visible', measureMode || list.length > 0);
+    }
+
     const btnCurtains = document.getElementById('btnCurtains');
     const btnDoor = document.getElementById('btnDoor');
     const btnLights = document.getElementById('btnLights');
-    const btnCanvas = document.getElementById('btnCanvas');
+    const btnCeiling = document.getElementById('btnCeiling');
     const btnDims = document.getElementById('btnDims');
     const btnPins = document.getElementById('btnPins');
     const fsBadge = document.getElementById('fsBadge');
@@ -1544,16 +1969,19 @@
       if (curtainsDrawn) score += 0.6;
       if (doorClosed) score += 0.7;
       if (lightMode === 'bedtime') score += 0.5;
-      if (!canvasVisible) score -= 0.2;
+      if (!isProductVisible(PRODUCTS.find(x => x.id === 27))) score -= 0.2;
       fsBadge.textContent = `Feng Shui ${score.toFixed(1)}/10`;
     }
 
-    function applyLightMode(mode) {
+    function applyLightMode(mode, silent = false) {
       lightMode = mode;
-      const isBedtime = mode === 'bedtime';
-      const isBright = mode === 'bright';
-      btnLights.textContent = isBedtime ? 'Bedtime Yin' : (isBright ? 'Bright Inspect' : '2700K Evening');
-      btnLights.classList.toggle('toggle-on', !isBright);
+      const isBase = sceneVersion === 'base';
+      const isBedtime = !isBase && mode === 'bedtime';
+      const isBright = isBase || mode === 'bright';
+      const lightsOn = !isBase && layerState.lighting;
+
+      btnLights.querySelector('span').textContent = isBedtime ? 'Light: Bedtime Yin' : (mode === 'bright' ? 'Light: Bright Inspect' : 'Light: 2700K Evening');
+      btnLights.classList.toggle('toggle-on', mode !== 'bright');
 
       ambient.intensity = isBright ? 1.35 : (isBedtime ? 0.26 : 0.36);
       ambient.color.setHex(isBright ? 0xffffff : 0xffdfb8);
@@ -1562,32 +1990,32 @@
 
       lightRefs.pendantBed.intensity  = isBedtime ? 1.25 : (isBright ? 1.8 : 3.0);
       lightRefs.pendantDesk.intensity = isBedtime ? 0.65 : (isBright ? 1.8 : 2.8);
-      lightRefs.solklint.intensity    = isBedtime ? 1.50 : 1.35;
-      lightRefs.picLight.intensity    = isBedtime ? 1.35 : 1.25;
-      lightRefs.tvBias.intensity      = isBedtime ? 0.0  : 0.95;
-      lightRefs.monsteraUp.intensity  = isBedtime ? 0.0  : 1.15;
-      lightRefs.deskGlow.intensity    = isBedtime ? 0.0  : 1.05;
-      lightRefs.bedShelf.intensity    = isBedtime ? 0.50 : 0.65;
-      lightRefs.deskShelf.intensity   = isBedtime ? 0.0  : 0.65;
+      lightRefs.solklint.intensity    = (lightsOn && itemIncluded[4]) ? (isBedtime ? 1.50 : 1.35) : 0;
+      lightRefs.picLight.intensity    = (lightsOn && itemIncluded[3]) ? (isBedtime ? 1.35 : 1.25) : 0;
+      lightRefs.tvBias.intensity      = (!isBase && !isBedtime) ? 0.95 : 0;
+      lightRefs.monsteraUp.intensity  = (lightsOn && itemIncluded[7] && !isBedtime) ? 1.15 : 0;
+      lightRefs.deskGlow.intensity    = (lightsOn && itemIncluded[6] && !isBedtime) ? 1.05 : 0;
+      lightRefs.bedShelf.intensity    = (lightsOn && itemIncluded[5]) ? (isBedtime ? 0.50 : 0.65) : 0;
+      lightRefs.deskShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.65 : 0;
       lightRefs.hallway.intensity     = doorClosed ? 0.20 : 1.20;
 
-      tvGlow.visible = !isBedtime;
+      tvGlow.visible = !isBase && !isBedtime;
       pcGlow.visible = !isBedtime;
-      deskLedBar.visible = !isBedtime;
-      deskWallGlow.visible = !isBedtime;
+      deskLedBar.visible = lightsOn && itemIncluded[6] && !isBedtime;
+      deskWallGlow.visible = lightsOn && itemIncluded[6] && !isBedtime;
       kbGlow.visible = !isBedtime;
-      uplightTop.visible = !isBedtime;
+      uplightTop.visible = lightsOn && itemIncluded[7] && !isBedtime;
       ceilHalo1.material.opacity = isBedtime ? 0.24 : 0.45;
       ceilHalo2.material.opacity = isBedtime ? 0.14 : 0.38;
       picLightWash.material.opacity = isBedtime ? 0.42 : 0.32;
-      updateFengShuiScore();
+      if (!silent) updateFengShuiScore();
     }
 
     function applyCurtains(drawn) {
       curtainsDrawn = !!drawn;
       curtainsClosedGroup.visible = curtainsDrawn;
       curtainsOpenGroup.visible = !curtainsDrawn;
-      btnCurtains.textContent = curtainsDrawn ? 'Curtains: Drawn' : 'Curtains: Open';
+      btnCurtains.querySelector('span').textContent = curtainsDrawn ? 'Curtains: Drawn' : 'Curtains: Open';
       btnCurtains.classList.toggle('toggle-on', curtainsDrawn);
       updateFengShuiScore();
     }
@@ -1595,7 +2023,7 @@
     function applyDoor(closed) {
       doorClosed = !!closed;
       doorPivot.rotation.y = doorClosed ? 0 : Math.PI / 2;
-      btnDoor.textContent = doorClosed ? 'Door: Closed' : 'Door: Open';
+      btnDoor.querySelector('span').textContent = doorClosed ? 'Door: Closed' : 'Door: Open';
       btnDoor.classList.toggle('toggle-on', doorClosed);
       lightRefs.hallway.intensity = doorClosed ? 0.20 : 1.20;
       updateFengShuiScore();
@@ -1604,42 +2032,165 @@
     function applyDims(v) {
       dimsVisible = !!v;
       dimsEl.style.display = dimsVisible ? 'block' : 'none';
-      btnDims.textContent = dimsVisible ? 'Scale: ON' : 'Scale: OFF';
-      btnDims.classList.toggle('toggle-on', dimsVisible);
+      btnDims.classList.toggle('on', dimsVisible);
     }
+
+    // Bind UI buttons
+    document.getElementById('btnModeBase').addEventListener('click', () => setSceneVersion('base'));
+    document.getElementById('btnModeNew').addEventListener('click', () => setSceneVersion('new'));
+    document.getElementById('camModeDollhouse').addEventListener('click', () => setCameraMode('dollhouse'));
+    document.getElementById('camModePlan').addEventListener('click', () => setCameraMode('plan'));
+    document.getElementById('camModeWalk').addEventListener('click', () => setCameraMode('walkthrough'));
+    document.getElementById('btnCutaway').addEventListener('click', () => setCutaway(!cutaway));
+    document.getElementById('btnGrid').addEventListener('click', () => setGridVisible(!gridVisible));
+    document.getElementById('btnMeasure').addEventListener('click', () => setMeasureMode(!measureMode));
+    document.getElementById('btnMove').addEventListener('click', () => setMoveMode(!moveMode));
+    btnDims.addEventListener('click', () => applyDims(!dimsVisible));
+
+    document.querySelectorAll('#camButtons .rail-btn').forEach((btn) => btn.addEventListener('click', () => setPreset(btn.dataset.cam)));
+    document.querySelectorAll('#layerButtons .rail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.layer;
+        layerState[key] = !layerState[key];
+        btn.classList.toggle('toggle-on', layerState[key]);
+        btn.classList.toggle('layer-off', !layerState[key]);
+        btn.lastElementChild.textContent = layerState[key] ? 'ON' : 'OFF';
+        if (sceneVersion === 'base' && layerState[key]) setSceneVersion('new');
+        else syncVisibilityAndBudget();
+      });
+    });
 
     btnCurtains.addEventListener('click', () => applyCurtains(!curtainsDrawn));
     btnDoor.addEventListener('click', () => applyDoor(!doorClosed));
     btnLights.addEventListener('click', () => applyLightMode(lightMode === 'bedtime' ? 'evening' : (lightMode === 'evening' ? 'bright' : 'bedtime')));
-    btnCanvas.addEventListener('click', () => {
-      canvasVisible = !canvasVisible; canvasGroup.visible = canvasVisible;
-      btnCanvas.textContent = canvasVisible ? 'Art: ON' : 'Art: Bare Wall';
-      btnCanvas.classList.toggle('toggle-on', canvasVisible);
-      updateFengShuiScore();
+    btnCeiling.addEventListener('click', () => {
+      ceilingOverride = ceilingOverride === null ? 'hide' : (ceilingOverride === 'hide' ? 'show' : null);
+      btnCeiling.querySelector('span').textContent = ceilingOverride === 'hide' ? 'Ceiling: Hidden' : (ceilingOverride === 'show' ? 'Ceiling: Shown' : 'Ceiling: Auto');
+      btnCeiling.classList.toggle('toggle-on', ceilingOverride === 'hide');
     });
-    btnDims.addEventListener('click', () => applyDims(!dimsVisible));
     btnPins.addEventListener('click', () => {
-      pinsVisible = !pinsVisible; hotspotsEl.style.display = pinsVisible ? 'block' : 'none';
-      btnPins.textContent = pinsVisible ? 'Pins: ON' : 'Pins: OFF';
+      pinsVisible = !pinsVisible;
+      hotspotsEl.style.display = pinsVisible ? 'block' : 'none';
+      btnPins.querySelector('span').textContent = pinsVisible ? '3D Pins: ON' : '3D Pins: OFF';
       btnPins.classList.toggle('toggle-on', pinsVisible);
     });
 
+    document.getElementById('drawerToggle').addEventListener('click', () => {
+      const collapsed = drawerEl.classList.toggle('collapsed');
+      inspector.classList.toggle('drawer-open', !collapsed);
+    });
+    document.getElementById('drawerSearch').addEventListener('input', (e) => { drawerQuery = e.target.value; renderDrawerList(); });
+    document.querySelectorAll('#drawerFilterPills .fpill').forEach((fp) => {
+      fp.addEventListener('click', () => {
+        drawerFilter = fp.dataset.cat;
+        document.querySelectorAll('#drawerFilterPills .fpill').forEach((b) => b.classList.toggle('active', b === fp));
+        renderDrawerList();
+      });
+    });
+
+    document.getElementById('inspectorClose').addEventListener('click', () => {
+      inspector.classList.remove('visible');
+      mover.clearSelection();
+      document.querySelectorAll('.item-row.selected, .pin.active').forEach((el) => el.classList.remove('selected', 'active'));
+    });
+    document.getElementById('insCopyPos').addEventListener('click', () => {
+      const txt = document.getElementById('insTitle').textContent + ' — ' + document.getElementById('insDims').textContent;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast('Copied dimensions & position');
+    });
+
+    document.getElementById('btnCopyPins').addEventListener('click', () => {
+      const txt = pinManager.getPins().map((p) => p.text).join('\n');
+      if (txt) { navigator.clipboard?.writeText(txt).catch(() => {}); showToast('Copied all measure pins'); }
+    });
+    document.getElementById('btnClearPins').addEventListener('click', () => {
+      pinManager.clearPins();
+      refreshMeasureUI();
+    });
+    document.getElementById('btnRotate90').addEventListener('click', () => mover.rotateSelected(Math.PI / 2));
+    document.getElementById('btnUndoMove').addEventListener('click', () => { if (mover.undo()) showToast('Undid last move'); });
+    document.getElementById('btnResetLayout').addEventListener('click', () => mover.resetAll());
+
+    const leftRail = document.getElementById('leftRail');
+    const railToggleBtn = document.getElementById('btnRailToggle');
+    const topbarEl = document.querySelector('.topbar');
+    function syncTopbarOffset() {
+      if (topbarEl) document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+    }
+    syncTopbarOffset();
+    window.addEventListener('resize', syncTopbarOffset);
+    if (window.innerWidth <= 960) leftRail.classList.add('collapsed');
+    railToggleBtn.addEventListener('click', () => {
+      const c = leftRail.classList.toggle('collapsed');
+      railToggleBtn.textContent = c ? 'Views & Layers ▸' : 'Views & Layers ▾';
+    });
+
+    // Canvas click handler: Measure Pin (P / Shift+Click) OR Direct Raycast Furniture Inspect
+    let downPt = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => { downPt = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (e.button !== 0) return;
+      if (Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y) > 6) return;
+      if (measureMode || e.shiftKey) {
+        const pt = mover.raycastFloor(e);
+        if (pt) {
+          const pin = pinManager.addPin(pt.x, pt.z);
+          refreshMeasureUI();
+          showToast(pin.text);
+        }
+        return;
+      }
+      if (!moveMode) {
+        const hit = mover.raycastSelectable(e);
+        if (hit) mover.selectById(hit.id);
+      }
+    });
+
+    // Keyboard shortcuts (De-Putte-91 style: B, C, G, P, M, R, Arrows, Ctrl+Z, WASD)
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      keys[e.code] = true;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (mover.undo()) showToast('Undid last move');
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === 'b') setSceneVersion(sceneVersion === 'base' ? 'new' : 'base');
+      else if (k === 'c') setCutaway(!cutaway);
+      else if (k === 'g') setGridVisible(!gridVisible);
+      else if (k === 'p') setMeasureMode(!measureMode);
+      else if (k === 'm') setMoveMode(!moveMode);
+      else if (k === 'r' && moveMode && mover.getSelected()) mover.rotateSelected(Math.PI / 2);
+      else if (moveMode && mover.getSelected() && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+        e.preventDefault();
+        const step = 0.05;
+        if (e.code === 'ArrowUp') mover.nudgeSelected(0, -step);
+        if (e.code === 'ArrowDown') mover.nudgeSelected(0, step);
+        if (e.code === 'ArrowLeft') mover.nudgeSelected(-step, 0);
+        if (e.code === 'ArrowRight') mover.nudgeSelected(step, 0);
+      }
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // Initial state + URL deep-link support
     applyCurtains(true);
     applyDoor(true);
+    syncVisibilityAndBudget();
     applyLightMode('bedtime');
     setPreset('doorway', true);
 
-    // URL deep-link support: ?focus=item-4, ?cam=tvWall, ?mode=evening, ?hud=0, ?scale=1
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('mode') && ['bedtime', 'evening', 'bright'].includes(urlParams.get('mode'))) {
-      applyLightMode(urlParams.get('mode'));
-    }
+    if (urlParams.get('base') === '1') setSceneVersion('base');
+    if (urlParams.get('mode') && ['bedtime', 'evening', 'bright'].includes(urlParams.get('mode'))) applyLightMode(urlParams.get('mode'));
     if (urlParams.get('curtains') === '0') applyCurtains(false);
     if (urlParams.get('door') === '0') applyDoor(false);
+    if (urlParams.get('cutaway') === '1') setCutaway(true);
+    if (urlParams.get('grid') === '1') setGridVisible(true);
     if (urlParams.get('scale') === '1') applyDims(true);
-    if (urlParams.get('cam') && CAMERAS[urlParams.get('cam')]) {
-      setPreset(urlParams.get('cam'), true);
-    }
+    if (urlParams.get('view') && ['dollhouse', 'plan', 'walkthrough'].includes(urlParams.get('view'))) setCameraMode(urlParams.get('view'));
+    if (urlParams.get('cam') && CAMERAS[urlParams.get('cam')]) setPreset(urlParams.get('cam'), true);
     const focusParam = urlParams.get('focus');
     if (focusParam) {
       const numericId = Number(String(focusParam).replace(/^item-/i, ''));
@@ -1652,22 +2203,20 @@
       hotspotsEl.style.display = 'none';
     }
 
-    const keys = {};
-    window.addEventListener('keydown', (e) => { keys[e.code] = true; });
-    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-
     window.__BEDROOM_3D = {
       setPreset: (name) => setPreset(name, true),
-      setPins: (v) => { pinsVisible = !!v; hotspotsEl.style.display = pinsVisible ? 'block' : 'none'; btnPins.textContent = pinsVisible ? 'Pins: ON' : 'Pins: OFF'; btnPins.classList.toggle('toggle-on', pinsVisible); },
+      setCameraMode,
+      setSceneVersion,
+      setCutaway,
+      setGridVisible,
+      setMeasureMode,
+      setMoveMode,
+      addMeasurePin: (x, z) => { const p = pinManager.addPin(x, z); refreshMeasureUI(); return p; },
+      setPins: (v) => { pinsVisible = !!v; hotspotsEl.style.display = pinsVisible ? 'block' : 'none'; },
       setDims: (v) => applyDims(v),
       setCurtains: (v) => applyCurtains(v),
       setDoor: (v) => applyDoor(v),
       setLightMode: (m) => applyLightMode(m),
-      getRendererInfo: () => {
-        const gl = renderer.getContext();
-        const ext = gl.getExtension('WEBGL_debug_renderer_info');
-        return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unknown';
-      }
     };
 
     const projVec = new THREE.Vector3(), fwd = new THREE.Vector3(), right = new THREE.Vector3();
@@ -1676,14 +2225,14 @@
 
     function projectOverlay(el, vec, checkOcc) {
       const w = window.innerWidth, h = window.innerHeight;
-      projVec.copy(vec).project(camera);
+      projVec.copy(vec).project(activeCam);
       if (projVec.z > 1 || projVec.z < -1) { el.style.display = 'none'; return; }
       const x = (projVec.x * 0.5 + 0.5) * w, y = (-projVec.y * 0.5 + 0.5) * h;
       if (x < -30 || x > w + 30 || y < -30 || y > h + 30) { el.style.display = 'none'; return; }
-      if (checkOcc) {
-        dir.subVectors(vec, camera.position);
+      if (checkOcc && cameraMode !== 'plan') {
+        dir.subVectors(vec, activeCam.position);
         const dist = dir.length();
-        ray.set(camera.position, dir.normalize());
+        ray.set(activeCam.position, dir.normalize());
         const hits = ray.intersectObjects(occluders, true);
         if (hits.length > 0 && hits[0].distance < dist - 0.08) { el.style.display = 'none'; return; }
       }
@@ -1693,27 +2242,28 @@
 
     function animate(now) {
       requestAnimationFrame(animate);
-      if (animStart !== null) {
+      if (animStart !== null && activeCam === perspCam) {
         const t = Math.min(1, (now - animStart) / animDur);
         const ease = 1 - Math.pow(1 - t, 3);
-        camera.position.lerpVectors(fromPos, toPos, ease);
+        perspCam.position.lerpVectors(fromPos, toPos, ease);
         controls.target.lerpVectors(fromTgt, toTgt, ease);
         if (t >= 1) animStart = null;
       }
 
       const spd = 0.030;
-      if (keys.KeyW || keys.KeyS || keys.KeyA || keys.KeyD || keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) {
-        camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
-        right.crossVectors(fwd, camera.up).normalize();
+      if (!moveMode && activeCam === perspCam && (keys.KeyW || keys.KeyS || keys.KeyA || keys.KeyD || keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight)) {
+        perspCam.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+        right.crossVectors(fwd, perspCam.up).normalize();
         const delta = new THREE.Vector3();
         if (keys.KeyW || keys.ArrowUp) delta.addScaledVector(fwd, spd);
         if (keys.KeyS || keys.ArrowDown) delta.addScaledVector(fwd, -spd);
         if (keys.KeyD || keys.ArrowRight) delta.addScaledVector(right, spd);
         if (keys.KeyA || keys.ArrowLeft) delta.addScaledVector(right, -spd);
-        camera.position.add(delta); controls.target.add(delta);
+        perspCam.position.add(delta); controls.target.add(delta);
       }
 
-      const showCeil = camera.position.y < H + 0.15;
+      const autoShowCeil = cameraMode !== 'plan' && !cutaway && activeCam.position.y < H + 0.15;
+      const showCeil = ceilingOverride === 'hide' ? false : (ceilingOverride === 'show' ? true : autoShowCeil);
       ceiling.visible = showCeil;
       ceilHalo1.visible = showCeil;
       ceilHalo2.visible = showCeil;
@@ -1721,16 +2271,27 @@
       pendant2.visible = showCeil;
 
       controls.update();
-      renderer.render(scene, camera);
+      renderer.render(scene, activeCam);
 
-      if (pinsVisible) for (let i = 0; i < pinEls.length; i++) projectOverlay(pinEls[i].pin, pinEls[i].vec, true);
+      if (pinsVisible) {
+        for (let i = 0; i < pinEls.length; i++) {
+          if (isProductVisible(pinEls[i].product)) projectOverlay(pinEls[i].pin, pinEls[i].vec, true);
+          else pinEls[i].pin.style.display = 'none';
+        }
+      }
       if (dimsVisible) for (let i = 0; i < dimEls.length; i++) projectOverlay(dimEls[i].el, dimEls[i].vec, false);
     }
     requestAnimationFrame(animate);
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      const asp = window.innerWidth / window.innerHeight;
+      perspCam.aspect = asp;
+      perspCam.updateProjectionMatrix();
+      orthoCam.left = (-orthoFrustum * asp) / 2;
+      orthoCam.right = (orthoFrustum * asp) / 2;
+      orthoCam.top = orthoFrustum / 2;
+      orthoCam.bottom = -orthoFrustum / 2;
+      orthoCam.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
   </script>
