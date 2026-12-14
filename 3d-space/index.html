@@ -317,7 +317,7 @@
         <button class="rail-btn" data-cam="tvWall"><span>3. TV &amp; Wardrobe</span></button>
         <button class="rail-btn" data-cam="bedWall"><span>4. Bed Wall</span></button>
         <button class="rail-btn" data-cam="desk"><span>5. Desk &amp; Workbench</span></button>
-        <button class="rail-btn" data-cam="workbench"><span>6. Soldering Bench &amp; Pegboard</span></button>
+        <button class="rail-btn" data-cam="workbench"><span>6. SE Corner &amp; Pegboard</span></button>
         <button class="rail-btn" data-cam="pillarCutout"><span>7. Pillar Cutout Close-Up</span></button>
         <button class="rail-btn" data-cam="dollhouse"><span>8. Isometric Orbit</span></button>
       </div>
@@ -865,7 +865,47 @@
       return tex;
     }
 
-    // Build PBR Material Library
+    function makePsuDisplayTexture() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#090c0f'; ctx.fillRect(0, 0, 256, 160);
+      ctx.strokeStyle = '#26303a'; ctx.lineWidth = 4; ctx.strokeRect(4, 4, 248, 152);
+      ctx.fillStyle = '#4be38a'; ctx.font = 'bold 46px monospace';
+      ctx.fillText('12.00 V', 24, 58);
+      ctx.fillStyle = '#ffb454'; ctx.font = 'bold 42px monospace';
+      ctx.fillText('0.450 A', 24, 108);
+      ctx.fillStyle = '#6ec8ff'; ctx.font = 'bold 20px monospace';
+      ctx.fillText('5.40W   CV   OUT', 24, 142);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeMicroscopeScreenTexture() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+      const ctx = c.getContext('2d');
+      // Magnified green PCB with gold traces & QFN IC legs
+      ctx.fillStyle = '#114d2c'; ctx.fillRect(0, 0, 256, 160);
+      ctx.strokeStyle = '#38a15f'; ctx.lineWidth = 4;
+      for (let i = 0; i < 7; i++) {
+        ctx.beginPath(); ctx.moveTo(0, 22 + i * 20); ctx.lineTo(84, 22 + i * 20); ctx.lineTo(106, 42 + i * 13); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(256, 22 + i * 20); ctx.lineTo(172, 22 + i * 20); ctx.lineTo(150, 42 + i * 13); ctx.stroke();
+      }
+      // Magnified SMD microcontroller chip + silver gull-wing pins
+      ctx.fillStyle = '#16181c'; ctx.fillRect(92, 42, 72, 76);
+      ctx.fillStyle = '#d4d8dc';
+      for (let p = 0; p < 6; p++) {
+        ctx.fillRect(80, 48 + p * 11, 12, 5);
+        ctx.fillRect(164, 48 + p * 11, 12, 5);
+      }
+      ctx.fillStyle = '#d9b56c'; ctx.beginPath(); ctx.arc(104, 54, 4, 0, Math.PI * 2); ctx.fill();
+      // Digital microscope crosshair HUD overlay
+      ctx.strokeStyle = 'rgba(255, 190, 92, 0.65)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(128, 12); ctx.lineTo(128, 148); ctx.moveTo(20, 80); ctx.lineTo(236, 80); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 220, 150, 0.85)'; ctx.font = 'bold 13px monospace';
+      ctx.fillText('120x · 1080p · CRI95', 14, 18);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
     const oakMaps = makeWoodMaps('#be8f5d', '#a97b4c', '#744e2b', 7);
     const walnutMaps = makeWoodMaps('#563a28', '#462e1f', '#28180e', 6);
     const carpetMaps = makeCarpetMaps();
@@ -1820,7 +1860,7 @@
 
     // Wall Cable Patch Plate on South internal wall (PC tower sits in the next room over!)
     const wallPatchPlate = new THREE.Group();
-    wallPatchPlate.position.set(0.92, 0.90, HL - 0.005);
+    wallPatchPlate.position.set(0.84, 0.92, HL - 0.005);
     wallPatchPlate.rotation.y = Math.PI;
     // UK 2-Gang Matte-Charcoal Bezel + Crisp White Brush Pass-Through Wall Plate (146 x 86 x 12 mm)
     box(0.152, 0.092, 0.008, matCharcoal, 0, 0, 0.004, wallPatchPlate);
@@ -1836,9 +1876,9 @@
     for (const [dy, dz] of [[-0.007, 0.022], [0.001, 0.028], [0.009, 0.020]]) {
       const cCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(-0.010, dy, 0.012),
-        new THREE.Vector3(0.065, dy - 0.035, dz + 0.034),
-        new THREE.Vector3(0.280, dy - 0.075, dz + 0.044),
-        new THREE.Vector3(0.560, dy - 0.060, 0.095)
+        new THREE.Vector3(0.055, dy - 0.035, dz + 0.034),
+        new THREE.Vector3(0.240, dy - 0.080, dz + 0.044),
+        new THREE.Vector3(0.490, dy - 0.075, 0.095)
       ]);
       wallPatchPlate.add(new THREE.Mesh(new THREE.TubeGeometry(cCurve, 22, 0.0045, 6, false), matBlackMatte));
     }
@@ -2009,6 +2049,206 @@
     // 2) Digital Soldering Station, Iron Stand, Solder Spool & Fume Extractor right beside the mat in front of East pillar cutout
     const lSolderStation = createSolderingStation(lDeskGroup, 1.12, 0.738, 1.02, -Math.PI / 2);
 
+    // =========================================================================
+    // 6C. SE CORNER ELECTRONICS & CHARGING HUB (Zero-Clash 620 x 620 mm Corner)
+    //     1) High-CRI Articulated Working Lamp  2) Benchtop 30V/10A DC PSU
+    //     3) 7" Digital Soldering Microscope    4) 3D-Printed MacBook M1 + iPad Dock
+    //     5) Desktop GaN USB-C + MagSafe Charging Station
+    // =========================================================================
+    const matSpaceGrey = new THREE.MeshStandardMaterial({ color: 0x5d6169, roughness: 0.26, metalness: 0.78 });
+    const mat3dPrintSlate = new THREE.MeshStandardMaterial({ color: 0x353941, roughness: 0.72, metalness: 0.08 });
+    const matCriLed = new THREE.MeshBasicMaterial({ color: 0xfff6e6 });
+    const matPsuScreen = new THREE.MeshBasicMaterial({ map: makePsuDisplayTexture() });
+    const matMicroScreen = new THREE.MeshBasicMaterial({ map: makeMicroscopeScreenTexture() });
+    const matGreenPost = new THREE.MeshStandardMaterial({ color: 0x2c8c4e, roughness: 0.45 });
+
+    // 1) High-CRI 95+ Articulated Architect Working Lamp (clamped at back SE corner, arching over cutting mat)
+    const lTaskLamp = new THREE.Group();
+    const lampBasePos = new THREE.Vector3(1.33, 0.738, 2.35);
+    const lampElbowPos = new THREE.Vector3(1.27, 1.24, 2.16);
+    const lampWristPos = new THREE.Vector3(1.04, 1.32, 1.66);
+    // Heavy desk clamp base + swivel cylinder
+    box(0.068, 0.022, 0.068, matBlackMatte, lampBasePos.x, lampBasePos.y + 0.011, lampBasePos.z, lTaskLamp);
+    const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.065, 16), matBlackMatte);
+    lampPost.position.set(lampBasePos.x, lampBasePos.y + 0.048, lampBasePos.z); lTaskLamp.add(lampPost);
+    // Helper to span sleek twin aluminum struts between two 3D joints
+    function addLampStrut(p1, p2, r = 0.0085) {
+      const dir = new THREE.Vector3().subVectors(p2, p1);
+      const len = dir.length();
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), matBlackMatte);
+      cyl.position.copy(p1).addScaledVector(dir, 0.5);
+      cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      cyl.castShadow = true;
+      lTaskLamp.add(cyl);
+    }
+    const pStart = new THREE.Vector3(lampBasePos.x, lampBasePos.y + 0.075, lampBasePos.z);
+    addLampStrut(pStart, lampElbowPos, 0.009);
+    addLampStrut(pStart.clone().add(new THREE.Vector3(-0.016, 0, -0.016)), lampElbowPos.clone().add(new THREE.Vector3(-0.016, 0, -0.016)), 0.0055);
+    addLampStrut(lampElbowPos, lampWristPos, 0.008);
+    // Brass-accented tension elbow & wrist joint hubs
+    for (const jp of [lampElbowPos, lampWristPos]) {
+      const jnt = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.024, 14), matBrass);
+      jnt.rotation.z = Math.PI / 2; jnt.position.copy(jp); lTaskLamp.add(jnt);
+    }
+    // Wide 42 cm High-CRI Linear Architect LED Bar Head hovering directly over the cutting mat & microscope
+    const lampHead = new THREE.Group();
+    lampHead.position.copy(lampWristPos);
+    lampHead.rotation.y = -Math.PI * 0.48;
+    lampHead.rotation.x = 0.08;
+    box(0.42, 0.018, 0.042, matBlackMatte, 0, 0, 0, lampHead);
+    box(0.40, 0.006, 0.030, matLedOffDiffuser, 0, -0.010, 0, lampHead, false, false);
+    const taskLampBarLit = box(0.39, 0.006, 0.028, matCriLed, 0, -0.011, 0, lampHead, false, false);
+    solderScreenGlows.push(taskLampBarLit);
+    lTaskLamp.add(lampHead);
+    lDeskGroup.add(lTaskLamp);
+
+    // 2) Benchtop 30V 10A Digital DC Power Supply (East-back of corner, angled toward chair)
+    const lBenchPsu = new THREE.Group();
+    lBenchPsu.position.set(1.26, 0.738, 2.07);
+    lBenchPsu.rotation.y = -Math.PI * 0.68;
+    const matPsuChassis = new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.42, metalness: 0.38 });
+    const matPsuFront = new THREE.MeshStandardMaterial({ color: 0xd9dce0, roughness: 0.46, metalness: 0.14 });
+    // Main metal lab enclosure (115 x 148 x 185 mm) + rubber feet + recessed top handle
+    box(0.115, 0.144, 0.185, matPsuChassis, 0, 0.076, 0, lBenchPsu);
+    box(0.110, 0.136, 0.008, matPsuFront, 0, 0.076, 0.094, lBenchPsu);
+    box(0.078, 0.008, 0.012, matBlackMatte, 0, 0.154, 0.01, lBenchPsu); // carry handle top
+    box(0.008, 0.014, 0.012, matBlackMatte, -0.036, 0.148, 0.01, lBenchPsu);
+    box(0.008, 0.014, 0.012, matBlackMatte,  0.036, 0.148, 0.01, lBenchPsu);
+    // Digital 12.00V / 0.450A LED readout panel
+    const psuScreenOff = new THREE.Mesh(new THREE.PlaneGeometry(0.088, 0.056), matSolderScreenOff);
+    psuScreenOff.position.set(0, 0.106, 0.099); lBenchPsu.add(psuScreenOff);
+    const psuScreenLit = new THREE.Mesh(new THREE.PlaneGeometry(0.088, 0.056), matPsuScreen);
+    psuScreenLit.position.set(0, 0.106, 0.100); lBenchPsu.add(psuScreenLit);
+    solderScreenGlows.push(psuScreenLit);
+    // Voltage & Current rotary knobs + OUT toggle button
+    for (const kx of [-0.030, 0.012]) {
+      const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.014, 16), matBlackMatte);
+      dial.rotation.x = Math.PI / 2; dial.position.set(kx, 0.058, 0.102); lBenchPsu.add(dial);
+    }
+    box(0.018, 0.014, 0.008, matGreenPost, 0.038, 0.058, 0.100, lBenchPsu);
+    // 4mm Banana binding posts: Red (+), Green (GND), Black (-)
+    for (const [bx, bMat] of [[-0.032, matToolRed], [0.000, matGreenPost], [0.032, matBlackMatte]]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.016, 12), bMat);
+      post.rotation.x = Math.PI / 2; post.position.set(bx, 0.026, 0.104); lBenchPsu.add(post);
+    }
+    // Neat red & black silicone banana test leads draped forward
+    for (const [lx, lMat] of [[-0.032, matToolRed], [0.032, matBlackMatte]]) {
+      const lead = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(lx, 0.026, 0.112),
+        new THREE.Vector3(lx * 1.15, 0.010, 0.142),
+        new THREE.Vector3(lx * 0.45, 0.006, 0.156)
+      ]);
+      lBenchPsu.add(new THREE.Mesh(new THREE.TubeGeometry(lead, 12, 0.0026, 6, false), lMat));
+    }
+    lDeskGroup.add(lBenchPsu);
+
+    // 3) 7-Inch Digital Soldering Microscope (right beside the A2 cutting mat!)
+    const lMicroscope = new THREE.Group();
+    lMicroscope.position.set(0.95, 0.738, 1.87);
+    lMicroscope.rotation.y = -Math.PI * 0.56;
+    // Heavy anodized black aluminum stage base (140 x 165 x 14 mm) + spring PCB stage clips
+    box(0.140, 0.014, 0.165, matBlackMatte, 0, 0.007, 0, lMicroscope);
+    box(0.048, 0.003, 0.007, matChrome, -0.042, 0.016, 0.018, lMicroscope);
+    box(0.048, 0.003, 0.007, matChrome,  0.042, 0.016, 0.018, lMicroscope);
+    // Vertical brushed-steel focus column at rear of stage (255 mm tall)
+    const mCol = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.255, 14), matChrome);
+    mCol.position.set(0, 0.135, -0.062); mCol.castShadow = true; lMicroscope.add(mCol);
+    // Focus carriage bracket + dual knurled focus wheels
+    box(0.036, 0.042, 0.068, matBlackMatte, 0, 0.158, -0.028, lMicroscope);
+    const fKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.072, 16), matSpaceGrey);
+    fKnob.rotation.z = Math.PI / 2; fKnob.position.set(0, 0.158, -0.044); lMicroscope.add(fKnob);
+    // Vertical optical lens barrel + glowing white LED ring light hovering above stage
+    const mBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.082, 16), matBlackMatte);
+    mBarrel.position.set(0, 0.135, 0.010); mBarrel.castShadow = true; lMicroscope.add(mBarrel);
+    const mRingLit = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.0032, 8, 18), matCriLed);
+    mRingLit.rotation.x = Math.PI / 2; mRingLit.position.set(0, 0.094, 0.010); lMicroscope.add(mRingLit);
+    solderScreenGlows.push(mRingLit);
+    // Tilted 7" HD LCD monitor screen mounted at top of lens barrel (168 x 106 mm)
+    const mScreenGroup = new THREE.Group();
+    mScreenGroup.position.set(0, 0.228, 0.018);
+    mScreenGroup.rotation.x = -0.32;
+    box(0.168, 0.106, 0.014, matBlackMatte, 0, 0, 0, mScreenGroup);
+    const mLcdOff = new THREE.Mesh(new THREE.PlaneGeometry(0.154, 0.092), matSolderScreenOff);
+    mLcdOff.position.z = 0.008; mScreenGroup.add(mLcdOff);
+    const mLcdLit = new THREE.Mesh(new THREE.PlaneGeometry(0.154, 0.092), matMicroScreen);
+    mLcdLit.position.z = 0.009; mScreenGroup.add(mLcdLit);
+    solderScreenGlows.push(mLcdLit);
+    lMicroscope.add(mScreenGroup);
+    // Dual flexible black gooseneck LED side lights arching down toward stage
+    for (const side of [-1, 1]) {
+      const gCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.056, 0.014, -0.055),
+        new THREE.Vector3(side * 0.092, 0.092, -0.032),
+        new THREE.Vector3(side * 0.068, 0.108, 0.018)
+      ]);
+      lMicroscope.add(new THREE.Mesh(new THREE.TubeGeometry(gCurve, 14, 0.0034, 6, false), matBlackMatte));
+      const gTip = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.005, 0.016, 10), matChrome);
+      gTip.position.set(side * 0.068, 0.106, 0.020); gTip.rotation.z = side * 0.7; lMicroscope.add(gTip);
+    }
+    lDeskGroup.add(lMicroscope);
+
+    // 4) 3D-Printed Dual Vertical MacBook M1 & iPad Holder (South-back of corner, zero clash w/ wall patch!)
+    const lAppleDock = new THREE.Group();
+    lAppleDock.position.set(1.10, 0.738, 2.26);
+    lAppleDock.rotation.y = Math.PI;
+    // Matte-slate 3D-printed dual-slot chamfered vertical dock (172 x 92 x 58 mm) w/ subtle ribbed walls
+    box(0.172, 0.018, 0.092, mat3dPrintSlate, 0, 0.009, 0, lAppleDock); // solid weighted base
+    // 3 vertical fin walls forming 2 tailored slots (rear 18 mm MacBook M1 slot + front 10 mm iPad slot)
+    box(0.168, 0.056, 0.016, mat3dPrintSlate, 0, 0.036, -0.036, lAppleDock); // rear wall
+    box(0.168, 0.056, 0.018, mat3dPrintSlate, 0, 0.036, -0.001, lAppleDock); // center divider
+    box(0.168, 0.046, 0.016, mat3dPrintSlate, 0, 0.031,  0.034, lAppleDock); // front lip
+    // Subtle 3D-printed horizontal layer accent grooves along front face
+    for (const ry of [0.018, 0.030, 0.042]) {
+      box(0.164, 0.0025, 0.002, matBlackMatte, 0, ry, 0.043, lAppleDock, false, false);
+    }
+    // Closed Space Grey MacBook M1 (304 x 212 x 16 mm) standing vertically in rear slot
+    box(0.304, 0.212, 0.0155, matSpaceGrey, 0, 0.122, -0.019, lAppleDock);
+    box(0.304, 0.212, 0.002, matBlackMatte, 0, 0.122, -0.019, lAppleDock, false, false); // clamshell seam line
+    box(0.180, 0.010, 0.0165, matBlackMatte, 0, 0.226, -0.019, lAppleDock); // rear hinge bar along top spine
+    // Space Grey iPad (248 x 178 x 6.5 mm) standing vertically in front slot
+    box(0.248, 0.178, 0.0068, matSpaceGrey, 0.010, 0.105, 0.017, lAppleDock);
+    box(0.242, 0.172, 0.0015, matOLED, 0.010, 0.105, 0.0208, lAppleDock, false, false); // glass display side
+    box(0.018, 0.018, 0.003, matBlackMatte, -0.095, 0.175, 0.013, lAppleDock); // rear camera module
+    lDeskGroup.add(lAppleDock);
+
+    // 5) Desktop GaN USB-C + MagSafe Charging Station (front-South of SE corner, easy reach from chair)
+    const lChargingStation = new THREE.Group();
+    lChargingStation.position.set(0.88, 0.738, 2.08);
+    lChargingStation.rotation.y = -Math.PI * 0.78;
+    // Walnut-rimmed matte-charcoal GaN charging base (146 x 90 x 26 mm)
+    box(0.146, 0.022, 0.090, matCharcoal, 0, 0.011, 0, lChargingStation);
+    box(0.148, 0.005, 0.092, matWalnut, 0, 0.023, 0, lChargingStation);
+    // 4 front-facing USB-C PD ports + warm amber charging indicator dot
+    for (let p = 0; p < 4; p++) {
+      box(0.011, 0.005, 0.004, matChrome, -0.048 + p * 0.018, 0.011, 0.045, lChargingStation, false, false);
+    }
+    const chgLed = box(0.005, 0.005, 0.004, matLED2700, 0.052, 0.011, 0.045, lChargingStation, false, false);
+    solderScreenGlows.push(chgLed);
+    // Angled brushed-aluminum MagSafe Phone Charging Stand (left side of base)
+    const magStand = new THREE.Group();
+    magStand.position.set(-0.032, 0.025, -0.008);
+    const magArm = box(0.018, 0.088, 0.008, matChrome, 0, 0.042, -0.010, magStand);
+    magArm.rotation.x = -0.26;
+    const magPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.008, 22), matWhiteAlex);
+    magPuck.rotation.x = Math.PI / 2 - 0.34; magPuck.position.set(0, 0.074, 0.002); magStand.add(magPuck);
+    const magRing = new THREE.Mesh(new THREE.TorusGeometry(0.020, 0.0022, 8, 22), matSpaceGrey);
+    magRing.rotation.x = -0.34; magRing.position.set(0, 0.075, 0.007); magStand.add(magRing);
+    lChargingStation.add(magStand);
+    // Side Apple Watch magnetic charging pad (right side of base)
+    const watchPad = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.022, 0.010, 18), matWhiteAlex);
+    watchPad.position.set(0.036, 0.030, 0.004); lChargingStation.add(watchPad);
+    lDeskGroup.add(lChargingStation);
+
+    // Dual neat braided USB-C charging leads linking Charging Station back to MacBook M1 & iPad dock
+    for (const [cx, cz, tx, tz] of [[0.92, 2.13, 1.00, 2.25], [0.94, 2.12, 1.08, 2.24]]) {
+      const usbCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cx, 0.748, cz),
+        new THREE.Vector3((cx + tx) / 2, 0.743, (cz + tz) / 2 + 0.02),
+        new THREE.Vector3(tx, 0.752, tz)
+      ]);
+      lDeskGroup.add(new THREE.Mesh(new THREE.TubeGeometry(usbCurve, 12, 0.0026, 6, false), matBlackMatte));
+    }
+
     scene.add(lDeskGroup);
 
     // Mini succulent on desk doorway corner (item-24)
@@ -2107,11 +2347,14 @@
       deskGlow:    addWarmPoint(0.45, 0.94, HL - 0.16, 0.82, 2.9),
       deskGlowR:   addWarmPoint(1.05, 0.90, HL - 0.16, 0.52, 2.4),
       deskGlowE:   addWarmPoint(HW - 0.18, 0.92, 1.72, 0.65, 2.5),
+      taskLamp:    new THREE.PointLight(0xfff1dc, 1.15, 2.2, 1.7),
       bedShelf:    addWarmPoint(HW - 0.24, 1.60, -0.18, 0.65, 2.0),
       eastShelf:   addWarmPoint(HW - 0.24, 1.56, 1.595, 0.72, 2.2),
       deskShelf:   addWarmPoint(0.45, 1.64, HL - 0.26, 0.65, 2.2),
       hallway:     addWarmPoint(-HW + 0.44, 1.85, HL + 0.50, 1.20, 3.0)
     };
+    lightRefs.taskLamp.position.set(1.04, 1.26, 1.66);
+    scene.add(lightRefs.taskLamp);
 
     // =========================================================================
     // 8. 22 SELECTED UK PRODUCTS, LAYER GROUPS, INTERACTION TOOLS & ARCHITECTURAL CONTROLLER
@@ -2177,7 +2420,8 @@
       { label: 'East Pillar · 325 × 65 mm (1260 mm from wall)', pos: [HW - 0.09, 1.65, 1.0125] },
       { label: 'SKÅDIS Pegboard · 76 × 56 cm (Below East Shelf)', pos: [HW - 0.08, 1.28, 1.595] },
       { label: 'Soldering Bench & A2 Cut-Proof Mat (PC in Next Room)', pos: [1.05, 0.88, 1.32] },
-      { label: 'Wall Cable Patch Plate (PC Next Room)', pos: [0.92, 0.98, HL - 0.06] },
+      { label: 'Wall Cable Patch Plate (PC Next Room)', pos: [0.84, 1.00, HL - 0.06] },
+      { label: 'High-CRI Task Lamp · Bench PSU · Microscope · MacBook/iPad Dock', pos: [1.08, 1.12, 2.06] },
       { label: 'Oak Cabinet 400×360 + Bin 240×360×650', pos: [-HW + 0.25, 0.72, 1.20] },
       { label: 'Room · 2.81 m × 4.87 m', pos: [0, 0.08, 0.45] },
       { label: '620 mm Bed–Radiator Aisle', pos: [-0.95, 0.36, bedCenterZ] },
@@ -2228,6 +2472,11 @@
     mover.register({ id: 'lDesk',     name: 'L-Desk (183×158.5 cm · Soldering Wing)', object: lDeskGroup, dims: '1830 × 1585 × 650 mm (325×65 mm notch)', fit: '✓ 10 mm to mirror · PC in next room', cat: 'L-Desk + Workbench', loc: 'South gaming/monitor run + East return electronics workbench (A2 cut-proof mat & soldering station); PC patched through South wall', price: 'Custom Top', productId: 6 });
     mover.register({ id: 'pegboard',  name: 'SKÅDIS Electronics Pegboard (76×56 cm)', object: pegboardGroup, dims: '760 × 560 × 22 mm', fit: '✓ 40 mm to pillar · Below East shelf', cat: 'Workbench Storage', loc: 'Mounted on East wall below 80 cm oak floating shelf next to East pillar, grazed by Gritin 2700K LED bar', price: 'Add-on' });
     mover.register({ id: 'patchPlate', name: '2-Gang Wall Cable Patch Plate', object: wallPatchPlate, dims: '146 × 86 × 10 mm', fit: '✓ PC in adjacent room', cat: 'Cable Pass-Through', loc: 'South internal wall brush pass-through plate routing DisplayPort & USB cables from PC in next room', price: 'Add-on' });
+    mover.register({ id: 'taskLamp',  name: 'High-CRI 95+ Articulated Working Lamp', object: lTaskLamp, dims: '420 mm LED bar · twin swing-arm', fit: '✓ Clamped SE corner · Over mat', cat: 'Workbench Lighting', loc: 'Clamped in deep SE corner, arching over A2 cutting mat & microscope for shadow-free soldering', price: 'Add-on' });
+    mover.register({ id: 'benchPsu',  name: 'Benchtop 30V 10A Digital DC Power Supply', object: lBenchPsu, dims: '115 × 185 × 148 mm', fit: '✓ 90 mm below pegboard', cat: 'Electronics Test Gear', loc: 'Angled at 45° in SE corner with 12.00V/0.45A display & banana test leads', price: 'Add-on' });
+    mover.register({ id: 'microscope', name: '7" Digital Soldering Microscope', object: lMicroscope, dims: '140 × 165 × 270 mm', fit: '✓ Flush beside A2 mat', cat: 'Electronics Inspection', loc: 'Positioned at inner SE corner right next to cutting mat with LED ring & dual goosenecks', price: 'Add-on' });
+    mover.register({ id: 'appleDock', name: '3D-Printed MacBook M1 & iPad Vertical Dock', object: lAppleDock, dims: '172 × 92 × 58 mm (+M1 & iPad)', fit: '✓ Clear of wall patch & monitors', cat: '3D-Printed Storage', loc: 'Dual-slot matte-slate 3D-printed dock holding closed Space Grey MacBook M1 & iPad vertically along South back', price: '3D Printed' });
+    mover.register({ id: 'charging',  name: 'GaN USB-C + MagSafe Charging Station', object: lChargingStation, dims: '146 × 90 × 105 mm', fit: '✓ Easy reach from chair', cat: 'Power & Charging', loc: 'Walnut/charcoal desktop GaN 4×USB-C hub + MagSafe iPhone stand & Watch puck linked to MacBook/iPad dock', price: 'Add-on' });
     mover.register({ id: 'chair',     name: 'Secretlab Ergonomic Chair',      object: chair,          dims: '680 × 680 × 1260 mm',   fit: '✓ 1070 mm rollback', cat: 'Existing Furniture', loc: 'Woven charcoal fabric chair centered at 175 cm desk', price: 'Existing' });
     mover.register({ id: 'rug',       name: 'Nora / Tatum Ivory Fringe Rug',  object: rugGroup,       dims: '1600 × 2130 × 18 mm',   fit: '✓ Verified 160×213 cm', cat: 'Rug & Soft Textiles', loc: 'Anchored across central aisle beside UK King bed', price: '£178.99', productId: 9 });
     mover.register({ id: 'monstera',  name: 'Leaf 80cm Monstera Deliciosa',   object: monstera,       dims: 'Ø 370 × 800 mm',        fit: '✓ 0 CAD clashes', cat: 'Faux Plants', loc: 'NW window corner in seagrass basket', price: '£35.99', productId: 18 });
@@ -2407,7 +2656,7 @@
       tvWall:       { pos: [0.92, 1.24, -1.05],  target: [-1.38, 1.12, -1.25] },
       bedWall:      { pos: [-1.05, 1.28, -0.82], target: [1.38, 1.15, -0.78] },
       desk:         { pos: [-0.62, 1.54, 0.02],  target: [0.68, 0.90, 1.62] },
-      workbench:    { pos: [-0.04, 1.56, 0.56],  target: [1.14, 1.08, 1.50] },
+      workbench:    { pos: [-0.26, 1.98, 0.62],  target: [1.04, 0.94, 1.86] },
       pillarCutout: { pos: [-0.15, 1.42, 0.25],  target: [1.12, 0.74, 1.05] },
       dollhouse:    { pos: [-3.75, 4.95, 3.65],  target: [0.00, 0.65, 0.00] }
     };
@@ -2567,6 +2816,7 @@
       lightRefs.deskGlow.intensity    = deskLedLit ? 0.82 : 0;
       lightRefs.deskGlowR.intensity   = deskLedLit ? 0.52 : 0;
       lightRefs.deskGlowE.intensity   = (deskLedLit && deskMode === 'l') ? 0.65 : 0;
+      lightRefs.taskLamp.intensity    = (!isBase && !isBedtime && deskMode === 'l') ? 1.15 : 0;
       lightRefs.bedShelf.intensity    = (lightsOn && itemIncluded[5]) ? (isBedtime ? 0.50 : 0.65) : 0;
       lightRefs.eastShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.72 : 0;
       lightRefs.deskShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.65 : 0;
