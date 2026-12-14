@@ -1,28 +1,30 @@
 # Bedroom Redesign — Master Project
 
-One unified workspace combining Robbie's 2700K bedroom renders, 20-item UK shopping storefront, and 980 × 735 mm personal art canvas studio.
+Unified workspace for Robbie's 2700K warm evening bedroom redesign (**Bedroom 2: 2.81 m × 4.87 m × 2.50 m**), combining an HD true-to-scale 3D walkthrough, 21-item UK shopping storefront with 1-click basket builder, printable weekend install & 2D mm clearance guide, parametric SolidCraft CAD, photorealistic 7-view renders, and a 9.5/10 Feng Shui audit.
 
-## Quick Launch (Open in Browser)
+## Quick Launch (Live on GitHub Pages)
 
-- **Live GitHub Pages Hub:** https://coeussss.github.io/bedroom-redesign/
-- **Interactive 3D Space:** `3d-space/index.html` (https://coeussss.github.io/bedroom-redesign/3d-space/)
-- **Master Hub:** `index.html`
-- **Interactive Shopping Storefront (20 items, £649.34 live):** `shop/index.html`
-- **5-Angle Bedroom Renders Gallery (v3 + Before/After):** `renders/renders/gallery.html`
-- **Feng Shui Audit (7.4/10):** `feng-shui/index.html` (https://coeussss.github.io/bedroom-redesign/feng-shui/) & `FENG_SHUI_AUDIT.md`
-- **Hero Above-Bed Artwork:** `art/hero_artwork.jpg` (archived personal canvas remains in `art-canvas/`)
+- **Master Project Hub:** https://coeussss.github.io/bedroom-redesign/ (`index.html`)
+- **Interactive HD 3D Space:** https://coeussss.github.io/bedroom-redesign/3d-space/ (`3d-space/index.html`)
+- **Smart Shopping List & 1-Click Basket Builder (£794.34):** https://coeussss.github.io/bedroom-redesign/shop/ (`shop/index.html`)
+- **Printable Weekend Install & 2D Clearance Guide:** https://coeussss.github.io/bedroom-redesign/install-guide/ (`install-guide/index.html`)
+- **True-to-Scale 7-View Render & CAD Gallery:** https://coeussss.github.io/bedroom-redesign/renders/renders/gallery.html (`renders/renders/gallery.html`)
+- **Feng Shui Audit (9.5/10):** https://coeussss.github.io/bedroom-redesign/feng-shui/ (`feng-shui/index.html` & `FENG_SHUI_AUDIT.md`)
 
 ## Project Structure
 
-- `AGENTS.md` / `CLAUDE.md` — Ground-truth specs read automatically by AI agents in new threads
-- `PROJECT_CONTEXT.md` — Full consolidated spec: room compass layout, all 20 UK product links & prices, 6 removed items, v3 render history, canvas theme list, and open next steps
-- `renders/` — Original 3 room photos, v3 final renders, v1/v2 archives, and 20 product reference sheets
-- `shop/` — Local storefront, Google Sites embed (`google-sites-embed.html`), moodboard, JSON data, and build scripts
-- `art-canvas/` — Option B interactive HTML studio, Bobby's reference photo, and all v1–v4 concept renders
+- `AGENTS.md` / `CLAUDE.md` / `PROJECT_CONTEXT.md` — Ground-truth specs for AI agents and collaborators
+- `3d-space/index.html` — Three.js HD true-to-scale walkthrough (`2.81 × 4.87 × 2.50 m`, PBR lighting, Feng Shui & Scale toggles, mobile HUD, deep-linked `?focus=item-N` pins)
+- `shop/` — Smart List storefront (`index.html`), canonical product thumbnails (`images_web/`), moodboard, and structured `data/catalog.json`
+- `install-guide/index.html` — A4-printable build guide with true-scale 2D clearance SVG, exact wall mounting heights, Bedtime Yin wiring map, and interactive 5-phase checklist
+- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, renders & floor-plan guide — verified **0 / 69 body interferences**)
+- `art/` — Calm impasto above-bed painting *Warm Horizon* (`hero_artwork.jpg` + print-ready `hero_artwork_print_100x75cm.jpg`, `5906 × 4429 px` 4:3)
+- `renders/renders/` — All 5 refreshed evening renders (`view_1`–`view_5` `.jpg`) + 2 Feng Shui Bedtime Yin renders + `gallery.html`
+- `scripts/check_prices.py` & `.github/workflows/check-prices.yml` — Zero-dependency UK product URL, stock & price checker (runs weekly Mondays)
 
-## Key Numbers & Open Items
+## Key Numbers
 
-- **Budget:** £649.34 live checkout across 6 UK retailers (£850.66 under £1,500 budget)
-- **Check before buying:** Rugs Direct `item-9` link opens 80×220 cm (£88.99) vs. planner's 160×230 cm (£71.17)
-- **Renders:** Views 1, 2, 3, and 5 are v3/product-accurate; View 4 (`view_4_bed_art_wall_straight.png`) has an optional 1-shot v3 refresh pending
-- **Art Canvas:** `art-canvas/index.html` has Pikachu removed and painted cider & cooking motifs ready for final preview and 300 DPI print export
+- **Room Scale (Floor Plan Locked):** `2810 × 4870 × 2500 mm` (`9'3" × 16'0"`), UK King bed (`150 × 200 cm`), 55" OLED TV (`121.8 × 68.5 cm`), `175 cm` oak desk on 2× IKEA ALEX 5-drawer units (`36 × 58 × 70 cm`)
+- **Live UK Checkout Total:** **£794.34** across 21 items & 7 UK retailers (**£705.66 under £1,500 budget**) — includes verified 160×213 cm Nora/Tatum ivory rug (£178.99) and 100×75 cm oak-framed *Warm Horizon* canvas print (£55.00, MYPICTURE UK)
+- **Feng Shui Score:** **9.5 / 10** (all 5 audit upgrades implemented)
+- **Privacy Note:** Personal room photos and archived `art-canvas/` / `v1`–`v3` drafts are excluded from this public repo and kept locally in gitignored `local-private/`.

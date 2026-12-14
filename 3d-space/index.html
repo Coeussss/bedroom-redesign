@@ -118,9 +118,12 @@
     .inspector-cat { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); font-weight: 700; }
     .inspector-title { font-size: 14px; font-weight: 700; margin-top: 4px; }
     .inspector-loc { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
-    .inspector-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .inspector-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .inspector-price { font-size: 16px; font-weight: 800; color: var(--amber); }
-    .inspector-link { text-decoration: none; background: var(--amber); color: #18120c; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; }
+    .inspector-btns { display: flex; gap: 6px; }
+    .inspector-link { text-decoration: none; background: var(--amber); color: #18120c; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+    .inspector-link.ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .inspector-link.ghost:hover { border-color: var(--border-strong); color: var(--amber); }
     .inspector-close { position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
 
     .hint {
@@ -158,7 +161,43 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.45);
     }
 
-    @media (max-width: 780px) { .hint { display: none; } .dock-sep { display: none; } }
+    .mobile-dock-toggle {
+      display: none;
+      position: fixed; bottom: 12px; left: 12px; z-index: 26;
+      background: rgba(18, 16, 14, 0.92); border: 1px solid var(--border-strong);
+      color: var(--amber); font-size: 12px; font-weight: 700; padding: 8px 13px;
+      border-radius: 999px; cursor: pointer; backdrop-filter: blur(10px);
+    }
+
+    body.hud-hidden .topbar,
+    body.hud-hidden .drawer-toggle,
+    body.hud-hidden .drawer,
+    body.hud-hidden .inspector,
+    body.hud-hidden .hint,
+    body.hud-hidden .dock,
+    body.hud-hidden .mobile-dock-toggle,
+    body.hud-hidden #hotspots { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hint, .dock-sep, .brand-sub, .fs-pill { display: none; }
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .brand-title { font-size: 12.5px; }
+      .nav-pills { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .nav-pills::-webkit-scrollbar { display: none; }
+      .nav-link { font-size: 11px; padding: 5px 8px; white-space: nowrap; }
+      .drawer-toggle { top: auto; bottom: 12px; right: 12px; padding: 8px 12px; font-size: 11.5px; }
+      .drawer { top: 56px; bottom: 58px; right: 10px; left: 10px; width: auto; max-height: none; }
+      .mobile-dock-toggle { display: inline-flex; align-items: center; gap: 6px; }
+      .dock {
+        bottom: 54px; left: 10px; right: 10px; transform: none; max-width: none;
+        flex-direction: column; align-items: stretch; gap: 6px; padding: 8px;
+        border-radius: 14px;
+      }
+      .dock.mobile-collapsed { display: none; }
+      .dock-group { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+      .dock-group .btn { white-space: nowrap; font-size: 11px; padding: 6px 9px; }
+      .inspector { top: auto; left: 12px; right: 12px; bottom: 56px; width: auto; }
+    }
   </style>
 </head>
 <body>
@@ -179,21 +218,24 @@
     <nav class="nav-pills" aria-label="Project Navigation">
       <a class="nav-link" href="../index.html">Hub</a>
       <a class="nav-link active" href="index.html">3D Space</a>
-      <a class="nav-link" href="../shop/index.html">Shopping List (£649.34)</a>
-      <a class="nav-link" href="../renders/renders/gallery.html">v3 Renders</a>
-      <a class="nav-link" href="../feng-shui/index.html">Feng Shui Audit</a>
+      <a class="nav-link" href="../shop/index.html">Shopping List (£794.34)</a>
+      <a class="nav-link" href="../install-guide/index.html">Install Guide</a>
+      <a class="nav-link" href="../renders/renders/gallery.html">Renders</a>
+      <a class="nav-link" href="../feng-shui/index.html">Feng Shui</a>
     </nav>
   </div>
 
   <button class="drawer-toggle" id="drawerToggle" type="button">
-    <span>Shopping Items (20)</span>
-    <span>£649.34</span>
+    <span>Items (21)</span>
+    <span>£794.34</span>
   </button>
+
+  <button class="mobile-dock-toggle" id="mobileDockToggle" type="button">Cameras &amp; Toggles ▾</button>
 
   <aside class="drawer collapsed" id="drawer">
     <div class="drawer-head">
-      <h2>20 Selected UK Picks</h2>
-      <span class="drawer-total">£649.34 live</span>
+      <h2>21 Selected UK Picks</h2>
+      <span class="drawer-total">£794.34 live</span>
     </div>
     <div class="drawer-list" id="drawerList"></div>
     <div class="drawer-foot">
@@ -208,7 +250,10 @@
     <div class="inspector-loc" id="insLoc"></div>
     <div class="inspector-row">
       <div class="inspector-price" id="insPrice"></div>
-      <a class="inspector-link" id="insLink" target="_blank" rel="noopener noreferrer">View Store →</a>
+      <div class="inspector-btns">
+        <a class="inspector-link ghost" id="insShopLink" href="../shop/index.html">In Shop List →</a>
+        <a class="inspector-link" id="insLink" target="_blank" rel="noopener noreferrer">Store →</a>
+      </div>
     </div>
   </div>
 
@@ -1338,18 +1383,19 @@
       { id: 6,  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', price: '£20.99', store: 'Amazon UK', loc: 'Rear edge of 175 cm oak desk over IKEA ALEX units', pos: [0.45, 0.80, HL - 0.05], cam: [0.15, 1.32, 0.90], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
       { id: 7,  cat: '2700K Warm Lighting',  title: 'Happy Homewares GU10 Floor Uplight', price: '£30.90', store: 'Amazon UK', loc: 'Behind NW corner Monstera (off in Bedtime Yin mode)', pos: [-HW + 0.12, 0.16, -HL + 0.18], cam: [-0.10, 0.98, -1.05], url: 'https://www.amazon.co.uk/Black-Uplighter-Capability-Happy-Homewares/dp/B07CYXWBZP?source=ps-sl-shoppingads-lpcontext&psc=1&smid=A175QCGS6J39RX' },
       { id: 8,  cat: '2700K Warm Lighting',  title: 'Philips B22 2700K LED Bulbs (×4)', price: '£23.52', store: 'Screwfix', loc: 'Overhead perforated drum pendants & lamp', pos: [0, 2.08, -1.22], cam: [-0.72, 1.40, 0.65], url: 'https://www.screwfix.com/c/electrical-lighting/light-bulbs/cat8350001?brand=philips&capfittingtype=b22' },
-      { id: 9,  cat: 'Rug & Soft Textiles',  title: 'Nora / Tatum Ivory Geometric Rug', price: '£88.99', store: 'Rugs Direct', loc: 'Anchored beside UK King bed & 2×2 oak bedside chest', pos: [0.02, 0.05, -0.22], cam: [-0.68, 1.35, 1.05], url: 'https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612761982&country=GB&tw_adid=&tw_kwdid=' },
+      { id: 9,  cat: 'Rug & Soft Textiles',  title: 'Nora / Tatum Ivory Geometric Rug (160×213 cm)', price: '£178.99', store: 'Rugs Direct', loc: '160×213 cm full bedroom rug anchored beside UK King bed & oak chest', pos: [0.02, 0.05, -0.22], cam: [-0.68, 1.35, 1.05], url: 'https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612827518&country=GB' },
       { id: 10, cat: 'Rug & Soft Textiles',  title: 'Cartmel Cream Linen Cushions (×2)', price: '£40.00', store: 'Dunelm', loc: 'Upright against UK King walnut headboard', pos: [HW - 0.42, 0.72, bedCenterZ - 0.30], cam: [-0.45, 1.25, -1.35], url: 'https://www.dunelm.com/product/cartmel-linen-cushion-43x43cm-apricot-1000164747?defaultSkuId=30697838&branchCode=0675' },
       { id: 11, cat: 'Rug & Soft Textiles',  title: 'Chenille Terracotta Lumbar Cushion', price: '£8.00', store: 'Dunelm', loc: 'Centered in front of linen cushions', pos: [HW - 0.57, 0.66, bedCenterZ], cam: [-0.45, 1.25, -1.35], url: 'https://www.dunelm.com/product/chenille-spot-rectangular-cushion-1000211078?defaultSkuId=30663312&branchCode=0675' },
       { id: 12, cat: 'Rug & Soft Textiles',  title: 'Chunky Waffle Oatmeal Throw', price: '£30.00', store: 'Dunelm', loc: 'Draped across foot of UK King charcoal duvet', pos: [throwX, 0.58, bedCenterZ], cam: [-0.82, 1.28, -0.52], url: 'https://www.dunelm.com/product/chunky-waffle-throw-1000278984?defaultSkuId=30998572' },
-      { id: 17, cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', price: '£11.99', store: 'Screwfix', loc: 'Wall mounting for Warm Horizon 98×73.5 cm framed art', pos: [HW - 0.05, 1.56, bedCenterZ], cam: [-0.45, 1.45, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
+      { id: 17, cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', price: '£11.99', store: 'Screwfix', loc: 'Lightweight wall mounting & cable clips (use wall plugs for shelves/TV)', pos: [HW - 0.05, 1.18, bedCenterZ], cam: [-0.45, 1.38, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
       { id: 18, cat: 'Faux Plants',          title: 'Leaf 80cm Artificial Monstera', price: '£35.99', store: 'Tesco', loc: 'NW window corner in woven seagrass basket', pos: [-HW + 0.32, 0.56, -HL + 0.32], cam: [0.20, 1.22, -0.95], url: 'https://www.tesco.com/shop/en-GB/products/325613049' },
       { id: 19, cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', price: '£27.99', store: 'Amazon UK', loc: 'Matte-black pot shielding East structural pillar 90° corner', pos: [HW - 0.41, 0.46, 0.76], cam: [-0.30, 1.22, 0.15], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
       { id: 20, cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', price: '£57.98', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West chest', pos: [-HW + 0.23, 0.96, 0.96], cam: [0.26, 1.26, 1.38], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
       { id: 21, cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', price: '£32.99', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.94], cam: [0.30, 1.15, -1.05], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
       { id: 22, cat: 'Faux Plants',          title: 'Oairse 33cm White-Pot Snake Plant', price: '£18.99', store: 'Amazon UK', loc: 'Lower staggered floating oak shelf above PC desk', pos: [-0.14, 1.82, HL - 0.12], cam: [0.18, 1.42, 0.78], url: 'https://www.amazon.co.uk/Artificial-Sansevieria-Decorative-Bathroom-Decoration/dp/B0BHNVNHK8/ref=sr_1_1?sr=8-1' },
       { id: 23, cat: 'Faux Plants',          title: 'IKEA FEJKA 9cm Hanging Vine', price: '£9.15', store: 'Amazon UK', loc: 'North cubby of UK King walnut headboard', pos: [HW - 0.08, 0.96, bedCenterZ - 0.56], cam: [0.08, 1.24, -1.62], url: 'https://www.amazon.co.uk/IKEA-artificial-potted-outdoor-hanging/dp/B07QQRD8GL/ref=sr_1_6?sr=8-6' },
-      { id: 24, cat: 'Faux Plants',          title: 'Mini White-Pot Succulents (Set of 4)', price: '£7.89', store: 'Amazon UK', loc: 'East bay oak shelf & doorway corner of 175 cm desk', pos: [-0.34, 0.82, HL - 0.14], cam: [0.05, 1.22, 0.95], url: 'https://www.amazon.co.uk/Artificial-Succulent-Ceramic-Decorative-Accessories/dp/B0894N9VRW/ref=sr_1_8?sr=8-8' }
+      { id: 24, cat: 'Faux Plants',          title: 'Mini White-Pot Succulents (Set of 4)', price: '£7.89', store: 'Amazon UK', loc: 'East bay oak shelf & doorway corner of 175 cm desk', pos: [-0.34, 0.82, HL - 0.14], cam: [0.05, 1.22, 0.95], url: 'https://www.amazon.co.uk/Artificial-Succulent-Ceramic-Decorative-Accessories/dp/B0894N9VRW/ref=sr_1_8?sr=8-8' },
+      { id: 27, cat: 'Wall Art & Feature',   title: '"Warm Horizon" Framed Canvas (100×75 cm)', price: '£55.00', store: 'MYPICTURE UK', loc: 'Oak vintage flair floating frame centered above UK King headboard', pos: [HW - 0.05, 1.60, bedCenterZ], cam: [-0.45, 1.50, bedCenterZ], url: 'https://www.my-picture.co.uk/wall-decor/framed-canvas-prints.jsf' }
     ];
 
     const DIMENSIONS = [
@@ -1393,7 +1439,7 @@
       dimEls.push({ el, vec: new THREE.Vector3(...d.pos) });
     });
 
-    function focusProduct(p) {
+    function focusProduct(p, instant = false) {
       document.querySelectorAll('.item-row').forEach((r) => r.classList.toggle('selected', Number(r.dataset.id) === p.id));
       pinEls.forEach(({ pin, product }) => pin.classList.toggle('active', product.id === p.id));
       document.getElementById('insCat').textContent = `${p.cat} · ${p.store}`;
@@ -1401,8 +1447,9 @@
       document.getElementById('insLoc').textContent = p.loc;
       document.getElementById('insPrice').textContent = p.price;
       document.getElementById('insLink').href = p.url;
+      document.getElementById('insShopLink').href = `../shop/index.html?item=item-${p.id}`;
       inspector.classList.add('visible');
-      flyTo(new THREE.Vector3(...p.cam), new THREE.Vector3(...p.pos));
+      flyTo(new THREE.Vector3(...p.cam), new THREE.Vector3(...p.pos), instant);
     }
 
     document.getElementById('inspectorClose').addEventListener('click', () => {
@@ -1411,6 +1458,16 @@
     });
     document.getElementById('drawerToggle').addEventListener('click', () => {
       document.getElementById('drawer').classList.toggle('collapsed');
+    });
+    const dockEl = document.querySelector('.dock');
+    const mobileDockBtn = document.getElementById('mobileDockToggle');
+    if (window.innerWidth <= 780) {
+      dockEl.classList.add('mobile-collapsed');
+      mobileDockBtn.textContent = 'Cameras & Toggles ▸';
+    }
+    mobileDockBtn.addEventListener('click', () => {
+      const collapsed = dockEl.classList.toggle('mobile-collapsed');
+      mobileDockBtn.textContent = collapsed ? 'Cameras & Toggles ▸' : 'Hide Controls ▾';
     });
 
     // =========================================================================
@@ -1544,6 +1601,29 @@
     applyDoor(true);
     applyLightMode('bedtime');
     setPreset('doorway', true);
+
+    // URL deep-link support: ?focus=item-4, ?cam=tvWall, ?mode=evening, ?hud=0, ?scale=1
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode') && ['bedtime', 'evening', 'bright'].includes(urlParams.get('mode'))) {
+      applyLightMode(urlParams.get('mode'));
+    }
+    if (urlParams.get('curtains') === '0') applyCurtains(false);
+    if (urlParams.get('door') === '0') applyDoor(false);
+    if (urlParams.get('scale') === '1') applyDims(true);
+    if (urlParams.get('cam') && CAMERAS[urlParams.get('cam')]) {
+      setPreset(urlParams.get('cam'), true);
+    }
+    const focusParam = urlParams.get('focus');
+    if (focusParam) {
+      const numericId = Number(String(focusParam).replace(/^item-/i, ''));
+      const found = PRODUCTS.find((p) => p.id === numericId);
+      if (found) focusProduct(found, true);
+    }
+    if (urlParams.get('hud') === '0') {
+      document.body.classList.add('hud-hidden');
+      pinsVisible = false;
+      hotspotsEl.style.display = 'none';
+    }
 
     const keys = {};
     window.addEventListener('keydown', (e) => { keys[e.code] = true; });

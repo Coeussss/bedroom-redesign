@@ -1,63 +1,50 @@
 # Bedroom Redesign — Agent Instructions & Ground Truth
 
-This master project combines all assets, specs, and decisions from three prior threads:
-- **Bedroom Interior Design Renders** (`thr_cx39tmv62p`) — 5-angle 2700K photorealistic renders
-- **Bedroom Redesign Cost and Links** (`thr_5nc22b98aa`) — 20 verified UK products, live prices, interactive storefront
-- **Multi-Panel Personal Art Canvas** (`thr_wf3bv3ersi`) — 980 × 735 mm Option B personal wall canvas & interactive HTML studio
+Master project for Robbie's **2700K Warm Evening Bedroom Redesign** (`Bedroom 2`, exact architectural floor plan: **2.81 m × 4.87 m × 2.50 m**).
 
-Read `PROJECT_CONTEXT.md` for the full itemized catalog, URLs, room compass spec, and history.
+Read `PROJECT_CONTEXT.md` for full design history and itemized specs.
 
 ---
 
 ## Workspace Map
 
-- `index.html` — Master Project Hub (GitHub Pages: https://coeussss.github.io/bedroom-redesign/)
-- `3d-space/index.html` — Interactive Three.js 3D bedroom walkthrough (exact 3.1m × 5.4m × 2.5m v3 layout, 6 cameras, 20 clickable UK product pins, live Option B canvas toggle)
-- `renders/` — Original room photos (`IMG_20261201_*.jpg`), v3 final renders + interactive `renders/renders/gallery.html`, archived `v1_concept/` and `v2_products/`, and `selected_products/` (20 clean product JPGs, 4 composite sheets, `manifest.json`)
-- `shop/` — Interactive 20-item UK storefront (`index.html`), Google Sites embed (`google-sites-embed.html`), `room-moodboard.png`, JSON data (`data/`), product photos (`images/`), and build scripts (`scripts/`)
-- `art-canvas/` — Interactive HTML Canvas Studio (`index.html`, `base_artwork.js`, `painter.js`, `option_b_clean_base.png`), Bobby's photo (`bobby_reference.jpg`), `canvas_concept.md`, and all v1–v4 concept renders (`concepts/`)
+- `index.html` — Master Project Hub (https://coeussss.github.io/bedroom-redesign/)
+- `3d-space/index.html` — HD True-to-Scale Three.js walkthrough (`2.81 × 4.87 × 2.50 m`, PMREM PBR lighting, 6 cameras, 21 deep-linked pins via `?focus=item-N`, Feng Shui & Scale toggles, responsive mobile HUD)
+- `shop/index.html` — Smart Shopping List & One-Click Real-Website Basket Builder (21 UK items, **£794.34** live checkout across 7 retailers, `?item=item-N` deep links, `3D →` spotlight buttons, `shop/images_web/` thumbnails, `shop/data/catalog.json`)
+- `install-guide/index.html` — Printable A4 Weekend Install & 2D Clearance Guide (true-scale mm SVG plan, mounting heights, 1-tap Bedtime Yin wiring map, interactive 5-phase checklist)
+- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, `floor_plan_reference.png`, `solidcraft_iso.png`, `solidcraft_top.png`) — verified **0 interferences across all 69 body pairs**
+- `art/` — *Warm Horizon* calm Earth-toned impasto painting (`hero_artwork.jpg` web version + `hero_artwork_print_100x75cm.jpg`, `5906 × 4429 px` 150 DPI exact 4:3 print master)
+- `renders/renders/` — All 7 photorealistic true-scale JPGs (`view_1`–`view_5` evening + `view_1_feng_shui_bedtime` + `view_2_feng_shui_bedtime`) + `gallery.html` + `renders/selected_products/sheet_ALL_18_visible_products.png`
+- `feng-shui/index.html` & `FENG_SHUI_AUDIT.md` — Full Feng Shui audit (**9.5 / 10**, up from 7.4/10 with all 5 fixes implemented)
+- `scripts/check_prices.py` & `.github/workflows/check-prices.yml` — Zero-dependency Python 3 link/stock/price checker (weekly Monday GitHub Action)
+- `local-private/` *(gitignored on user's PC)* — Personal room photos (`IMG_20261201_*.jpg`), archived `art-canvas/` studio, and `v1`/`v2`/`v3` render drafts kept off public GitHub for privacy.
 
 ---
 
 ## Non-Negotiable Ground Truths
 
-### 1. Room Architecture & v3 Geometry Lock (`renders/`)
-- Rectangular **3.1 m × 5.4 m × 2.5 m** bedroom, warm-taupe carpet, smooth warm off-white plaster walls, two ceiling-centerline perforated drum pendants.
-- **Strict 2700K warm evening lighting** across every light source (including white PC tower internal RGB and keyboard backlight set to static warm amber `#FFB454`). No daylight, no cold blue/purple RGB.
+### 1. Exact Floor Plan & Furniture Scale
+- **Interior Dimensions:** **2810 mm (W–E) × 4870 mm (N–S) × 2500 mm (H)** (`9'3" × 16'0"`), 200 mm exterior/North/East/upper-West walls, 100 mm lower-West/South walls.
+- **Openings:** North window **2165 mm** wide (3 separate glass panes, 365 mm W return, 280 mm E return); SW doorway **815 mm** wide (**762 mm** inward-swinging 4-panel white UK door leaf), leaving **1995 mm** South desk wall.
+- **Strict 2700K warm evening lighting** across every light source (PC tower RGB & keyboard backlight static warm amber `#FFB454`; switched completely off in Bedtime Yin mode).
 - **Compass layout (never violate):**
-  - **North (Window Wall):** Floor-to-ceiling white uPVC balcony window/door, night sky, taupe curtains, corner 80 cm Monstera Deliciosa in NW corner uplit by matte-black GU10 floor canister.
-  - **East (Right Wall from doorway, North → South):** Double bed pushed flush into NE corner (dark walnut storage headboard flat against East wall, facing TV) → **full-length 2×2 wide oak 4-drawer bedside chest** → **tilted white full-length standing mirror** → **70 cm Leaf Zeylanica Snake Plant in matte-black pot** directly on carpet in front of the protruding white structural pillar (old red-and-black gaming chair is **100% removed**) → East bay oak floating shelf beside PC desk.
-  - **West (Left Wall from doorway, South → North):** White paneled bedroom door swung open against West wall → **full-width, full-depth oak 4-drawer chest** (styled with cascading Golden Pothos only) → **strictly TWO-SECTION charcoal/white wardrobe** (bare top, never 3 sections) → 55" wall-mounted OLED TV (warm 2700K rear bias glow) + black soundbar + single slim white cable trunking + **Vida Designs Arlington white vertical-slatted radiator cover with natural oak top** (Trailing English Ivy on window side; bare oak on wardrobe side).
-  - **South (Back Wall):** Natural oak butcher-block desk on two white IKEA ALEX 5-drawer units, dual stacked monitors, boom mic, white PC tower (amber glow), grey fabric Secretlab chair, TTWAY 2700K rear desk LED strip, two staggered 80 cm Dunelm oak floating shelves above with Gritin 2700K LED bars.
-- **v3 Geometry Anchor:** v1 nailed real-room spacing (flush NE bed, wide 2×2 oak bedside chest, full-depth West chest, exact mirror/Snake Plant order). Always preserve v3 Views 1 & 2 geometry — never shrink the bedside or West chest.
+  - **North (Window Wall):** 2165 mm balcony window with full-height pleated oatmeal-taupe blackout curtains (drawn edge-to-edge in Bedtime Yin mode), 80 cm Monstera Deliciosa in NW corner uplit by matte-black GU10 floor canister.
+  - **East (Right Wall from doorway, North → South):** **UK King bed (`150 × 200 cm`)** centered at `z = -1.46 m` directly opposite TV (dark walnut storage headboard, *Warm Horizon* 100×75 cm oak-framed canvas + HARPER LIVING brass picture light at 2040 mm AFFL) → **full-length 2×2 wide oak 4-drawer bedside chest** (`44 × 98 × 54 cm`) with **IKEA SOLKLINT** fluted smoked-glass lamp + 80 cm oak floating shelf above → **leaning white full-length mirror** (with brass anti-tip wall tether) → **70 cm Leaf Zeylanica Snake Plant** positioned forward to shield the **East structural pillar's 90° corner** → East bay 80 cm oak floating shelf.
+  - **West (Left Wall from doorway, South → North):** SW 815 mm doorway → **4-drawer oak chest (`44 × 90 × 84 cm`)** styled with cascading Golden Pothos only → **strictly TWO-SECTION charcoal/white wardrobe (`56 × 120 × 212 cm`, bare top)** → **55" OLED TV (`121.8 × 68.5 cm`, center 1440 mm AFFL)** + matte-black soundbar (990 mm AFFL) + slim white vertical cable trunking + **Vida Designs Arlington white vertical-slatted radiator cover (`19 × 112 × 80 cm`, oak top 816 mm)** with Trailing English Ivy on window end.
+  - **South (Desk Wall, 1995 mm):** **175 × 65 cm natural oak desktop** resting on **two white IKEA ALEX 5-drawer units (`36 × 58 × 70 cm`, 1030 mm knee well)**, stacked dual monitors, boom mic, white PC tower, Secretlab chair, TTWAY 2700K rear COB LED strip, and two staggered 80 cm Dunelm oak floating shelves with Gritin 2700K under-shelf LEDs.
 
-### 2. Selected Products vs. Removed Items (`shop/`)
-- **20 active UK products** across 6 retailers: **£649.34 live checkout** (£634.69 planner / £1,203.00 original est. / £1,500 budget → **£850.66 under budget**).
-- Key product signatures to match visually: **IKEA SOLKLINT** fluted smoked-grey glass & brass bedside lamp (not generic white globe), **HARPER LIVING** curved-arm antique-brass wireless picture light above headboard, **Vida Designs Arlington** white slatted/oak-top radiator cover, **4× Dunelm 80 cm Oak Brown** floating shelves + **Gritin** magnetic 2700K bars, **Rugs Direct Nora/Tatum** ivory geometric fringe shag rug, **Dunelm** Cartmel oatmeal linen cushions + terracotta chenille lumbar + chunky waffle oatmeal fringed throw.
-- **6 permanently cut items (DO NOT reintroduce in renders or shop unless asked):**
-  1. Oversized warm abstract landscape print (100×70 cm) + oak frame above bed
-  2. Monochrome architectural diptych + matte-black frames on East pillar
-  3. Terracotta/sand architectural arch print + oak frame above West chest
-  4. Minimalist botanical print + oak frame beside desk shelves
-  5. Minimalist matte ceramic/stoneware vases (all shelves & radiator cover)
-  6. Oval matte cream jesmonite tray + jar candle on West chest
+### 2. Selected UK Products (21 Items · £794.34 Live Checkout)
+- **7 UK retailers** (**£794.34** live checkout = **£705.66 under £1,500 budget**):
+  - **Amazon UK (10 items):** 1-click multi-ASIN basket URL with exact pack math (2× 2-packs Gritin, 2× 2-packs Pothos, 1× 2-pack Ivy).
+  - **Rugs Direct (1 item — `item-9`):** Verified **160 × 213 cm** Nora/Tatum ivory geometric fringe rug (`£178.99`, Shopify variant `55296612827518`, 1-click `/cart/55296612827518:1?storefront=true`).
+  - **MYPICTURE UK (1 item — `item-27`):** *Warm Horizon* **100 × 75 cm** Framed Canvas Print in Oak Vintage Flair floating frame (`£55.00`, free UK delivery, upload `art/hero_artwork_print_100x75cm.jpg`).
+  - **Dunelm (5 items):** Arlington radiator cover, 4× 80 cm Oak floating shelves, 2× Cartmel linen cushions, terracotta lumbar, chunky waffle throw.
+  - **Screwfix (2 items):** 4× Philips B22 2700K LED bulbs, Command hanging strips (use proper wall plugs/stud screws for shelves, TV, and radiator cover).
+  - **IKEA UK (1 item):** SOLKLINT fluted smoked-glass & brass table lamp.
+  - **Tesco (1 item):** Leaf 80 cm Monstera Deliciosa in seagrass basket.
+- **6 permanently cut items (DO NOT reintroduce):** generic stock prints (3×), ceramic vases, jesmonite tray + candle.
 
-### 3. Personal Art Canvas (`art-canvas/`)
-- **Dimensions:** `980 mm × 735 mm` (`4:3` landscape, canvas print or painting; ~98 × 73.5 cm — closely matches the above-bed space beneath the HARPER LIVING brass picture light if Robbie hangs it there).
-- **Locked style:** **Option B — Contemporary Mixed-Media Gallery Mural**, delivered as an interactive HTML Canvas Studio (`art-canvas/index.html`) with live drag/scale/style controls and 300 DPI print export.
-- **Included 12 themes:** Bobby the cat (exact likeness from `art-canvas/bobby_reference.jpg`: dark mask, piercing blue eyes, white whiskers, cream ruff, white mittens), Formula 1, Cars, Apex Legends, Programming, Engineering (machined gears + cyan CAD/blueprint), Horses, Ipswich Town FC (`ITFC`), Film / Cinema, The Gym, **Pint of Cider**, **Cooking**.
-- **Permanently removed:** Name (`ROBBIE`) and **all Pokémon** (Poké Ball & Pikachu).
-
----
-
-## Active Open Items
-1. **Renders — View 4 optional v3 refresh:** `renders/renders/view_4_bed_art_wall_straight.png` is still on v2 (blocked by image quota 429 during the v3 run). Refresh in 1 shot to widen the bedside chest to the 2×2 wide unit and tighten the left curtain gap to match v3 Views 1 & 2.
-2. **Shop — Verify Rugs Direct `item-9` size:** Saved URL opens **80×220 cm (£88.99)** while planner notes specify **160×230 cm (£71.17)** — confirm variant before ordering.
-3. **Shop — Google Sites publish:** `shop/google-sites-embed.html` is ready to paste into Google Sites (Full Page Embed) or deploy to static hosting.
-4. **Canvas ↔ Bedroom integration:** Confirm whether the `980 × 735 mm` Option B personal canvas goes above the bed under the HARPER LIVING brass picture light (currently over bare plaster in v3 renders) and inspect/polish the final HTML Canvas Studio export.
-
----
-
-## Latest Update — Hero Artwork & Feng Shui Audit
-- **Above-Bed Artwork:** Replaced Personal Art Canvas Studio with an original calm Earth-toned impasto abstract landscape (`art/hero_artwork.jpg`, "Warm Horizon") in a slim natural oak frame under the HARPER LIVING brass picture light across the 3D space (`3d-space/index.html`) and real-life renders (`view_1_doorway_wide.jpg`, `view_2_bed_to_desk.jpg`, `view_4_bed_art_wall_straight.jpg`; bare-wall v3 archived in `renders/renders/v3_bare_wall/`).
-- **Feng Shui Audit (7.4/10):** Full audit documented in `FENG_SHUI_AUDIT.md` and published at `feng-shui/index.html` (https://coeussss.github.io/bedroom-redesign/feng-shui/).
+### 3. Privacy & Maintenance Rules
+- Never commit personal photos (`IMG_20261201_*.jpg`, `bobby_reference.jpg`, `art-canvas/`) or uncompressed multi-MB draft PNGs to this public repo.
+- Keep `shop/index.html` referencing `images_web/item-N.jpg` (never inline base64 product images).
+- Keep `3d-space/index.html` (`PRODUCTS`), `shop/data/catalog.json`, and `shop/index.html` (`INITIAL_CATALOG`) in sync on item IDs (`item-1`..`item-27`).

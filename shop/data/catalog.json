@@ -58,8 +58,8 @@
       "qty": 1,
       "estUnit": 65,
       "plannerUnit": 40,
-      "liveUnitPrice": 40.0,
-      "livePackPrice": 40.0,
+      "liveUnitPrice": 40,
+      "livePackPrice": 40,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at Dunelm",
@@ -68,7 +68,7 @@
       "searchQuery": "vertical slatted white radiator cover oak top UK",
       "purchased": true,
       "imageUrl": "https://images.dunelm.com/30949006.jpg?$v8srpgrid$&img404=noimagedefault",
-      "localImage": "images/item-1.webp",
+      "localImage": "images_web/item-1.jpg",
       "downloadStatus": "ok (34KB .webp)"
     },
     {
@@ -82,8 +82,8 @@
       "qty": 4,
       "estUnit": 60,
       "plannerUnit": 16,
-      "liveUnitPrice": 16.0,
-      "livePackPrice": 16.0,
+      "liveUnitPrice": 16,
+      "livePackPrice": 16,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at Dunelm",
@@ -92,7 +92,7 @@
       "searchQuery": "floating natural oak wall shelf 80cm concealed brackets UK",
       "purchased": true,
       "imageUrl": "https://images.dunelm.com/30733544.jpg?$v8srpgrid$&img404=noimagedefault",
-      "localImage": "images/item-2.webp",
+      "localImage": "images_web/item-2.jpg",
       "downloadStatus": "ok (19KB .webp)"
     },
     {
@@ -116,7 +116,7 @@
       "searchQuery": "rechargeable wireless brushed brass picture light 2700K UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/61sA3K-KJJL._AC_SL1500_.jpg",
-      "localImage": "images/item-3.jpg",
+      "localImage": "images_web/item-3.jpg",
       "downloadStatus": "ok (110KB .jpg)"
     },
     {
@@ -130,8 +130,8 @@
       "qty": 1,
       "estUnit": 55,
       "plannerUnit": 15,
-      "liveUnitPrice": 15.0,
-      "livePackPrice": 15.0,
+      "liveUnitPrice": 15,
+      "livePackPrice": 15,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at IKEA UK",
@@ -140,7 +140,7 @@
       "searchQuery": "frosted opal glass globe table lamp warm oak base UK",
       "purchased": true,
       "imageUrl": "https://www.ikea.com/gb/en/images/products/solklint-table-lamp-brass-grey-clear-glass__0842257_pe781832_s5.jpg?f=xl",
-      "localImage": "images/item-4.avif",
+      "localImage": "images_web/item-4.jpg",
       "downloadStatus": "ok (60KB .avif)"
     },
     {
@@ -164,7 +164,7 @@
       "searchQuery": "USB rechargeable magnetic under shelf LED light 2700K warm white UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/61EzWupIOKL._AC_SL1500_.jpg",
-      "localImage": "images/item-5.jpg",
+      "localImage": "images_web/item-5.jpg",
       "downloadStatus": "ok (118KB .jpg)"
     },
     {
@@ -188,7 +188,7 @@
       "searchQuery": "2700K COB LED strip 2m warm white driver UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/81MnhFyInnL._AC_SL1500_.jpg",
-      "localImage": "images/item-6.jpg",
+      "localImage": "images_web/item-6.jpg",
       "downloadStatus": "ok (220KB .jpg)"
     },
     {
@@ -212,7 +212,7 @@
       "searchQuery": "compact matte black GU10 floor canister uplight UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/51iin5D0cdL._AC_SL1000_.jpg",
-      "localImage": "images/item-7.jpg",
+      "localImage": "images_web/item-7.jpg",
       "downloadStatus": "ok (18KB .jpg)"
     },
     {
@@ -236,7 +236,7 @@
       "searchQuery": "Philips 2700K warm white dimmable LED bulbs UK",
       "purchased": true,
       "imageUrl": "https://media.screwfix.com/is/image/ae235/768CJ_P?wid=700&hei=700&fmt=jpeg",
-      "localImage": "images/item-8.avif",
+      "localImage": "images_web/item-8.jpg",
       "downloadStatus": "ok (4KB .avif)"
     },
     {
@@ -244,23 +244,23 @@
       "categoryId": "cat-3",
       "categoryName": "Rug & Soft Textiles",
       "categoryShort": "Textiles",
-      "title": "Warm cream/oatmeal textured geometric fringe rug (160×230 cm) + underlay",
-      "storeTitle": "Nora / Tatum Global High Pile Ivory Fringe Rug (80×220cm variant linked)",
+      "title": "Warm cream/oatmeal textured geometric fringe rug (160×213 cm) + underlay",
+      "storeTitle": "Nora Global High Pile Fringe NOA2305 Rug — 160cm × 213cm Rectangle (SKU 81715)",
       "retailer": "Rugs Direct",
       "qty": 1,
-      "estUnit": 148,
-      "plannerUnit": 71.17,
-      "liveUnitPrice": 88.99,
-      "livePackPrice": 88.99,
+      "estUnit": 178.99,
+      "plannerUnit": 178.99,
+      "liveUnitPrice": 178.99,
+      "livePackPrice": 178.99,
       "packSize": 1,
       "priceSource": "live",
-      "stockNote": "Live £88.99 (planner had £71.17 — likely w/ 20% promo code; check size variant)",
-      "notes": "Approx. 160×230 cm + carpet-safe anti-slip underlay",
-      "url": "https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612761982&country=GB&tw_adid=&tw_kwdid=",
+      "stockNote": "Verified live Shopify variant 55296612827518 (160×213 cm, in stock, £178.99 — fixed from old 80×220 cm runner)",
+      "notes": "160×213 cm full bedroom rug (fits cleanly under UK King bed with warm ivory fringe); add carpet-safe underlay if needed",
+      "url": "https://www.rugsdirect.co.uk/products/tatum-scandi-global-high-pile-ivory-rug?variant=55296612827518&country=GB",
       "searchQuery": "cream oatmeal textured geometric fringe rug 160x230 UK",
       "purchased": true,
       "imageUrl": "https://cdn.shopify.com/s/files/1/0586/0999/1778/files/noa2305-roomscene_201.webp?v=1742034454",
-      "localImage": "images/item-9.webp",
+      "localImage": "images_web/item-9.jpg",
       "downloadStatus": "ok (183KB .webp)"
     },
     {
@@ -274,8 +274,8 @@
       "qty": 2,
       "estUnit": 32,
       "plannerUnit": 26,
-      "liveUnitPrice": 20.0,
-      "livePackPrice": 20.0,
+      "liveUnitPrice": 20,
+      "livePackPrice": 20,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at Dunelm · Live £20.00 (planner had £26.00)",
@@ -284,7 +284,7 @@
       "searchQuery": "washed cream linen 60x60 euro sham cushion cover feather pad UK",
       "purchased": true,
       "imageUrl": "https://images.dunelm.com/30697838.jpg?$v8srpgrid$&img404=noimagedefault",
-      "localImage": "images/item-10.webp",
+      "localImage": "images_web/item-10.jpg",
       "downloadStatus": "ok (47KB .webp)"
     },
     {
@@ -298,8 +298,8 @@
       "qty": 1,
       "estUnit": 25,
       "plannerUnit": 8,
-      "liveUnitPrice": 8.0,
-      "livePackPrice": 8.0,
+      "liveUnitPrice": 8,
+      "livePackPrice": 8,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at Dunelm",
@@ -308,7 +308,7 @@
       "searchQuery": "terracotta rust textured rectangular lumbar cushion UK",
       "purchased": true,
       "imageUrl": "https://images.dunelm.com/30663312.jpg?$v8srpgrid$&img404=noimagedefault",
-      "localImage": "images/item-11.webp",
+      "localImage": "images_web/item-11.jpg",
       "downloadStatus": "ok (57KB .webp)"
     },
     {
@@ -322,8 +322,8 @@
       "qty": 1,
       "estUnit": 30,
       "plannerUnit": 30,
-      "liveUnitPrice": 30.0,
-      "livePackPrice": 30.0,
+      "liveUnitPrice": 30,
+      "livePackPrice": 30,
       "packSize": 1,
       "priceSource": "live",
       "stockNote": "In stock at Dunelm",
@@ -332,7 +332,7 @@
       "searchQuery": "oatmeal cream chunky waffle woven throw blanket fringe UK",
       "purchased": true,
       "imageUrl": "https://images.dunelm.com/30998572.jpg?$v8srpgrid$&img404=noimagedefault",
-      "localImage": "images/item-12.webp",
+      "localImage": "images_web/item-12.jpg",
       "downloadStatus": "ok (32KB .webp)"
     },
     {
@@ -356,7 +356,7 @@
       "searchQuery": "Command heavy duty picture hanging strips wall fixings UK",
       "purchased": true,
       "imageUrl": "https://media.screwfix.com/is/image/ae235/810AX_P?wid=700&hei=700&fmt=jpeg",
-      "localImage": "images/item-17.avif",
+      "localImage": "images_web/item-17.jpg",
       "downloadStatus": "ok (27KB .avif)"
     },
     {
@@ -380,7 +380,7 @@
       "searchQuery": "realistic artificial monstera deliciosa 80cm 90cm seagrass basket UK",
       "purchased": true,
       "imageUrl": "https://digitalcontent.api.tesco.com/v2/media/marketplace/f74b547e-080f-4095-95fb-b78116811871/_Oq_VQcww_DR00f4XxtkGBEUM_207150264.jpeg",
-      "localImage": "images/item-18.avif",
+      "localImage": "images_web/item-18.jpg",
       "downloadStatus": "ok (91KB .avif)"
     },
     {
@@ -404,7 +404,7 @@
       "searchQuery": "realistic artificial snake plant sansevieria 85cm cream pot oak tripod stand UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/71sc4sI2caL._AC_SL1500_.jpg",
-      "localImage": "images/item-19.jpg",
+      "localImage": "images_web/item-19.jpg",
       "downloadStatus": "ok (65KB .jpg)"
     },
     {
@@ -428,7 +428,7 @@
       "searchQuery": "realistic artificial trailing golden pothos devils ivy 70cm cream pot UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/71CHYJcRqUL._AC_SL1500_.jpg",
-      "localImage": "images/item-20.jpg",
+      "localImage": "images_web/item-20.jpg",
       "downloadStatus": "ok (244KB .jpg)"
     },
     {
@@ -452,7 +452,7 @@
       "searchQuery": "artificial trailing ivy plant textured cement stoneware pot UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/71OFdxGlWmL._AC_SL1500_.jpg",
-      "localImage": "images/item-21.jpg",
+      "localImage": "images_web/item-21.jpg",
       "downloadStatus": "ok (228KB .jpg)"
     },
     {
@@ -476,7 +476,7 @@
       "searchQuery": "small artificial snake plant 30cm matte cream stoneware pot UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/713H1WMb0uL._AC_SL1500_.jpg",
-      "localImage": "images/item-22.jpg",
+      "localImage": "images_web/item-22.jpg",
       "downloadStatus": "ok (132KB .jpg)"
     },
     {
@@ -500,7 +500,7 @@
       "searchQuery": "small artificial trailing vine eucalyptus plant 9cm pot UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/71mivIe9bML._AC_SL1400_.jpg",
-      "localImage": "images/item-23.jpg",
+      "localImage": "images_web/item-23.jpg",
       "downloadStatus": "ok (149KB .jpg)"
     },
     {
@@ -524,8 +524,32 @@
       "searchQuery": "artificial mini succulent echeveria small pot set UK",
       "purchased": true,
       "imageUrl": "https://m.media-amazon.com/images/I/61wxSoS9B4L._AC_SL1000_.jpg",
-      "localImage": "images/item-24.jpg",
+      "localImage": "images_web/item-24.jpg",
       "downloadStatus": "ok (69KB .jpg)"
+    },
+    {
+      "id": "item-27",
+      "categoryId": "cat-6",
+      "categoryName": "Wall Art & Feature",
+      "categoryShort": "Wall Art",
+      "title": "\"Warm Horizon\" Custom Framed Canvas Print (100×75 cm, Oak Floating Frame)",
+      "storeTitle": "MYPICTURE UK Framed Canvas Print — 100×75 cm in Oak Vintage Flair Floating Frame (MPUK-FC-100X75)",
+      "retailer": "MYPICTURE UK",
+      "qty": 1,
+      "estUnit": 90,
+      "plannerUnit": 55,
+      "liveUnitPrice": 55,
+      "livePackPrice": 55,
+      "packSize": 1,
+      "priceSource": "live",
+      "stockNote": "Live £55.00 (RRP £99.90, free UK delivery £55+); upload art/hero_artwork_print_100x75cm.jpg & select 100×75 cm + Oak vintage flair floating frame",
+      "notes": "Upload print-ready master (art/hero_artwork_print_100x75cm.jpg, 5906×4429 px, exact 4:3) and mount centered above UK King headboard under the brass picture light",
+      "url": "https://www.my-picture.co.uk/wall-decor/framed-canvas-prints.jsf",
+      "searchQuery": "MYPICTURE UK framed canvas print 100x75 oak vintage flair",
+      "purchased": false,
+      "imageUrl": "../art/hero_artwork.jpg",
+      "localImage": "images_web/item-27.jpg",
+      "downloadStatus": "ok (local framed preview)"
     }
   ]
 }

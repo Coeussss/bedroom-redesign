@@ -7,12 +7,20 @@ Unified project context consolidated from three threads:
 
 ---
 
-## 1. Executive Summary
+## 1. Executive Summary (Updated — True-to-Scale & Buy-Ready)
 
-- **Goal:** Redesign Robbie's **3.1 m × 5.4 m × 2.5 m** bedroom into a cohesive **2700K warm evening** space using existing core furniture + **20 verified UK retail purchases**, paired with a custom **980 × 735 mm** personal art canvas.
-- **Budget Status:** **£649.34** live UK store checkout (£634.69 planner prices) against a **£1,500** budget — **£850.66 under budget** (−£553.66 vs. £1,203 original estimates).
-- **Render Status (v3):** Views 1 & 2 rebuilt from v1's exact real-room geometry with all 20 selected UK products and 6 removed items; Views 3 & 5 complete and product-accurate; View 4 still on v2 (awaiting an optional 1-shot v3 refresh for the wider bedside chest and left curtain gap).
-- **Personal Art Canvas Status:** Evolved from a 3D-printed 4×3 tile grid to a seamless **Option B Contemporary Mixed-Media Gallery Mural** (`980 × 735 mm`, name-free, Pokémon-free, Bobby's real likeness, engineering gears/CAD, plus painted pint of cider & cooking motifs) built as an interactive HTML Canvas Studio (`art-canvas/index.html`) with 300 DPI print export.
+- **Goal:** Redesign Robbie's **Bedroom 2** (exact architectural floor plan: **2.81 m × 4.87 m × 2.50 m** / `9'3" × 16'0"`) into a cohesive **2700K warm evening** sanctuary using existing core furniture (**UK King bed `150 × 200 cm`**, **55" OLED TV `121.8 × 68.5 cm`**, **175 cm oak desk on 2× `36 × 58 × 70 cm` IKEA ALEX units**) + **21 verified UK retail purchases**, including the framed above-bed impasto painting *Warm Horizon* (`100 × 75 cm`).
+- **Budget Status:** **£794.34** live UK checkout across **21 items & 7 retailers** against a **£1,500** budget — **£705.66 under budget** (includes the corrected `160 × 213 cm` Nora/Tatum bedroom rug at £178.99 [variant `55296612827518`] and MYPICTURE UK's `100 × 75 cm` Oak Vintage Flair framed canvas print at £55.00).
+- **Interactive Deliverables (All Live on GitHub Pages):**
+  - **Master Hub:** `index.html` (links all tools + SolidCraft CAD downloads)
+  - **HD True-to-Scale 3D Space:** `3d-space/index.html` (Three.js PBR, 6 cameras, Feng Shui & Scale toggles, mobile HUD, 21 pins deep-linked via `?focus=item-N`)
+  - **Smart Shopping List & 1-Click Basket Builder:** `shop/index.html` (Amazon UK multi-ASIN cart, Rugs Direct 1-click Shopify cart, `?item=item-N` highlight, `3D →` spotlight links, external `images_web/` thumbnails)
+  - **Printable Weekend Install & 2D Clearance Guide:** `install-guide/index.html` (interactive mm SVG floor plan, mounting heights, 1-tap Bedtime Yin wiring map, checkable 5-phase sequence)
+  - **Native Parametric SolidCraft CAD:** `cad/bedroom_redesign.sc` & `.step` (verified **0 / 69 body interferences**)
+  - **True-to-Scale Renders:** All 5 evening angles (`view_1`–`view_5` `.jpg`) + 2 Feng Shui Bedtime Yin renders in `renders/renders/gallery.html`
+  - **Feng Shui Audit (9.5/10):** All 5 upgrades implemented (`feng-shui/index.html`, `FENG_SHUI_AUDIT.md`)
+  - **Automated Price & Stock Monitor:** `scripts/check_prices.py` + `.github/workflows/check-prices.yml` (runs weekly Mondays)
+  - **Privacy Cleanup:** Original personal room photos, `art-canvas/` (`bobby_reference.jpg`), and archived `v1`–`v3` PNG drafts were moved out of the public git repo into gitignored `local-private/` on Robbie's Windows PC.
 
 ---
 
