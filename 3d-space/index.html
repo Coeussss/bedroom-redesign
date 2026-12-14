@@ -273,6 +273,11 @@
         <button class="hbtn active" id="btnModeNew" title="2700K Redesign (B)">Redesign <span class="kbd">B</span></button>
       </div>
 
+      <div class="seg" role="group" aria-label="Desk Configuration">
+        <button class="hbtn" id="btnDeskStraight" title="175 cm straight oak desk (L)">Straight</button>
+        <button class="hbtn active" id="btnDeskL" title="L-Desk wrapping to far side of East pillar with 325×65 mm cutout (L)">L-Desk <span class="kbd">L</span></button>
+      </div>
+
       <div class="seg" role="group" aria-label="Camera Mode">
         <button class="hbtn active" id="camModeDollhouse" title="3D Cutaway Orbit">3D Dollhouse</button>
         <button class="hbtn" id="camModePlan" title="True Orthographic 2D Floor Plan">2D Plan</button>
@@ -311,8 +316,9 @@
         <button class="rail-btn" data-cam="bedToDesk"><span>2. Bed → Desk</span></button>
         <button class="rail-btn" data-cam="tvWall"><span>3. TV &amp; Wardrobe</span></button>
         <button class="rail-btn" data-cam="bedWall"><span>4. Bed Wall</span></button>
-        <button class="rail-btn" data-cam="desk"><span>5. 175cm ALEX Desk</span></button>
-        <button class="rail-btn" data-cam="dollhouse"><span>6. Isometric Orbit</span></button>
+        <button class="rail-btn" data-cam="desk"><span>5. Desk &amp; Pillar Cutout</span></button>
+        <button class="rail-btn" data-cam="pillarCutout"><span>6. Pillar Cutout Close-Up</span></button>
+        <button class="rail-btn" data-cam="dollhouse"><span>7. Isometric Orbit</span></button>
       </div>
     </div>
 
@@ -1425,8 +1431,8 @@
     deskGroup.position.set(0.45, 0, HL - 0.335);
 
     // Detailed IKEA ALEX 5-Drawer Unit Builder (EXACT IKEA dimensions: 36 cm W x 58 cm D x 70 cm H!)
-    function createIkeaAlex(offsetX) {
-      const g = new THREE.Group(); g.position.set(offsetX, 0, 0.025);
+    function createIkeaAlexInto(parent, x, z, rotY = 0) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY;
       // Carcass body (36cm x 70cm x 58cm) + slight base plinth
       box(0.36, 0.70, 0.56, matWhiteAlex, 0, 0.35, 0.01, g);
       // Exact IKEA ALEX drawer heights: 3 tall lower drawers (14.6cm each) + 2 shallow upper drawers (10.2cm each)
@@ -1445,11 +1451,12 @@
         // Subtle shadow line between drawers
         box(0.356, 0.004, 0.016, matCharcoal, 0, y - h / 2, -0.276, g, false, false);
       });
-      deskGroup.add(g);
+      parent.add(g);
+      return g;
     }
     // Two IKEA ALEX units supporting the 175 cm tabletop (outer edges at ±0.84m -> flush under 175cm top!)
-    createIkeaAlex(-0.66);
-    createIkeaAlex(+0.66);
+    createIkeaAlexInto(deskGroup, -0.66, 0.025, 0);
+    createIkeaAlexInto(deskGroup, +0.66, 0.025, 0);
 
     // EXACT 175 CM x 65 CM x 3.8 CM Natural Oak Butcher-Block Tabletop
     box(1.75, 0.038, 0.65, matOak, 0, 0.719, 0, deskGroup);
@@ -1544,6 +1551,163 @@
     cmdFace.position.z = -0.007; cmdFace.rotation.y = Math.PI; cmdMirror.add(cmdFace);
     deskGroup.add(cmdMirror);
     scene.add(deskGroup);
+
+    // =========================================================================
+    // 6B. L-DESK CONFIGURATION (1830 x 1585 mm Oak L-Worktop with Exact 325 x 65 mm East Pillar Cutout!)
+    //     Runs flush to South & East walls all the way to the FAR (North) side of the East pillar (z = +0.850 m),
+    //     leaving 10 mm gap to Leaning Mirror (z = 0.840 m) & 1730 mm central aisle to West oak cabinet!
+    // =========================================================================
+    const lDeskGroup = new THREE.Group();
+    const lxW  = -0.425;          // West edge (165 mm clear of SW doorway, exact same line as straight desk)
+    const lxE  = HW - 0.008;      // East wall minus 8 mm rear LED gap (+1.397)
+    const lxP  = HW - 0.068;      // Front face of 65 mm East pillar minus 3 mm scribe (+1.337)
+    const lxF  = HW - 0.650;      // Front edge of 650 mm deep East return wing (+0.755)
+    const lzS  = HL - 0.008;      // South wall minus 8 mm rear LED gap (+2.427)
+    const lzF  = HL - 0.650;      // Front edge of 650 mm deep South main run (+1.785)
+    const lzPS = 1.175;           // South face of East structural pillar (1260 mm from South wall)
+    const lzPN = 0.850;           // Far (North) face of East structural pillar (1585 mm from South wall!)
+
+    // Monolithic 38 mm solid oak butcher-block L-top extruded with exact 325 x 68 mm pillar notch cutout
+    const lShape = new THREE.Shape();
+    lShape.moveTo(lxW, -lzS);
+    lShape.lineTo(lxE, -lzS);
+    lShape.lineTo(lxE, -lzPS);
+    lShape.lineTo(lxP, -lzPS);    // Cutout step IN around South face of East pillar
+    lShape.lineTo(lxP, -lzPN);    // Cutout runs 325 mm flush along front face of pillar to far (North) side!
+    lShape.lineTo(lxF, -lzPN);    // Far North end of East return (582 mm clear depth in front of pillar)
+    lShape.lineTo(lxF, -lzF);     // Inner L-corner
+    lShape.lineTo(lxW, -lzF);     // South main run front edge (800 mm clear knee bay beside West ALEX)
+    lShape.closePath();
+
+    const lTopGeo = new THREE.ExtrudeGeometry(lShape, { depth: 0.038, bevelEnabled: false, curveSegments: 1 });
+    // Normalize UVs smoothly to oak plank scale
+    const lUv = lTopGeo.attributes.uv;
+    for (let i = 0; i < lUv.count; i++) {
+      lUv.setXY(i, lUv.getX(i) * 0.72, lUv.getY(i) * 0.72);
+    }
+    const lTopMesh = new THREE.Mesh(lTopGeo, matOak);
+    lTopMesh.rotation.x = -Math.PI / 2;
+    lTopMesh.position.y = 0.700;
+    lTopMesh.castShadow = true;
+    lTopMesh.receiveShadow = true;
+    lDeskGroup.add(lTopMesh);
+
+    // Subtle matte-dark scribe gasket trim highlighting the precision 325 x 65 mm pillar cutout edge
+    box(0.062, 0.040, 0.006, matCharcoal, (lxE + lxP) / 2, 0.719, lzPS - 0.002, lDeskGroup, false, false);
+    box(0.006, 0.040, lzPS - lzPN + 0.004, matCharcoal, lxP + 0.002, 0.719, (lzPS + lzPN) / 2, lDeskGroup, false, false);
+
+    // Reuse BOTH existing IKEA ALEX 5-drawer units:
+    // 1) West ALEX under left end of South run (facing North)
+    createIkeaAlexInto(lDeskGroup, lxW + 0.21, HL - 0.345, 0);
+    // 2) East ALEX rotated +90 deg (facing West into room!) tucked flush against front face of 65 mm pillar at North return end!
+    createIkeaAlexInto(lDeskGroup, lxP - 0.295, lzPN + 0.195, Math.PI / 2);
+
+    // 3 slim matte-black steel ADILS legs tucked at rear walls (keeps inner L-corner 100% open & leg-free!)
+    for (const [legX, legZ] of [[lxE - 0.06, lzS - 0.06], [lxF - 0.08, lzS - 0.06], [lxE - 0.06, lzF - 0.18]]) {
+      const sLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.70, 14), matBlackMatte);
+      sLeg.position.set(legX, 0.35, legZ); sLeg.castShadow = true; lDeskGroup.add(sLeg);
+    }
+
+    // Wrap-around 3.0 m TTWAY 2700K COB LED Strip along BOTH South wall + East return up to pillar (item-6)
+    const lDeskLedGroup = new THREE.Group();
+    lDeskGroup.add(lDeskLedGroup);
+    const lSouthLen = lxE - lxW - 0.03;
+    const lEastLen = lzS - lzPS - 0.03;
+    const lSouthMidX = (lxW + lxE) / 2;
+    const lEastMidZ = (lzS + lzPS) / 2;
+    // Anodized diffuser channels (stay visible unlit in Bedtime Yin)
+    box(lSouthLen, 0.014, 0.020, matLedChannel, lSouthMidX, 0.744, lzS - 0.012, lDeskLedGroup, false, true);
+    box(0.020, 0.014, lEastLen,  matLedChannel, lxE - 0.012, 0.744, lEastMidZ, lDeskLedGroup, false, true);
+    const lDeskLedOffBar = new THREE.Group();
+    box(lSouthLen - 0.01, 0.010, 0.012, matLedOffDiffuser, lSouthMidX, 0.747, lzS - 0.015, lDeskLedOffBar, false, false);
+    box(0.012, 0.010, lEastLen - 0.01,  matLedOffDiffuser, lxE - 0.015, 0.747, lEastMidZ, lDeskLedOffBar, false, false);
+    lDeskLedGroup.add(lDeskLedOffBar);
+
+    const lDeskLedBar = new THREE.Group();
+    box(lSouthLen - 0.01, 0.011, 0.013, matCobBright, lSouthMidX, 0.748, lzS - 0.015, lDeskLedBar, false, false);
+    box(lSouthLen - 0.01, 0.018, 0.008, matCobBright, lSouthMidX, 0.730, lzS + 0.002, lDeskLedBar, false, false);
+    box(0.013, 0.011, lEastLen - 0.01,  matCobBright, lxE - 0.015, 0.748, lEastMidZ, lDeskLedBar, false, false);
+    box(0.008, 0.018, lEastLen - 0.01,  matCobBright, lxE + 0.002, 0.730, lEastMidZ, lDeskLedBar, false, false);
+    lDeskLedGroup.add(lDeskLedBar);
+
+    const lDeskWallGlow = new THREE.Group();
+    function addLDeskLinearWash(w, h, x, y, z, rotX, rotY, opacity) {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ map: linearLedGlowTex, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      m.position.set(x, y, z); m.rotation.set(rotX, rotY, 0);
+      lDeskWallGlow.add(m);
+    }
+    // South wall wash
+    addLDeskLinearWash(2.10, 0.92, lSouthMidX, 1.06, HL - 0.006, 0, Math.PI, 0.46);
+    addLDeskLinearWash(1.88, 0.22, lSouthMidX, 0.80, HL - 0.007, 0, Math.PI, 0.70);
+    addLDeskLinearWash(1.80, 0.40, lSouthMidX, 0.56, HL - 0.007, Math.PI, Math.PI, 0.26);
+    // East return wall wash (from SE corner right up to East pillar!)
+    addLDeskLinearWash(1.38, 0.88, HW - 0.006, 1.04, lEastMidZ, 0, -Math.PI / 2, 0.44);
+    addLDeskLinearWash(1.26, 0.22, HW - 0.007, 0.80, lEastMidZ, 0, -Math.PI / 2, 0.68);
+    addLDeskLinearWash(1.20, 0.38, HW - 0.007, 0.56, lEastMidZ, Math.PI, -Math.PI / 2, 0.24);
+    lDeskLedGroup.add(lDeskWallGlow);
+
+    // Desktop gaming & workstation gear on L-Desk:
+    // Dual stacked monitors + keyboard/mouse centered cleanly in the 800 mm South knee bay (x = +0.34)
+    const lMonX = 0.34;
+    const lDeskZ = HL - 0.335;
+    box(0.84, 0.004, 0.35, matBlackMatte, lMonX, 0.740, lDeskZ - 0.05, lDeskGroup);
+    box(0.35, 0.018, 0.125, matBlackMatte, lMonX - 0.02, 0.749, lDeskZ - 0.07, lDeskGroup);
+    const lKbGlow = box(0.33, 0.005, 0.108, matLED2700, lMonX - 0.02, 0.758, lDeskZ - 0.07, lDeskGroup, false, false);
+    const lMouse = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), matBlackMatte);
+    lMouse.scale.set(0.85, 0.55, 1.35); lMouse.position.set(lMonX + 0.26, 0.755, lDeskZ - 0.07); lDeskGroup.add(lMouse);
+
+    const lVesa = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.74, 14), matBlackMatte);
+    lVesa.position.set(lMonX, 1.10, lDeskZ + 0.21); lDeskGroup.add(lVesa);
+    box(0.08, 0.018, 0.10, matBlackMatte, lMonX, 0.746, lDeskZ + 0.23, lDeskGroup);
+    box(0.81, 0.36, 0.026, matBlackMatte, lMonX, 1.02, lDeskZ + 0.14, lDeskGroup);
+    const lLowerScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.79, 0.34), new THREE.MeshStandardMaterial({ map: makeDesktopScreenTexture(false), roughness: 0.12, metalness: 0.2, emissive: 0x261d16, emissiveIntensity: 0.45 }));
+    lLowerScreen.rotation.y = Math.PI; lLowerScreen.position.set(lMonX, 1.02, lDeskZ + 0.126); lDeskGroup.add(lLowerScreen);
+    const lUpperGroup = new THREE.Group(); lUpperGroup.position.set(lMonX, 1.39, lDeskZ + 0.13); lUpperGroup.rotation.x = 0.14;
+    box(0.61, 0.33, 0.022, matBlackMatte, 0, 0, 0, lUpperGroup);
+    const lUpperScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.59, 0.31), new THREE.MeshStandardMaterial({ map: makeDesktopScreenTexture(true), roughness: 0.12, metalness: 0.2, emissive: 0x261d16, emissiveIntensity: 0.40 }));
+    lUpperScreen.rotation.y = Math.PI; lUpperScreen.position.z = -0.012; lUpperGroup.add(lUpperScreen);
+    lDeskGroup.add(lUpperGroup);
+
+    // Boom mic, red-lid shaker & brass command mirror along left side of South run
+    const lMicBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.04, 12), matBlackMatte);
+    lMicBase.position.set(lMonX - 0.48, 0.758, lDeskZ + 0.12); lDeskGroup.add(lMicBase);
+    const lArm1 = box(0.018, 0.36, 0.018, matBlackMatte, lMonX - 0.46, 0.92, lDeskZ + 0.08, lDeskGroup); lArm1.rotation.z = -0.25;
+    const lArm2 = box(0.34, 0.018, 0.018, matBlackMatte, lMonX - 0.29, 1.07, lDeskZ - 0.02, lDeskGroup); lArm2.rotation.y = 0.42;
+    const lMicBody = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.13, 14), matBlackMatte);
+    lMicBody.position.set(lMonX - 0.14, 1.00, lDeskZ - 0.10); lDeskGroup.add(lMicBody);
+
+    const lShaker = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.034, 0.185, 16), matWhiteAlex);
+    lShaker.position.set(lxW + 0.18, 0.83, lDeskZ - 0.10); lDeskGroup.add(lShaker);
+    const lShakerLid = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.038, 16), new THREE.MeshStandardMaterial({ color: 0xc92c2c, roughness: 0.35 }));
+    lShakerLid.position.set(lxW + 0.18, 0.935, lDeskZ - 0.10); lDeskGroup.add(lShakerLid);
+
+    const lCmdMirror = new THREE.Group(); lCmdMirror.position.set(lMonX - 0.46, 0.83, lDeskZ + 0.10); lCmdMirror.rotation.y = 0.55;
+    box(0.13, 0.17, 0.012, matBrass, 0, 0, 0, lCmdMirror);
+    const lCmdFace = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.155), matMirror);
+    lCmdFace.position.z = -0.007; lCmdFace.rotation.y = Math.PI; lCmdMirror.add(lCmdFace);
+    lDeskGroup.add(lCmdMirror);
+
+    // White Tempered-Glass PC Tower showcased on the East Return Wing (glowing amber fans facing West into the room!)
+    const lPcGroup = new THREE.Group(); lPcGroup.position.set(lxE - 0.17, 0.738, 1.64);
+    box(0.22, 0.45, 0.44, matWhiteAlex, 0, 0.225, 0, lPcGroup);
+    box(0.01, 0.38, 0.36, matRecessDark, -0.106, 0.23, 0, lPcGroup, false, false);
+    const lPcGlow = new THREE.Group();
+    for (const fz of [-0.08, 0.06]) {
+      const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.008, 8, 20), new THREE.MeshBasicMaterial({ color: 0xffb454 }));
+      fanRing.rotation.y = Math.PI / 2; fanRing.position.set(-0.111, 0.24, fz); lPcGlow.add(fanRing);
+    }
+    addGlowPlane(0.36, 0.36, -0.114, 0.23, 0, 0, -Math.PI / 2, 0.55, lPcGlow);
+    lPcGroup.add(lPcGlow);
+    lDeskGroup.add(lPcGroup);
+
+    // Clean secondary workspace mat + slim closed laptop on the North end of East return (right in front of the pillar cutout!)
+    box(0.32, 0.004, 0.40, matGreyFabric, lxF + 0.24, 0.740, lzPN + 0.23, lDeskGroup);
+    box(0.22, 0.014, 0.30, matCharcoal, lxF + 0.24, 0.749, lzPN + 0.23, lDeskGroup);
+
+    scene.add(lDeskGroup);
 
     // Mini succulent on desk doorway corner (item-24)
     const deskSucc = createMiniSucculent(-0.34, 0.738, HL - 0.14);
@@ -1640,6 +1804,7 @@
       deskGlowL:   addWarmPoint(-0.15, 0.90, HL - 0.16, 0.52, 2.4),
       deskGlow:    addWarmPoint(0.45, 0.94, HL - 0.16, 0.82, 2.9),
       deskGlowR:   addWarmPoint(1.05, 0.90, HL - 0.16, 0.52, 2.4),
+      deskGlowE:   addWarmPoint(HW - 0.18, 0.92, 1.72, 0.65, 2.5),
       bedShelf:    addWarmPoint(HW - 0.24, 1.60, -0.18, 0.65, 2.0),
       deskShelf:   addWarmPoint(0.45, 1.64, HL - 0.26, 0.65, 2.2),
       hallway:     addWarmPoint(-HW + 0.44, 1.85, HL + 0.50, 1.20, 3.0)
@@ -1680,7 +1845,7 @@
       3:  [picLight, picLightWash],
       4:  [solklint],
       5:  shelfWashes.flatMap(w => [w.led, w.wash]),
-      6:  [deskLedGroup],
+      6:  [deskLedGroup, lDeskLedGroup],
       7:  [uplightGroup],
       8:  [],
       9:  [rugGroup],
@@ -1754,6 +1919,7 @@
     mover.register({ id: 'westCab',   name: 'West Narrow Oak Cabinet',        object: westChest,      dims: '400 × 360 × 960 mm',    fit: '✓ Backed to 70mm pillar', cat: 'Existing Furniture', loc: '2 bottom drawers + 3 open shelves, backed against 318×70 mm West pillar', price: 'Existing', productId: 20 });
     mover.register({ id: 'pedalBin',  name: 'Stainless Steel Pedal Bin',      object: pedalBin,       dims: '240 × 360 × 650 mm',    fit: '✓ 186 mm to SW door', cat: 'Existing Furniture', loc: 'Immediately South of the 400×360 mm oak cabinet along West wall', price: 'Existing' });
     mover.register({ id: 'desk',      name: '175 cm Oak Desk + 2× IKEA ALEX', object: deskGroup,      dims: '1750 × 650 × 740 mm',   fit: '✓ 165 mm to door · 1030 mm knee', cat: 'Existing Furniture', loc: 'Two 36×58×70 cm IKEA ALEX 5-drawer units under 175 cm oak top', price: 'Existing', productId: 6 });
+    mover.register({ id: 'lDesk',     name: 'L-Desk (183×158.5 cm · Pillar Cutout)', object: lDeskGroup, dims: '1830 × 1585 × 650 mm (325×65 mm notch)', fit: '✓ 10 mm to mirror · 1730 mm aisle', cat: 'L-Desk Trial', loc: 'Wraps SE corner to far (North) side of East pillar with 325×65 mm cutout; reuses both IKEA ALEX units', price: 'Custom Top', productId: 6 });
     mover.register({ id: 'chair',     name: 'Secretlab Ergonomic Chair',      object: chair,          dims: '680 × 680 × 1260 mm',   fit: '✓ 1070 mm rollback', cat: 'Existing Furniture', loc: 'Woven charcoal fabric chair centered at 175 cm desk', price: 'Existing' });
     mover.register({ id: 'rug',       name: 'Nora / Tatum Ivory Fringe Rug',  object: rugGroup,       dims: '1600 × 2130 × 18 mm',   fit: '✓ Verified 160×213 cm', cat: 'Rug & Soft Textiles', loc: 'Anchored across central aisle beside UK King bed', price: '£178.99', productId: 9 });
     mover.register({ id: 'monstera',  name: 'Leaf 80cm Monstera Deliciosa',   object: monstera,       dims: 'Ø 370 × 800 mm',        fit: '✓ 0 CAD clashes', cat: 'Faux Plants', loc: 'NW window corner in seagrass basket', price: '£35.99', productId: 18 });
@@ -1772,7 +1938,7 @@
     let gridVisible = false;
     let measureMode = false;
     let moveMode = false;
-    let curtainsDrawn = true, doorClosed = true, lightMode = 'evening', pinsVisible = true, dimsVisible = false;
+    let curtainsDrawn = true, doorClosed = true, lightMode = 'evening', deskMode = 'l', pinsVisible = true, dimsVisible = false;
     const layerState = { furniture: true, lighting: true, textiles: true, plants: true, art: true };
     const itemIncluded = {};
     PRODUCTS.forEach((p) => { itemIncluded[p.id] = true; });
@@ -1928,12 +2094,13 @@
     // 9. CAMERA MODES (3D Dollhouse / 2D Ortho Plan / Walkthrough) & PRESETS
     // =========================================================================
     const CAMERAS = {
-      doorway:   { pos: [-0.90, 1.48, 2.18],  target: [0.12, 1.04, -1.55] },
-      bedToDesk: { pos: [0.76, 1.46, -1.85],  target: [0.30, 1.04, 1.75] },
-      tvWall:    { pos: [0.92, 1.24, -1.05],  target: [-1.38, 1.12, -1.25] },
-      bedWall:   { pos: [-1.05, 1.28, -0.82], target: [1.38, 1.15, -0.78] },
-      desk:      { pos: [-0.42, 1.36, 0.20],  target: [0.45, 1.05, 2.20] },
-      dollhouse: { pos: [-3.75, 4.95, 3.65],  target: [0.00, 0.65, 0.00] }
+      doorway:      { pos: [-0.90, 1.48, 2.18],  target: [0.12, 1.04, -1.55] },
+      bedToDesk:    { pos: [0.76, 1.46, -1.85],  target: [0.30, 1.04, 1.75] },
+      tvWall:       { pos: [0.92, 1.24, -1.05],  target: [-1.38, 1.12, -1.25] },
+      bedWall:      { pos: [-1.05, 1.28, -0.82], target: [1.38, 1.15, -0.78] },
+      desk:         { pos: [-0.62, 1.54, 0.02],  target: [0.68, 0.90, 1.62] },
+      pillarCutout: { pos: [-0.15, 1.42, 0.25],  target: [1.12, 0.74, 1.05] },
+      dollhouse:    { pos: [-3.75, 4.95, 3.65],  target: [0.00, 0.65, 0.00] }
     };
 
     let animStart = null;
@@ -2090,16 +2257,22 @@
       lightRefs.deskGlowL.intensity   = deskLedLit ? 0.52 : 0;
       lightRefs.deskGlow.intensity    = deskLedLit ? 0.82 : 0;
       lightRefs.deskGlowR.intensity   = deskLedLit ? 0.52 : 0;
+      lightRefs.deskGlowE.intensity   = (deskLedLit && deskMode === 'l') ? 0.65 : 0;
       lightRefs.bedShelf.intensity    = (lightsOn && itemIncluded[5]) ? (isBedtime ? 0.50 : 0.65) : 0;
       lightRefs.deskShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.65 : 0;
       lightRefs.hallway.intensity     = doorClosed ? 0.20 : 1.20;
 
       tvGlow.visible = !isBase && !isBedtime;
       pcGlow.visible = !isBedtime;
+      lPcGlow.visible = !isBedtime;
       deskLedBar.visible = deskLedLit;
       deskWallGlow.visible = deskLedLit;
       deskLedOffBar.visible = !deskLedLit;
+      lDeskLedBar.visible = deskLedLit;
+      lDeskWallGlow.visible = deskLedLit;
+      lDeskLedOffBar.visible = !deskLedLit;
       kbGlow.visible = !isBedtime;
+      lKbGlow.visible = !isBedtime;
       uplightTop.visible = lightsOn && itemIncluded[7] && !isBedtime;
       ceilHalo1.material.opacity = isBedtime ? 0.24 : 0.45;
       ceilHalo2.material.opacity = isBedtime ? 0.14 : 0.38;
@@ -2131,9 +2304,41 @@
       btnDims.classList.toggle('on', dimsVisible);
     }
 
+    function setDeskMode(mode, silent = false) {
+      deskMode = mode === 'straight' ? 'straight' : 'l';
+      const isL = deskMode === 'l';
+      deskGroup.visible = !isL;
+      lDeskGroup.visible = isL;
+      document.getElementById('btnDeskStraight').classList.toggle('active', !isL);
+      document.getElementById('btnDeskL').classList.toggle('active', isL);
+
+      // Reposition chair, mini desk succulent & Snake Plant + Valetta Pot cleanly so 0 clashes in either layout
+      if (isL) {
+        chair.position.set(0.30, 0, HL - 0.94); chair.rotation.y = 0.28;
+        deskSucc.position.set(lxP - 0.11, 0.738, lzPN + 0.11);
+        snakeAssembly.position.set(-HW + 0.22, 0, -0.59);
+      } else {
+        chair.position.set(0.38, 0, HL - 0.90); chair.rotation.y = 0.22;
+        deskSucc.position.set(-0.34, 0.738, HL - 0.14);
+        snakeAssembly.position.set(HW - 0.26, 0, 1.015);
+      }
+
+      // Update pin coordinates for Snake Plant (#19 / #28) & Desk Succulent (#24)
+      pinEls.forEach((entry) => {
+        if (entry.product.id === 19) entry.vec.set(isL ? -HW + 0.22 : HW - 0.26, 0.62, isL ? -0.59 : 1.015);
+        if (entry.product.id === 28) entry.vec.set(isL ? -HW + 0.22 : HW - 0.26, 0.24, isL ? -0.59 : 1.015);
+        if (entry.product.id === 24) entry.vec.set(isL ? lxP - 0.11 : -0.34, 0.82, isL ? lzPN + 0.11 : HL - 0.14);
+      });
+
+      applyLightMode(lightMode, true);
+      if (!silent) showToast(isL ? 'L-Desk (183×158.5 cm · 325×65 mm pillar cutout)' : 'Straight 175 cm ALEX Desk');
+    }
+
     // Bind UI buttons
     document.getElementById('btnModeBase').addEventListener('click', () => setSceneVersion('base'));
     document.getElementById('btnModeNew').addEventListener('click', () => setSceneVersion('new'));
+    document.getElementById('btnDeskStraight').addEventListener('click', () => setDeskMode('straight'));
+    document.getElementById('btnDeskL').addEventListener('click', () => setDeskMode('l'));
     document.getElementById('camModeDollhouse').addEventListener('click', () => setCameraMode('dollhouse'));
     document.getElementById('camModePlan').addEventListener('click', () => setCameraMode('plan'));
     document.getElementById('camModeWalk').addEventListener('click', () => setCameraMode('walkthrough'));
@@ -2254,6 +2459,7 @@
       }
       const k = e.key.toLowerCase();
       if (k === 'b') setSceneVersion(sceneVersion === 'base' ? 'new' : 'base');
+      else if (k === 'l') setDeskMode(deskMode === 'l' ? 'straight' : 'l');
       else if (k === 'c') setCutaway(!cutaway);
       else if (k === 'g') setGridVisible(!gridVisible);
       else if (k === 'p') setMeasureMode(!measureMode);
@@ -2273,12 +2479,14 @@
     // Initial state + URL deep-link support
     applyCurtains(true);
     applyDoor(true);
+    setDeskMode('l', true);
     syncVisibilityAndBudget();
     applyLightMode('evening');
-    setPreset('doorway', true);
+    setPreset('desk', true);
 
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('base') === '1') setSceneVersion('base');
+    if (urlParams.get('desk') && ['l', 'straight'].includes(urlParams.get('desk').toLowerCase())) setDeskMode(urlParams.get('desk').toLowerCase(), true);
     if (urlParams.get('mode') && ['bedtime', 'evening', 'bright'].includes(urlParams.get('mode'))) applyLightMode(urlParams.get('mode'));
     if (urlParams.get('curtains') === '0') applyCurtains(false);
     if (urlParams.get('door') === '0') applyDoor(false);
