@@ -402,17 +402,33 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          "room_w - 300",
-          1360,
+          "room_w - 65",
+          1260,
           0
         ],
-        "length": 300,
-        "width": 400,
+        "length": 65,
+        "width": 325,
         "height": "room_h",
         "operation": "new",
         "body_name": "East_Structural_Pillar",
         "name": "Box_East_Structural_Pillar"
       }
+    },
+    {
+      "params": {
+        "corner": [
+          0,
+          1290,
+          0
+        ],
+        "length": 70,
+        "width": 318,
+        "height": "room_h",
+        "operation": "new",
+        "body_name": "West_Structural_Pillar",
+        "name": "Box_West_Structural_Pillar"
+      },
+      "command": "solid.box"
     },
     {
       "command": "solid.box",
@@ -451,11 +467,11 @@
       "params": {
         "corner": [
           "room_w - 160",
-          3320,
+          3070,
           0
         ],
         "length": 160,
-        "width": 1440,
+        "width": 1500,
         "height": 1140,
         "operation": "new",
         "body_name": "Walnut_Headboard",
@@ -467,7 +483,7 @@
       "params": {
         "corner": [
           "room_w - 160",
-          3380,
+          3130,
           830
         ],
         "length": 115,
@@ -485,7 +501,7 @@
       "params": {
         "corner": [
           "room_w - bed_l",
-          3340,
+          3070,
           0
         ],
         "length": "bed_l - 160",
@@ -501,7 +517,7 @@
       "params": {
         "corner": [
           "room_w - bed_l + 20",
-          3360,
+          3090,
           280
         ],
         "length": "bed_l - 180",
@@ -517,7 +533,7 @@
       "params": {
         "corner": [
           "room_w - bed_l + 20",
-          3355,
+          3085,
           540
         ],
         "length": 540,
@@ -533,7 +549,7 @@
       "params": {
         "corner": [
           "room_w - 460",
-          4120,
+          3850,
           540
         ],
         "length": 160,
@@ -549,7 +565,7 @@
       "params": {
         "corner": [
           "room_w - 460",
-          3520,
+          3250,
           540
         ],
         "length": 160,
@@ -565,7 +581,7 @@
       "params": {
         "corner": [
           "room_w - 620",
-          3800,
+          3530,
           540
         ],
         "length": 130,
@@ -581,7 +597,7 @@
       "params": {
         "corner": [
           "room_w - 38",
-          3550,
+          3330,
           1210
         ],
         "length": 38,
@@ -597,7 +613,7 @@
       "params": {
         "corner": [
           "room_w - 165",
-          3800,
+          3580,
           2040
         ],
         "length": 165,
@@ -613,7 +629,7 @@
       "params": {
         "corner": [
           860,
-          2280,
+          2050,
           0
         ],
         "length": 1460,
@@ -629,7 +645,7 @@
       "params": {
         "corner": [
           "room_w - 450",
-          2280,
+          2050,
           0
         ],
         "length": 450,
@@ -645,7 +661,7 @@
       "params": {
         "base": [
           "room_w - 225",
-          3120,
+          2890,
           540
         ],
         "radius": 62,
@@ -660,7 +676,7 @@
       "params": {
         "base": [
           "room_w - 225",
-          3120,
+          2890,
           630
         ],
         "radius": 90,
@@ -675,7 +691,7 @@
       "params": {
         "corner": [
           "room_w - 370",
-          2360,
+          2130,
           540
         ],
         "length": 280,
@@ -691,7 +707,7 @@
       "params": {
         "corner": [
           "room_w - shelf_d",
-          2380,
+          2150,
           1740
         ],
         "length": "shelf_d",
@@ -707,7 +723,7 @@
       "params": {
         "corner": [
           "room_w - 140",
-          1800,
+          1595,
           0
         ],
         "length": 42,
@@ -723,7 +739,7 @@
       "params": {
         "corner": [
           "room_w - 98",
-          2010,
+          1805,
           1480
         ],
         "length": 98,
@@ -738,8 +754,8 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          "room_w - 430",
-          1720,
+          "room_w - 260",
+          1420,
           0
         ],
         "radius": 105,
@@ -753,8 +769,8 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          "room_w - 430",
-          1720,
+          "room_w - 260",
+          1420,
           210
         ],
         "radius": 88,
@@ -769,7 +785,7 @@
       "params": {
         "corner": [
           "room_w - shelf_d",
-          520,
+          440,
           1740
         ],
         "length": "shelf_d",
@@ -797,16 +813,32 @@
       }
     },
     {
-      "command": "solid.box",
       "params": {
         "corner": [
           0,
-          860,
+          948,
           0
         ],
-        "length": 450,
-        "width": 920,
-        "height": 840,
+        "length": 360,
+        "width": 240,
+        "height": 650,
+        "operation": "new",
+        "body_name": "West_Pedal_Bin",
+        "name": "Box_West_Pedal_Bin"
+      },
+      "command": "solid.box"
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          70,
+          1208,
+          0
+        ],
+        "length": 360,
+        "width": 400,
+        "height": 960,
         "operation": "new",
         "body_name": "West_Oak_Chest_4Drawer",
         "name": "Box_West_Oak_Chest_4Drawer"
@@ -816,9 +848,9 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          225,
-          1420,
-          840
+          250,
+          1408,
+          960
         ],
         "radius": 68,
         "height": 120,
@@ -832,7 +864,7 @@
       "params": {
         "corner": [
           0,
-          1840,
+          1608,
           0
         ],
         "length": 560,
@@ -848,7 +880,7 @@
       "params": {
         "corner": [
           560,
-          1850,
+          1618,
           10
         ],
         "length": 22,
@@ -864,7 +896,7 @@
       "params": {
         "corner": [
           560,
-          2450,
+          2218,
           10
         ],
         "length": 22,
@@ -880,7 +912,7 @@
       "params": {
         "corner": [
           0,
-          3220,
+          3260,
           0
         ],
         "length": 200,
@@ -896,7 +928,7 @@
       "params": {
         "corner": [
           0,
-          3190,
+          3230,
           800
         ],
         "length": 230,
@@ -912,7 +944,7 @@
       "params": {
         "base": [
           115,
-          4220,
+          4290,
           835
         ],
         "radius": 65,
@@ -927,7 +959,7 @@
       "params": {
         "corner": [
           0,
-          3340,
+          3380,
           980
         ],
         "length": 80,
@@ -943,7 +975,7 @@
       "params": {
         "corner": [
           20,
-          3165,
+          3205,
           1100
         ],
         "length": 40,
@@ -959,7 +991,7 @@
       "params": {
         "base": [
           435,
-          4540,
+          4560,
           0
         ],
         "radius": 140,
@@ -974,7 +1006,7 @@
       "params": {
         "base": [
           435,
-          4540,
+          4560,
           240
         ],
         "radius": 185,

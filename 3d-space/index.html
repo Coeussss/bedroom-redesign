@@ -674,8 +674,10 @@
     hallFloor.rotation.x = -Math.PI / 2; hallFloor.position.set(-HW + 0.44, 0.002, HL + 0.41); hallway.add(hallFloor);
     scene.add(hallway);
 
-    // Protruding East structural plaster pillar (300mm deep x 400mm wide)
-    box(0.30, H, 0.40, matPlaster, HW - 0.15, H / 2, 0.88, scene, true, true);
+    // East structural plaster pillar (exact 325mm wide x 65mm deep, 1260mm from South wall -> z = +1.0125)
+    box(0.065, H, 0.325, matPlaster, HW - 0.0325, H / 2, 1.0125, scene, true, true);
+    // West structural plaster pillar (exact 318mm wide x 70mm deep, 1290mm from SW door/South wall -> z = +0.986)
+    box(0.070, H, 0.318, matPlaster, -HW + 0.035, H / 2, 0.986, scene, true, true);
 
     // Detailed skirting boards with top bevel
     box(0.018, 0.11, L, matWhiteMatte, HW - 0.009, 0.055, 0, scene, false, true);
@@ -883,7 +885,8 @@
     // 4. EAST WALL — TRUE-TO-SCALE UK KING BED (150 x 200 cm), ART, 2x2 OAK CHEST, MIRROR, PILLAR
     // =========================================================================
     const bedGroup = new THREE.Group();
-    const bedCenterZ = -1.52;
+    // UK King bed (150 x 200 cm) starts exactly 300 mm from North window wall (z = -2.435 + 0.300 = -2.135 -> center z = -1.385)
+    const bedCenterZ = -1.385;
     // UK King mattress: 1.50m wide x 2.00m long; w/ 0.14m walnut storage headboard -> total length 2.12m (x: -0.715..+1.405)
     // Solid dark walnut storage headboard (1.54m wide, 1.14m tall) with 3 recessed storage cubbies
     box(0.14, 0.82, 1.54, matWalnut, HW - 0.07, 0.41, bedCenterZ, bedGroup);
@@ -966,11 +969,11 @@
     const rugGroup = new THREE.Group();
     const rugW = 1.40, rugL = 1.00;
     const rugMesh = new THREE.Mesh(new THREE.BoxGeometry(rugW, 0.018, rugL), matRug);
-    rugMesh.position.set(0.02, 0.009, -0.22);
+    rugMesh.position.set(0.02, 0.009, -0.115);
     rugMesh.receiveShadow = true;
     rugGroup.add(rugMesh);
     for (let f = 0; f < 26; f++) {
-      const tz = -0.22 - rugL / 2 + 0.02 + f * ((rugL - 0.04) / 25);
+      const tz = -0.115 - rugL / 2 + 0.02 + f * ((rugL - 0.04) / 25);
       box(0.055, 0.008, 0.010, matCreamLinen, 0.02 - rugW / 2 - 0.025, 0.005, tz, rugGroup, false, true);
       box(0.055, 0.008, 0.010, matCreamLinen, 0.02 + rugW / 2 + 0.025, 0.005, tz, rugGroup, false, true);
     }
@@ -1008,9 +1011,9 @@
     canvasGroup.add(artPlane);
     scene.add(canvasGroup);
 
-    // Full-Length 2x2 Wide Oak 4-Drawer Bedside Chest (44cm deep x 98cm wide x 54cm tall)
+    // Full-Length 2x2 Wide Oak 4-Drawer Bedside Chest (44cm deep x 98cm wide x 54cm tall, South of bed)
     const bedChest = new THREE.Group();
-    bedChest.position.set(HW - 0.22, 0, -0.22);
+    bedChest.position.set(HW - 0.22, 0, -0.115);
     box(0.43, 0.54, 0.98, matOak, 0.005, 0.27, 0, bedChest);
     // 4 individual proud mitered oak drawer fronts with dark finger-gap reveals
     for (let row = 0; row < 2; row++) {
@@ -1025,7 +1028,7 @@
 
     // Detailed IKEA SOLKLINT Table Lamp (28 cm tall: turned brushed-brass base + fluted smoked-glass ribbed dome)
     const solklint = new THREE.Group();
-    solklint.position.set(HW - 0.22, 0.54, -0.56);
+    solklint.position.set(HW - 0.22, 0.54, -0.455);
     const sBase = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.064, 0.095, 24), matBrass);
     sBase.position.y = 0.0475; sBase.castShadow = true; solklint.add(sBase);
     const sCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.060, 0.012, 24), matBrass);
@@ -1070,28 +1073,28 @@
       }
     }
 
-    const bedShelf = createFloatingShelf(HW - 0.095, 1.74, -0.18, -Math.PI / 2);
+    const bedShelf = createFloatingShelf(HW - 0.095, 1.74, -0.115, -Math.PI / 2);
     addBooks(bedShelf, -0.26, 5);
-    createTrailingPlant(HW - 0.10, 1.76, 0.09, -1, 0, 0xe4ddd2, 0.46);
+    createTrailingPlant(HW - 0.10, 1.76, 0.16, -1, 0, 0xe4ddd2, 0.46);
 
-    // Leaning White Full-Length Standing Mirror + Brass Anti-Tip Strap
+    // Leaning White Full-Length Standing Mirror + Brass Anti-Tip Strap (between chest & East 325x65mm pillar)
     const mirror = new THREE.Group();
-    mirror.position.set(HW - 0.135, 0.77, 0.48);
+    mirror.position.set(HW - 0.135, 0.77, 0.615);
     mirror.rotation.y = -Math.PI / 2; mirror.rotation.x = -0.10;
     box(0.45, 1.54, 0.032, matWhiteMatte, 0, 0, 0, mirror);
     const mGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 1.46), matMirror);
     mGlass.position.z = 0.017; mirror.add(mGlass);
     scene.add(mirror);
-    box(0.10, 0.014, 0.024, matBrass, HW - 0.055, 1.48, 0.48, scene, false, false);
+    box(0.10, 0.014, 0.024, matBrass, HW - 0.055, 1.48, 0.615, scene, false, false);
 
-    // 70 cm Leaf Zeylanica Snake Plant shielding East pillar 90° corner
-    createSnakePlant(HW - 0.41, 0, 0.76, 1.15, 0x18181a);
+    // 70 cm Leaf Zeylanica Snake Plant shielding East 325x65mm pillar 90° corner
+    createSnakePlant(HW - 0.26, 0, 1.015, 1.15, 0x18181a);
 
     // East Bay 80 cm Floating Oak Shelf south of pillar
-    const eastBayShelf = createFloatingShelf(HW - 0.095, 1.74, 1.54, -Math.PI / 2);
+    const eastBayShelf = createFloatingShelf(HW - 0.095, 1.74, 1.595, -Math.PI / 2);
     addBooks(eastBayShelf, -0.24, 4);
-    createMiniSucculent(HW - 0.10, 1.76, 1.74);
-    createMiniSucculent(HW - 0.10, 1.76, 1.84);
+    createMiniSucculent(HW - 0.10, 1.76, 1.79);
+    createMiniSucculent(HW - 0.10, 1.76, 1.89);
 
     // =========================================================================
     // 5. WEST WALL — Hinged Door, Oak Chest, 2-Section Wardrobe, 55" OLED TV, Arlington Cover
@@ -1109,19 +1112,40 @@
     box(0.115, 0.018, 0.020, matChrome, 0.635, -0.06, -0.042, doorPivot);
     scene.add(doorPivot);
 
-    // West Oak 4-Drawer Chest (44cm deep x 90cm wide x 84cm tall)
-    const westChest = new THREE.Group();
-    westChest.position.set(-HW + 0.22, 0, 1.08);
-    box(0.43, 0.84, 0.90, matOak, -0.005, 0.42, 0, westChest);
-    for (let d = 0; d < 4; d++) {
-      box(0.018, 0.188, 0.86, matOak, 0.215, 0.12 + d * 0.202, 0, westChest);
-    }
-    scene.add(westChest);
-    createTrailingPlant(-HW + 0.23, 0.84, 0.96, 1, 0, 0xe4ddd2, 0.32);
+    // Stainless Steel Rectangular Pedal Bin (exact 240mm W x 360mm D x 650mm H) next to West Oak Cabinet
+    const matSteel = new THREE.MeshStandardMaterial({ color: 0xb4b8bc, roughness: 0.30, metalness: 0.78 });
+    const pedalBin = new THREE.Group();
+    pedalBin.position.set(-HW + 0.18, 0, 1.367);
+    box(0.35, 0.61, 0.235, matSteel, 0, 0.305, 0, pedalBin);
+    box(0.36, 0.04, 0.24, matCharcoal, 0, 0.63, 0, pedalBin); // dark lid rim
+    box(0.03, 0.03, 0.10, matChrome, 0.18, 0.04, 0, pedalBin); // foot pedal
+    scene.add(pedalBin);
 
-    // Tall Strictly TWO-SECTION Charcoal/White Wardrobe (56cm x 120cm x 212cm, bare top)
+    // West Narrow Oak Shelving & 2-Drawer Cabinet (exact 400mm W x 360mm D x 960mm H, backed against 70mm West pillar)
+    const westChest = new THREE.Group();
+    westChest.position.set(-HW + 0.07 + 0.18, 0, 1.027);
+    // 4 slim matte-black tapered legs (80mm tall)
+    for (const [lx, lz] of [[-0.15, -0.17], [0.15, -0.17], [-0.15, 0.17], [0.15, 0.17]]) {
+      box(0.022, 0.08, 0.022, matBlackMatte, lx, 0.04, lz, westChest);
+    }
+    // Outer frame (left/right sides, back, top, bottom)
+    box(0.36, 0.022, 0.40, matOak, 0, 0.949, 0, westChest);    // top
+    box(0.36, 0.022, 0.40, matOak, 0, 0.091, 0, westChest);    // bottom
+    box(0.36, 0.86, 0.020, matOak, 0, 0.52, -0.19, westChest); // north side
+    box(0.36, 0.86, 0.020, matOak, 0, 0.52,  0.19, westChest); // south side
+    box(0.018, 0.86, 0.38, matOak, -0.171, 0.52, 0, westChest);// back panel
+    // 2 lower drawers (y = 0.10..0.38) + 2 open shelf dividers above (3 open cubbies)
+    box(0.34, 0.125, 0.36, matOak, 0.008, 0.165, 0, westChest);
+    box(0.34, 0.125, 0.36, matOak, 0.008, 0.300, 0, westChest);
+    box(0.34, 0.018, 0.36, matOak, 0, 0.375, 0, westChest);
+    box(0.34, 0.018, 0.36, matOak, 0, 0.565, 0, westChest);
+    box(0.34, 0.018, 0.36, matOak, 0, 0.755, 0, westChest);
+    scene.add(westChest);
+    createTrailingPlant(-HW + 0.25, 0.96, 1.027, 1, 0, 0xe4ddd2, 0.36);
+
+    // Tall Strictly TWO-SECTION Charcoal/White Wardrobe (56cm x 120cm x 212cm, flush against West pillar at Y=1608mm -> z=+0.227)
     const wardrobe = new THREE.Group();
-    wardrobe.position.set(-HW + 0.28, 0, -0.02);
+    wardrobe.position.set(-HW + 0.28, 0, 0.227);
     box(0.56, 2.12, 1.20, matCharcoal, 0, 1.06, 0, wardrobe);
     // South/doorway section (z +0.30): upper white door + 3 white drawers w/ white curved pulls
     box(0.022, 1.24, 0.565, matWhiteAlex, 0.286, 1.46, 0.298, wardrobe);
@@ -1138,9 +1162,9 @@
     box(0.016, 0.016, 0.085, matWhiteMatte, 0.302, 0.25, -0.298, wardrobe);
     scene.add(wardrobe);
 
-    // Media & Radiator Zone directly opposite UK King Bed (z = -1.46)
+    // Media & Radiator Zone directly opposite UK King Bed (z = bedCenterZ = -1.385)
     const mediaZone = new THREE.Group();
-    mediaZone.position.set(-HW, 0, -1.46);
+    mediaZone.position.set(-HW, 0, bedCenterZ);
     // EXACT 55-INCH OLED TV (121.8 cm x 68.5 cm 16:9!)
     box(0.024, 0.685, 1.218, matBlackMatte, 0.042, 1.44, 0, mediaZone);
     box(0.010, 0.668, 1.200, matOLED, 0.054, 1.44, 0, mediaZone, false, false);
@@ -1166,7 +1190,7 @@
     scene.add(mediaZone);
 
     // Trailing English Ivy on window-side end of radiator cover oak top (item-21)
-    createTrailingPlant(-HW + 0.12, 0.832, -1.94, 1, 0, 0x8e8880, 0.38);
+    createTrailingPlant(-HW + 0.12, 0.832, -1.86, 1, 0, 0x8e8880, 0.38);
 
     // NW Corner 80cm Monstera Deliciosa (item-18) + Happy Homewares GU10 Floor Canister Uplight (item-7)
     createMonstera(-HW + 0.32, 0, -HL + 0.32);
@@ -1375,11 +1399,11 @@
     // 8. 20 SELECTED UK PRODUCTS PINS + TRUE-TO-SCALE DIMENSION CALLOUTS
     // =========================================================================
     const PRODUCTS = [
-      { id: 1,  cat: 'Furniture & Shelving', title: 'Vida Designs Arlington Radiator Cover', price: '£40.00', store: 'Dunelm', loc: 'West wall beneath 55" OLED TV (19×112×80 cm)', pos: [-HW + 0.20, 0.60, -1.46], cam: [0.30, 1.12, -0.82], url: 'https://www.dunelm.com/product/vida-designs-arlington-radiator-cover-1000249223?defaultSkuId=30949006&colour=White&size=Medium' },
+      { id: 1,  cat: 'Furniture & Shelving', title: 'Vida Designs Arlington Radiator Cover', price: '£40.00', store: 'Dunelm', loc: 'West wall beneath 55" OLED TV (19×112×80 cm)', pos: [-HW + 0.20, 0.60, bedCenterZ], cam: [0.30, 1.12, -0.78], url: 'https://www.dunelm.com/product/vida-designs-arlington-radiator-cover-1000249223?defaultSkuId=30949006&colour=White&size=Medium' },
       { id: 2,  cat: 'Furniture & Shelving', title: 'Floating Natural Oak Shelves (×4, 80cm)', price: '£64.00', store: 'Dunelm', loc: '1× bedside, 1× East bay, 2× staggered above 175 cm desk', pos: [0.76, 1.95, HL - 0.14], cam: [0.22, 1.50, 0.68], url: 'https://www.dunelm.com/product/oak-floating-shelf-1000187492?branchCode=0675&defaultSkuId=30733544&colour=Oak+Brown&size=L+80cm' },
       { id: 3,  cat: '2700K Warm Lighting',  title: 'HARPER LIVING Brass Picture Light', price: '£38.99', store: 'Amazon UK', loc: 'Centered above UK King walnut headboard & Warm Horizon art', pos: [HW - 0.18, 2.04, bedCenterZ], cam: [-0.42, 1.45, bedCenterZ], url: 'https://www.amazon.co.uk/HARPER-LIVING-Rechargeable-Dimmable-Dartboard/dp/B0D5S3KX2N?source=ps-sl-shoppingads-lpcontext&smid=A1EJP8Z9KO0GQ5' },
-      { id: 4,  cat: '2700K Warm Lighting',  title: 'IKEA SOLKLINT Brass & Smoked Glass Lamp', price: '£15.00', store: 'IKEA UK', loc: '28 cm fluted glass lamp on 2×2 oak bedside chest', pos: [HW - 0.22, 0.74, -0.56], cam: [-0.20, 1.15, -0.32], url: 'https://www.ikea.com/gb/en/p/solklint-table-lamp-brass-grey-clear-glass-90464279/' },
-      { id: 5,  cat: '2700K Warm Lighting',  title: 'Gritin Under-Shelf LED Bars (4× / 2 packs)', price: '£45.98', store: 'Amazon UK', loc: 'Magnetic 2700K bars beneath all 4 floating oak shelves', pos: [HW - 0.13, 1.71, -0.18], cam: [-0.18, 1.45, -0.16], url: 'https://www.amazon.co.uk/Gritin-5-Brightness-Rechargeable-Lasting-Easy-Installation/dp/B0F1C8ZPBN/ref=sr_1_1_sspa?sr=8-1-spons&aref=myo7tmqNc7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
+      { id: 4,  cat: '2700K Warm Lighting',  title: 'IKEA SOLKLINT Brass & Smoked Glass Lamp', price: '£15.00', store: 'IKEA UK', loc: '28 cm fluted glass lamp on 2×2 oak bedside chest', pos: [HW - 0.22, 0.74, -0.455], cam: [-0.20, 1.15, -0.22], url: 'https://www.ikea.com/gb/en/p/solklint-table-lamp-brass-grey-clear-glass-90464279/' },
+      { id: 5,  cat: '2700K Warm Lighting',  title: 'Gritin Under-Shelf LED Bars (4× / 2 packs)', price: '£45.98', store: 'Amazon UK', loc: 'Magnetic 2700K bars beneath all 4 floating oak shelves', pos: [HW - 0.13, 1.71, -0.115], cam: [-0.18, 1.45, -0.10], url: 'https://www.amazon.co.uk/Gritin-5-Brightness-Rechargeable-Lasting-Easy-Installation/dp/B0F1C8ZPBN/ref=sr_1_1_sspa?sr=8-1-spons&aref=myo7tmqNc7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
       { id: 6,  cat: '2700K Warm Lighting',  title: 'TTWAY 3m 2700K Desk COB LED Strip', price: '£20.99', store: 'Amazon UK', loc: 'Rear edge of 175 cm oak desk over IKEA ALEX units', pos: [0.45, 0.80, HL - 0.05], cam: [0.15, 1.32, 0.90], url: 'https://www.amazon.co.uk/TTWAY-Controller-480LEDs-Dimmable-Decoration/dp/B0C3LHBFXC/ref=sr_1_8?sr=8-8' },
       { id: 7,  cat: '2700K Warm Lighting',  title: 'Happy Homewares GU10 Floor Uplight', price: '£30.90', store: 'Amazon UK', loc: 'Behind NW corner Monstera (off in Bedtime Yin mode)', pos: [-HW + 0.12, 0.16, -HL + 0.18], cam: [-0.10, 0.98, -1.05], url: 'https://www.amazon.co.uk/Black-Uplighter-Capability-Happy-Homewares/dp/B07CYXWBZP?source=ps-sl-shoppingads-lpcontext&psc=1&smid=A175QCGS6J39RX' },
       { id: 8,  cat: '2700K Warm Lighting',  title: 'Philips B22 2700K LED Bulbs (×4)', price: '£23.52', store: 'Screwfix', loc: 'Overhead perforated drum pendants & lamp', pos: [0, 2.08, -1.22], cam: [-0.72, 1.40, 0.65], url: 'https://www.screwfix.com/c/electrical-lighting/light-bulbs/cat8350001?brand=philips&capfittingtype=b22' },
@@ -1389,9 +1413,9 @@
       { id: 12, cat: 'Rug & Soft Textiles',  title: 'Chunky Waffle Oatmeal Throw', price: '£30.00', store: 'Dunelm', loc: 'Draped across foot of UK King charcoal duvet', pos: [throwX, 0.58, bedCenterZ], cam: [-0.82, 1.28, -0.52], url: 'https://www.dunelm.com/product/chunky-waffle-throw-1000278984?defaultSkuId=30998572' },
       { id: 17, cat: 'Mounting Hardware',    title: 'Command Picture Hanging Strips (12-pk)', price: '£11.99', store: 'Screwfix', loc: 'Lightweight wall mounting & cable clips (use wall plugs for shelves/TV)', pos: [HW - 0.05, 1.18, bedCenterZ], cam: [-0.45, 1.38, bedCenterZ], url: 'https://www.screwfix.com/c/screws-nails-fixings/picture-hanging-strips/cat13170002?brand=command' },
       { id: 18, cat: 'Faux Plants',          title: 'Leaf 80cm Artificial Monstera', price: '£35.99', store: 'Tesco', loc: 'NW window corner in woven seagrass basket', pos: [-HW + 0.32, 0.56, -HL + 0.32], cam: [0.20, 1.22, -0.95], url: 'https://www.tesco.com/shop/en-GB/products/325613049' },
-      { id: 19, cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', price: '£27.99', store: 'Amazon UK', loc: 'Matte-black pot shielding East structural pillar 90° corner', pos: [HW - 0.41, 0.46, 0.76], cam: [-0.30, 1.22, 0.15], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
-      { id: 20, cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', price: '£57.98', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West chest', pos: [-HW + 0.23, 0.96, 0.96], cam: [0.26, 1.26, 1.38], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
-      { id: 21, cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', price: '£32.99', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.94], cam: [0.30, 1.15, -1.05], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
+      { id: 19, cat: 'Faux Plants',          title: 'Leaf 70cm Zeylanica Snake Plant', price: '£27.99', store: 'Amazon UK', loc: 'Matte-black pot shielding East 325×65 mm structural pillar', pos: [HW - 0.26, 0.46, 1.015], cam: [-0.30, 1.22, 0.35], url: 'https://www.amazon.co.uk/Leaf-LEAF-7536-Artificial-Zeylanica-Sansevieria/dp/B08J9QGS5L/ref=sr_1_1?s=kitchen&sr=1-1' },
+      { id: 20, cat: 'Faux Plants',          title: 'alyptus Golden Pothos (×3 / 2 packs)', price: '£57.98', store: 'Amazon UK', loc: '1× bedside shelf, 1× upper desk shelf, 1× West 400×360 mm oak cabinet', pos: [-HW + 0.25, 1.08, 1.027], cam: [0.35, 1.26, 1.45], url: 'https://www.amazon.co.uk/alyptus-Fake-Pothos-Hanging-Plants/dp/B0GL7TJK89/ref=sr_1_7?s=kitchen&sr=1-7' },
+      { id: 21, cat: 'Faux Plants',          title: 'Fake English Ivy in Pots (Set of 2)', price: '£32.99', store: 'Amazon UK', loc: 'Window-side end of Arlington radiator cover oak top', pos: [-HW + 0.12, 0.95, -1.86], cam: [0.30, 1.15, -1.00], url: 'https://www.amazon.co.uk/Fake-English-Ivy-Plants-Pots/dp/B0GL8DR22B/ref=sr_1_1_sspa?s=kitchen&sr=1-1-spons&aref=XyDkKN86TU&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY' },
       { id: 22, cat: 'Faux Plants',          title: 'Oairse 33cm White-Pot Snake Plant', price: '£18.99', store: 'Amazon UK', loc: 'Lower staggered floating oak shelf above PC desk', pos: [-0.14, 1.82, HL - 0.12], cam: [0.18, 1.42, 0.78], url: 'https://www.amazon.co.uk/Artificial-Sansevieria-Decorative-Bathroom-Decoration/dp/B0BHNVNHK8/ref=sr_1_1?sr=8-1' },
       { id: 23, cat: 'Faux Plants',          title: 'IKEA FEJKA 9cm Hanging Vine', price: '£9.15', store: 'Amazon UK', loc: 'North cubby of UK King walnut headboard', pos: [HW - 0.08, 0.96, bedCenterZ - 0.56], cam: [0.08, 1.24, -1.62], url: 'https://www.amazon.co.uk/IKEA-artificial-potted-outdoor-hanging/dp/B07QQRD8GL/ref=sr_1_6?sr=8-6' },
       { id: 24, cat: 'Faux Plants',          title: 'Mini White-Pot Succulents (Set of 4)', price: '£7.89', store: 'Amazon UK', loc: 'East bay oak shelf & doorway corner of 175 cm desk', pos: [-0.34, 0.82, HL - 0.14], cam: [0.05, 1.22, 0.95], url: 'https://www.amazon.co.uk/Artificial-Succulent-Ceramic-Decorative-Accessories/dp/B0894N9VRW/ref=sr_1_8?sr=8-8' },
@@ -1399,13 +1423,16 @@
     ];
 
     const DIMENSIONS = [
-      { label: 'UK King Bed · 150 × 200 cm', pos: [0.30, 0.62, bedCenterZ] },
-      { label: '55" OLED TV · 122 × 69 cm', pos: [-HW + 0.08, 1.86, -1.46] },
+      { label: 'UK King Bed · 150 × 200 cm (300 mm from window)', pos: [0.30, 0.62, bedCenterZ] },
+      { label: '55" OLED TV · 122 × 69 cm', pos: [-HW + 0.08, 1.86, bedCenterZ] },
       { label: '175 × 65 cm Oak Desk', pos: [0.45, 0.78, HL - 0.66] },
       { label: 'IKEA ALEX · 36 × 58 × 70 cm', pos: [-0.21, 0.36, HL - 0.62] },
       { label: 'IKEA ALEX · 36 × 58 × 70 cm', pos: [1.11, 0.36, HL - 0.62] },
+      { label: 'West Pillar · 318 × 70 mm (1290 mm from door)', pos: [-HW + 0.09, 1.65, 0.986] },
+      { label: 'East Pillar · 325 × 65 mm (1260 mm from wall)', pos: [HW - 0.09, 1.65, 1.0125] },
+      { label: 'Oak Cabinet 400×360 + Bin 240×360×650', pos: [-HW + 0.25, 0.72, 1.20] },
       { label: 'Room · 2.81 m × 4.87 m', pos: [0, 0.08, 0.45] },
-      { label: '50 cm Bed–Radiator Clearance', pos: [-0.95, 0.36, -1.46] },
+      { label: '620 mm Bed–Radiator Aisle', pos: [-0.95, 0.36, bedCenterZ] },
       { label: 'North Window · 216.5 cm', pos: [0.04, 2.25, -HL + 0.06] },
       { label: 'SW Door · 76.2 cm Leaf', pos: [-1.00, 1.20, HL - 0.06] }
     ];

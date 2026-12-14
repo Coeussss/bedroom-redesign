@@ -17,7 +17,7 @@ Unified workspace for Robbie's 2700K warm evening bedroom redesign (**Bedroom 2:
 - `3d-space/index.html` — Three.js HD true-to-scale walkthrough (`2.81 × 4.87 × 2.50 m`, PBR lighting, Feng Shui & Scale toggles, mobile HUD, deep-linked `?focus=item-N` pins)
 - `shop/` — Smart List storefront (`index.html`), canonical product thumbnails (`images_web/`), moodboard, and structured `data/catalog.json`
 - `install-guide/index.html` — A4-printable build guide with true-scale 2D clearance SVG, exact wall mounting heights, Bedtime Yin wiring map, and interactive 5-phase checklist
-- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, renders & floor-plan guide — verified **0 / 69 body interferences**)
+- `cad/` — Native parametric SolidCraft CAD (`bedroom_redesign.sc`, `bedroom_redesign.step`, `build_bedroom.json`, renders & floor-plan guide — verified **0 / 71 solid body interferences**)
 - `art/` — Calm impasto above-bed painting *Warm Horizon* (`hero_artwork.jpg` + print-ready `hero_artwork_print_100x75cm.jpg`, `5906 × 4429 px` 4:3)
 - `renders/renders/` — All 5 refreshed evening renders (`view_1`–`view_5` `.jpg`) + 2 Feng Shui Bedtime Yin renders + `gallery.html`
 - `scripts/check_prices.py` & `.github/workflows/check-prices.yml` — Zero-dependency UK product URL, stock & price checker (runs weekly Mondays)

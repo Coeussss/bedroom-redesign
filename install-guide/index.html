@@ -263,8 +263,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">CAD Interference</div>
-        <div class="kpi-val">0 / 69</div>
-        <div class="kpi-sub">Verified in SolidCraft native CAD</div>
+        <div class="kpi-val">0 / 71</div>
+        <div class="kpi-sub">Verified across all 71 solid bodies</div>
       </div>
     </section>
 
@@ -312,13 +312,14 @@
 
               <!-- East Wall -->
               <rect x="281" y="0" width="20" height="487" fill="#4f463d"/>
-              <!-- East Structural Pillar (240mm proj x 280mm along wall, z=+0.86 -> y=329.5) -->
-              <rect x="257" y="316" width="24" height="28" fill="#63584d" stroke="#a69582" stroke-width="1"/>
-              <text x="269" y="333" text-anchor="middle" fill="#f5efe6" font-size="6.2" font-weight="700">PIL</text>
+              <!-- East Structural Pillar (exact 325mm W x 65mm D, 1260mm from South wall -> y=328.5..361.0) -->
+              <rect x="274.5" y="328.5" width="6.5" height="32.5" fill="#7c7063" stroke="#d5c6b5" stroke-width="0.9"/>
 
               <!-- West Wall (upper 200mm, lower 100mm) -->
               <rect x="-20" y="0" width="20" height="310" fill="#4f463d"/>
               <rect x="-10" y="310" width="10" height="177" fill="#4f463d"/>
+              <!-- West Structural Pillar (exact 318mm W x 70mm D, 1290mm from SW door -> y=326.2..358.0) -->
+              <rect x="0" y="326.2" width="7" height="31.8" fill="#7c7063" stroke="#d5c6b5" stroke-width="0.9"/>
 
               <!-- South Wall (SW Doorway x=0 to 81.5, Desk Wall x=81.5 to 281 = 1995mm) -->
               <rect x="81.5" y="487" width="219.5" height="12" fill="#4f463d"/>
@@ -329,56 +330,61 @@
               <path d="M 2.5 411 A 76.2 76.2 0 0 1 78.7 487" fill="rgba(215,168,112,0.12)" stroke="#d7a870" stroke-width="1.1" stroke-dasharray="3,2.5"/>
               <text x="41" y="509" text-anchor="middle" fill="#d7a870" font-size="8.5" font-weight="700">SW DOOR 815 mm</text>
 
-              <!-- FURNITURE TO EXACT CAD / 3D SCALE (10mm = 1 unit; N=0, S=487; W=0, E=281) -->
+              <!-- FURNITURE TO EXACT MEASURED CAD / 3D SCALE (10mm = 1 unit; N=0, S=487; W=0, E=281) -->
               <!-- Blackout Curtains (North window track) -->
               <rect x="22" y="2" width="242" height="7" rx="2" fill="rgba(225,212,194,0.3)" stroke="#d8c7b0" stroke-width="0.8"/>
 
-              <!-- Rug 1600 x 2130 mm (centered x=+0.02 -> 142.5, z=-0.22 -> y=221.5 -> x=62.5..222.5, y=115..328) -->
-              <rect x="62.5" y="115" width="160" height="213" rx="3" fill="rgba(240,232,216,0.15)" stroke="#e6d9c3" stroke-width="1.1" stroke-dasharray="4,2"/>
-              <text x="142.5" y="321" text-anchor="middle" fill="#e6d9c3" font-size="7.2" font-weight="600">IVORY RUG 160×213</text>
+              <!-- Rug 1600 x 2130 mm (centered x=+0.02 -> 142.5, y=126..339) -->
+              <rect x="62.5" y="126" width="160" height="213" rx="3" fill="rgba(240,232,216,0.15)" stroke="#e6d9c3" stroke-width="1.1" stroke-dasharray="4,2"/>
+              <text x="142.5" y="332" text-anchor="middle" fill="#e6d9c3" font-size="7.2" font-weight="600">IVORY RUG 160×213</text>
 
-              <!-- UK King Bed (1500 W along N-S x 2000 L E-W) centered at z=-1.46 -> y=97.5 (y=22.5..172.5, x=81..281) -->
-              <rect x="81" y="22.5" width="200" height="150" rx="5" fill="#3a2f27" stroke="#c89e6b" stroke-width="1.6"/>
-              <rect x="263" y="22.5" width="18" height="150" rx="2" fill="#5e432d" stroke="#c89e6b" stroke-width="1"/>
+              <!-- UK King Bed (1500 W along N-S x 2000 L E-W) starting EXACTLY 300 mm from North window wall (y=30..180, center y=105) -->
+              <rect x="81" y="30" width="200" height="150" rx="5" fill="#3a2f27" stroke="#c89e6b" stroke-width="1.6"/>
+              <rect x="263" y="30" width="18" height="150" rx="2" fill="#5e432d" stroke="#c89e6b" stroke-width="1"/>
               <!-- Pillows -->
-              <rect x="228" y="34.5" width="30" height="58" rx="4" fill="#e8dfd1" fill-opacity="0.85"/>
-              <rect x="228" y="102.5" width="30" height="58" rx="4" fill="#e8dfd1" fill-opacity="0.85"/>
-              <rect x="210" y="75.5" width="15" height="44" rx="4" fill="#c96e4b"/>
+              <rect x="228" y="42" width="30" height="58" rx="4" fill="#e8dfd1" fill-opacity="0.85"/>
+              <rect x="228" y="110" width="30" height="58" rx="4" fill="#e8dfd1" fill-opacity="0.85"/>
+              <rect x="210" y="83" width="15" height="44" rx="4" fill="#c96e4b"/>
               <!-- Waffle throw at foot -->
-              <rect x="82" y="23.5" width="44" height="148" rx="3" fill="rgba(232,219,198,0.35)"/>
-              <text x="168" y="94" text-anchor="middle" fill="#f5efe6" font-size="10" font-weight="800">UK KING BED</text>
-              <text x="168" y="107" text-anchor="middle" fill="#d3c4b2" font-size="8">1500 × 2000 mm</text>
+              <rect x="82" y="31" width="44" height="148" rx="3" fill="rgba(232,219,198,0.35)"/>
+              <text x="168" y="101" text-anchor="middle" fill="#f5efe6" font-size="10" font-weight="800">UK KING BED</text>
+              <text x="168" y="114" text-anchor="middle" fill="#d3c4b2" font-size="8">1500 × 2000 mm</text>
 
-              <!-- East Wall: Bedside 2x2 Oak Chest (440 D x 980 W, z=-0.22 -> y=172.5..270.5) -->
-              <rect x="237" y="172.5" width="44" height="98" rx="2" fill="#70543a" stroke="#c89e6b" stroke-width="1.2"/>
-              <text x="259" y="224" text-anchor="middle" fill="#f5efe6" font-size="6.8" font-weight="700" transform="rotate(-90 259 224)">2×2 OAK CHEST</text>
+              <!-- East Wall: Bedside 2x2 Oak Chest (450 D x 1000 W, y=182..282) -->
+              <rect x="236" y="182" width="45" height="100" rx="2" fill="#70543a" stroke="#c89e6b" stroke-width="1.2"/>
+              <text x="258" y="234" text-anchor="middle" fill="#f5efe6" font-size="6.8" font-weight="700" transform="rotate(-90 258 234)">2×2 OAK CHEST</text>
 
-              <!-- Leaning White Mirror (z=+0.48 -> y=276..308) -->
-              <rect x="266" y="274" width="14" height="36" rx="1.5" fill="#d9e4ee" fill-opacity="0.45" stroke="#e8eff5" stroke-width="1"/>
-              <text x="260" y="294" text-anchor="end" fill="#c6d8e8" font-size="5.8" font-weight="700">MIRROR</text>
+              <!-- Leaning White Mirror (y=282.5..327.5, right above East pillar) -->
+              <rect x="266" y="283" width="14" height="44" rx="1.5" fill="#d9e4ee" fill-opacity="0.45" stroke="#e8eff5" stroke-width="1"/>
+              <text x="260" y="307" text-anchor="end" fill="#c6d8e8" font-size="5.8" font-weight="700">MIRROR</text>
 
-              <!-- East Pillar Shield: Tall 70cm Snake Plant forward of pillar corner (y=350) -->
-              <circle cx="246" cy="350" r="14" fill="rgba(126,196,149,0.32)" stroke="#7ec495" stroke-width="1.3"/>
-              <text x="246" y="352" text-anchor="middle" fill="#dff5e6" font-size="5.6" font-weight="700">SNAKE</text>
+              <!-- East Pillar Shield: Tall 70cm Snake Plant shielding 325x65mm East pillar (y=345) -->
+              <circle cx="254" cy="345" r="12" fill="rgba(126,196,149,0.34)" stroke="#7ec495" stroke-width="1.3"/>
+              <text x="254" y="347" text-anchor="middle" fill="#dff5e6" font-size="5.2" font-weight="700">SNAKE</text>
 
-              <!-- West Wall: NW Corner Monstera (80cm, x=32, y=28) -->
-              <circle cx="32" cy="24" r="16" fill="rgba(126,196,149,0.28)" stroke="#7ec495" stroke-width="1.3"/>
-              <text x="32" y="26" text-anchor="middle" fill="#dff5e6" font-size="5.4" font-weight="700">MONST.</text>
+              <!-- West Wall: NW Corner Monstera (80cm, x=43.5, y=31) -->
+              <circle cx="43.5" cy="31" r="16" fill="rgba(126,196,149,0.28)" stroke="#7ec495" stroke-width="1.3"/>
+              <text x="43.5" y="33" text-anchor="middle" fill="#dff5e6" font-size="5.4" font-weight="700">MONST.</text>
 
-              <!-- West Wall: Arlington Radiator Cover (190 D x 1120 W) + 55" OLED TV (1218 W) directly opposite bed (z=-1.46 -> y=97.5) -->
-              <rect x="0" y="41.5" width="19" height="112" rx="2" fill="#e9e4dc" stroke="#b6a997" stroke-width="1.2"/>
-              <rect x="1" y="36.5" width="5" height="121.8" fill="#111" stroke="#7cb7ff" stroke-width="1"/>
-              <text x="11" y="97.5" text-anchor="middle" fill="#1c1814" font-size="6.4" font-weight="800" transform="rotate(-90 11 97.5)">RAD + 55" TV</text>
+              <!-- West Wall: Arlington Radiator Cover (200 D x 1120 W) + 55" OLED TV (1230 W) directly opposite bed (y=105) -->
+              <rect x="0" y="49" width="20" height="112" rx="2" fill="#e9e4dc" stroke="#b6a997" stroke-width="1.2"/>
+              <rect x="1" y="43.5" width="5" height="123" fill="#111" stroke="#7cb7ff" stroke-width="1"/>
+              <text x="11" y="105" text-anchor="middle" fill="#1c1814" font-size="6.4" font-weight="800" transform="rotate(-90 11 105)">RAD + 55" TV</text>
 
-              <!-- West Wall: 2-Section Charcoal/White Wardrobe (560 D x 1200 W, z=-0.02 -> y=181.5..301.5) -->
-              <rect x="0" y="181.5" width="56" height="120" rx="2" fill="#4c433c" stroke="#9d8d7b" stroke-width="1.2"/>
-              <line x1="0" y1="241.5" x2="56" y2="241.5" stroke="#85786c" stroke-width="0.9"/>
-              <text x="28" y="236" text-anchor="middle" fill="#f5efe6" font-size="7.6" font-weight="700">WARDROBE</text>
-              <text x="28" y="248" text-anchor="middle" fill="#b8aa99" font-size="6.5">1200 × 560</text>
+              <!-- West Wall: 2-Section Charcoal/White Wardrobe (560 D x 1200 W, flush against West pillar at y=206.2..326.2) -->
+              <rect x="0" y="206.2" width="56" height="120" rx="2" fill="#4c433c" stroke="#9d8d7b" stroke-width="1.2"/>
+              <line x1="0" y1="266.2" x2="56" y2="266.2" stroke="#85786c" stroke-width="0.9"/>
+              <text x="28" y="261" text-anchor="middle" fill="#f5efe6" font-size="7.6" font-weight="700">WARDROBE</text>
+              <text x="28" y="273" text-anchor="middle" fill="#b8aa99" font-size="6.5">1200 × 560</text>
 
-              <!-- West Wall: 4-Drawer Oak Chest (440 D x 900 W, z=+1.08 -> y=306.5..396.5) -->
-              <rect x="0" y="306.5" width="44" height="90" rx="2" fill="#70543a" stroke="#c89e6b" stroke-width="1.2"/>
-              <text x="22" y="353" text-anchor="middle" fill="#f5efe6" font-size="6.5" font-weight="700" transform="rotate(-90 22 353)">OAK CHEST 90</text>
+              <!-- West Wall: Narrow Oak Cabinet (400 W x 360 D, backed against 70mm West pillar -> x=7..43, y=326.2..366.2) -->
+              <rect x="7" y="326.2" width="36" height="40" rx="2" fill="#70543a" stroke="#c89e6b" stroke-width="1.2"/>
+              <text x="25" y="344" text-anchor="middle" fill="#f5efe6" font-size="5.4" font-weight="700">OAK</text>
+              <text x="25" y="352" text-anchor="middle" fill="#eadbc8" font-size="4.8">40×36</text>
+
+              <!-- West Wall: Stainless Steel Pedal Bin (240 W x 360 D x 650 H -> x=0..36, y=368.2..392.2) -->
+              <rect x="0" y="368.2" width="36" height="24" rx="2" fill="#8b9299" fill-opacity="0.45" stroke="#c7cfd6" stroke-width="1.1"/>
+              <text x="18" y="382.5" text-anchor="middle" fill="#eef4f9" font-size="5.6" font-weight="700">BIN</text>
 
               <!-- South Wall: 175 cm Oak Desk on 2x White IKEA ALEX (36x58 cm) -> x=98..273, y=420..485 -->
               <rect x="98" y="420" width="175" height="65" rx="3" fill="#7c5d3f" stroke="#d9b17c" stroke-width="1.4"/>
@@ -392,11 +398,11 @@
 
               <!-- LAYER: 2700K Lighting & Cable Routes -->
               <g id="layer-lights">
-                <!-- Brass picture light above headboard (y=97.5) -->
-                <line x1="274" y1="67" x2="274" y2="128" stroke="#ffb454" stroke-width="3.5" stroke-linecap="round"/>
-                <circle cx="274" cy="97.5" r="14" fill="rgba(255,180,84,0.22)"/>
-                <!-- SOLKLINT lamp on 2x2 oak chest (z=-0.56 -> y=187.5) -->
-                <circle cx="258" cy="187.5" r="9" fill="rgba(255,180,84,0.35)" stroke="#ffb454" stroke-width="1.4"/>
+                <!-- Brass picture light above headboard (y=105) -->
+                <line x1="274" y1="75" x2="274" y2="135" stroke="#ffb454" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="274" cy="105" r="14" fill="rgba(255,180,84,0.22)"/>
+                <!-- SOLKLINT lamp on 2x2 oak chest (y=198) -->
+                <circle cx="258" cy="198" r="9" fill="rgba(255,180,84,0.35)" stroke="#ffb454" stroke-width="1.4"/>
                 <!-- NW GU10 Uplight behind Monstera -->
                 <circle cx="12" cy="14" r="6.5" fill="rgba(255,180,84,0.38)" stroke="#ffb454" stroke-width="1.3"/>
                 <!-- Desk Rear COB LED Strip -->
@@ -405,19 +411,20 @@
                 <line x1="112" y1="477" x2="192" y2="477" stroke="#ffd89e" stroke-width="1.8" stroke-dasharray="4,2"/>
                 <line x1="176" y1="473" x2="256" y2="473" stroke="#ffd89e" stroke-width="1.8" stroke-dasharray="4,2"/>
                 <!-- East Bedside & SE Bay Floating Shelves + Gritin LEDs -->
-                <line x1="276" y1="184" x2="276" y2="264" stroke="#ffd89e" stroke-width="1.8" stroke-dasharray="4,2"/>
+                <line x1="276" y1="192" x2="276" y2="272" stroke="#ffd89e" stroke-width="1.8" stroke-dasharray="4,2"/>
                 <line x1="276" y1="364" x2="276" y2="416" stroke="#ffd89e" stroke-width="1.8" stroke-dasharray="4,2"/>
                 <!-- Dual Ceiling Pendants (Bed + Desk) -->
-                <circle cx="140.5" cy="115" r="7.5" fill="rgba(255,180,84,0.2)" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="2,2"/>
-                <circle cx="140.5" cy="343.5" r="7.5" fill="rgba(255,180,84,0.2)" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="2,2"/>
-                <text x="140.5" y="362" text-anchor="middle" fill="#ffb454" font-size="6.4" font-weight="700">2× 2700K PENDANTS</text>
+                <circle cx="140.5" cy="122" r="7.5" fill="rgba(255,180,84,0.2)" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="2,2"/>
+                <circle cx="140.5" cy="342" r="7.5" fill="rgba(255,180,84,0.2)" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="2,2"/>
+                <text x="140.5" y="360" text-anchor="middle" fill="#ffb454" font-size="6.4" font-weight="700">2× 2700K PENDANTS</text>
               </g>
 
               <!-- LAYER: Feng Shui Flow -->
               <g id="layer-feng">
                 <!-- Curved gentle Chi path from SW door into central floor & bed -->
-                <path d="M 42 475 Q 72 415 92 340 Q 112 260 112 185" fill="none" stroke="#7ec495" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)"/>
-                <text x="234" y="330" text-anchor="end" fill="#7ec495" font-size="6.4" font-weight="700">SHIELDED PILLAR</text>
+                <path d="M 42 475 Q 74 415 95 340 Q 112 260 112 190" fill="none" stroke="#7ec495" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+                <text x="236" y="347" text-anchor="end" fill="#7ec495" font-size="6" font-weight="700">E. PILLAR 325×65</text>
+                <text x="48" y="344" text-anchor="start" fill="#7ec495" font-size="6" font-weight="700">W. PILLAR 318×70</text>
               </g>
 
               <!-- LAYER: Dimension Callouts (mm) -->
@@ -430,15 +437,20 @@
                 <line x1="-30" y1="0" x2="-30" y2="487" stroke="#ffb454" stroke-width="1.2" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/>
                 <text x="-34" y="243.5" text-anchor="middle" fill="#ffb454" font-size="9" font-weight="800" transform="rotate(-90 -34 243.5)">4870 mm (16'0")</text>
 
-                <!-- Bed-to-Radiator Aisle (620mm) -->
-                <line x1="20" y1="97.5" x2="80" y2="97.5" stroke="#7ec495" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
-                <rect x="27" y="83" width="46" height="12" rx="3" fill="#14110e" fill-opacity="0.88"/>
-                <text x="50" y="92" text-anchor="middle" fill="#7ec495" font-size="8" font-weight="800">620 mm</text>
+                <!-- 300 mm Bed-to-Window Curtain Pocket -->
+                <line x1="175" y1="2" x2="175" y2="29" stroke="#7ec495" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <rect x="180" y="10" width="44" height="11" rx="2.5" fill="#14110e" fill-opacity="0.9"/>
+                <text x="202" y="18" text-anchor="middle" fill="#7ec495" font-size="7.2" font-weight="800">300 mm</text>
 
-                <!-- Central Walk Clearance between Wardrobe & Bedside Chest (1810mm) -->
-                <line x1="58" y1="224" x2="235" y2="224" stroke="#7ec495" stroke-width="1.2" stroke-dasharray="3,2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
-                <rect x="116" y="211" width="60" height="12" rx="3" fill="#14110e" fill-opacity="0.88"/>
-                <text x="146" y="220" text-anchor="middle" fill="#7ec495" font-size="7.5" font-weight="800">1810 mm</text>
+                <!-- Bed-to-Radiator Aisle (620mm) -->
+                <line x1="21" y1="105" x2="80" y2="105" stroke="#7ec495" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <rect x="27" y="90" width="46" height="12" rx="3" fill="#14110e" fill-opacity="0.88"/>
+                <text x="50" y="99" text-anchor="middle" fill="#7ec495" font-size="8" font-weight="800">620 mm</text>
+
+                <!-- Central Walk Clearance between Wardrobe & Bedside Chest (1800mm) -->
+                <line x1="58" y1="234" x2="234" y2="234" stroke="#7ec495" stroke-width="1.2" stroke-dasharray="3,2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <rect x="116" y="221" width="60" height="12" rx="3" fill="#14110e" fill-opacity="0.88"/>
+                <text x="146" y="230" text-anchor="middle" fill="#7ec495" font-size="7.5" font-weight="800">1800 mm</text>
 
                 <!-- Desk Wall Span (1995mm) -->
                 <line x1="82" y1="497" x2="280" y2="497" stroke="#7ec495" stroke-width="1.1"/>
@@ -450,38 +462,38 @@
           <div class="clearance-list">
             <div class="clearance-item">
               <div class="clearance-top">
-                <span class="clearance-name">Bed Foot to Radiator Cover</span>
-                <span class="clearance-mm">620 mm clear</span>
+                <span class="clearance-name">North Window to UK King Bed</span>
+                <span class="clearance-mm">300 mm pocket</span>
               </div>
-              <p class="clearance-desc">UK King bed (2000 mm) + Arlington radiator cover (190 mm) inside 2810 mm room width leaves a clean 620 mm pass-through right under the 55" OLED.</p>
+              <p class="clearance-desc">Measured 300 mm clearance from North window wall to bed edge gives full-height blackout curtains room to hang and draw freely without snagging pillows.</p>
             </div>
             <div class="clearance-item">
               <div class="clearance-top">
-                <span class="clearance-name">Wardrobe to Bedside Chest</span>
-                <span class="clearance-mm">1810 mm open</span>
+                <span class="clearance-name">Bed Foot to Radiator Cover</span>
+                <span class="clearance-mm">620 mm clear</span>
               </div>
-              <p class="clearance-desc">Generous central floor zone between the 560 mm West wardrobe and 440 mm East 2×2 oak chest — plenty of swing space for both wardrobe doors.</p>
+              <p class="clearance-desc">UK King bed (2000 mm) + Arlington radiator cover (190 mm) inside 2810 mm width leaves a clean 620 mm pass-through directly under the 55" OLED.</p>
+            </div>
+            <div class="clearance-item">
+              <div class="clearance-top">
+                <span class="clearance-name">West Pillar, Oak Cabinet &amp; Bin</span>
+                <span class="clearance-mm">186 mm to door</span>
+              </div>
+              <p class="clearance-desc">West 318×70 mm pillar starts 1290 mm from SW door; the 400×360 mm oak cabinet backs cleanly onto it beside the wardrobe, and the 240×360×650 mm pedal bin clears the 762 mm door swing by 186 mm.</p>
+            </div>
+            <div class="clearance-item">
+              <div class="clearance-top">
+                <span class="clearance-name">East Pillar (325×65 mm) &amp; Mirror</span>
+                <span class="clearance-mm">0 CAD clashes</span>
+              </div>
+              <p class="clearance-desc">East 325×65 mm pier starts 1260 mm from South wall; leaning mirror fits cleanly North of it and the 70 cm Snake Plant shields its corner.</p>
             </div>
             <div class="clearance-item">
               <div class="clearance-top">
                 <span class="clearance-name">SW Door Swing vs. 175 cm Desk</span>
                 <span class="clearance-mm">165 mm buffer</span>
               </div>
-              <p class="clearance-desc">Door opening is 815 mm (762 mm leaf). Desk starts at 980 mm from West wall, leaving 165 mm clearance so the door never clips the left ALEX unit.</p>
-            </div>
-            <div class="clearance-item">
-              <div class="clearance-top">
-                <span class="clearance-name">Rug Footprint (160 × 213 cm)</span>
-                <span class="clearance-mm">Anchored cleanly</span>
-              </div>
-              <p class="clearance-desc">Tuck ~600 mm under the South edge of the UK King bed so the ivory fringe extends softly across the central floor zone between wardrobe and oak chest.</p>
-            </div>
-            <div class="clearance-item">
-              <div class="clearance-top">
-                <span class="clearance-name">NW Monstera &amp; East Pillar Shield</span>
-                <span class="clearance-mm">0 CAD clashes</span>
-              </div>
-              <p class="clearance-desc">NW Monstera sits 320 mm off North &amp; West walls (clearing blackout curtains &amp; radiator); Tall Snake Plant sits forward of East pillar's 90° corner.</p>
+              <p class="clearance-desc">Door opening is 815 mm (762 mm leaf). Desk starts 980 mm from West wall, so the door never clips the left ALEX unit.</p>
             </div>
           </div>
         </div>

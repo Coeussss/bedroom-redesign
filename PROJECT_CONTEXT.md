@@ -16,7 +16,7 @@ Unified project context consolidated from three threads:
   - **HD True-to-Scale 3D Space:** `3d-space/index.html` (Three.js PBR, 6 cameras, Feng Shui & Scale toggles, mobile HUD, 21 pins deep-linked via `?focus=item-N`)
   - **Smart Shopping List & 1-Click Basket Builder:** `shop/index.html` (Amazon UK multi-ASIN cart, Rugs Direct 1-click Shopify cart, `?item=item-N` highlight, `3D →` spotlight links, external `images_web/` thumbnails)
   - **Printable Weekend Install & 2D Clearance Guide:** `install-guide/index.html` (interactive mm SVG floor plan, mounting heights, 1-tap Bedtime Yin wiring map, checkable 5-phase sequence)
-  - **Native Parametric SolidCraft CAD:** `cad/bedroom_redesign.sc` & `.step` (verified **0 / 69 body interferences**)
+  - **Native Parametric SolidCraft CAD:** `cad/bedroom_redesign.sc` & `.step` (verified **0 / 71 solid body interferences**, including 318×70 mm West pillar, 325×65 mm East pillar, 300 mm bed–window gap, 400×360 mm West oak cabinet & 240×360×650 mm bin)
   - **True-to-Scale Renders:** All 5 evening angles (`view_1`–`view_5` `.jpg`) + 2 Feng Shui Bedtime Yin renders in `renders/renders/gallery.html`
   - **Feng Shui Audit (9.5/10):** All 5 upgrades implemented (`feng-shui/index.html`, `FENG_SHUI_AUDIT.md`)
   - **Automated Price & Stock Monitor:** `scripts/check_prices.py` + `.github/workflows/check-prices.yml` (runs weekly Mondays)
