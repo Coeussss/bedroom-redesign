@@ -316,9 +316,10 @@
         <button class="rail-btn" data-cam="bedToDesk"><span>2. Bed → Desk</span></button>
         <button class="rail-btn" data-cam="tvWall"><span>3. TV &amp; Wardrobe</span></button>
         <button class="rail-btn" data-cam="bedWall"><span>4. Bed Wall</span></button>
-        <button class="rail-btn" data-cam="desk"><span>5. Desk &amp; Pillar Cutout</span></button>
-        <button class="rail-btn" data-cam="pillarCutout"><span>6. Pillar Cutout Close-Up</span></button>
-        <button class="rail-btn" data-cam="dollhouse"><span>7. Isometric Orbit</span></button>
+        <button class="rail-btn" data-cam="desk"><span>5. Desk &amp; Workbench</span></button>
+        <button class="rail-btn" data-cam="workbench"><span>6. Soldering Bench &amp; Pegboard</span></button>
+        <button class="rail-btn" data-cam="pillarCutout"><span>7. Pillar Cutout Close-Up</span></button>
+        <button class="rail-btn" data-cam="dollhouse"><span>8. Isometric Orbit</span></button>
       </div>
     </div>
 
@@ -749,6 +750,117 @@
       ctx.fillStyle = 'rgba(130,190,255,0.16)';
       ctx.fillRect(36, 92, 220, 7);
       ctx.fillRect(36, 110, 180, 7);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeCuttingMatTexture() {
+      const Wc = 1024, Hc = 768;
+      const c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
+      const ctx = c.getContext('2d');
+      // Classic self-healing matte deep-green cutting mat
+      ctx.fillStyle = '#19493b'; ctx.fillRect(0, 0, Wc, Hc);
+      // Subtle matte rubber surface speckle
+      for (let i = 0; i < 4500; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.04)';
+        ctx.fillRect(Math.random() * Wc, Math.random() * Hc, 2, 2);
+      }
+      const pad = 42;
+      const gw = Wc - pad * 2, gh = Hc - pad * 2;
+      const cols = 30, rows = 22;
+      const dx = gw / cols, dy = gh / rows;
+      // Outer crisp border
+      ctx.strokeStyle = 'rgba(218, 242, 230, 0.72)'; ctx.lineWidth = 3;
+      ctx.strokeRect(pad, pad, gw, gh);
+      // Fine 1 cm grid + bold 5 cm grid
+      for (let i = 1; i < cols; i++) {
+        const x = pad + i * dx;
+        ctx.strokeStyle = i % 5 === 0 ? 'rgba(218, 242, 230, 0.56)' : 'rgba(195, 232, 214, 0.24)';
+        ctx.lineWidth = i % 5 === 0 ? 2 : 1;
+        ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, pad + gh); ctx.stroke();
+      }
+      for (let j = 1; j < rows; j++) {
+        const y = pad + j * dy;
+        ctx.strokeStyle = j % 5 === 0 ? 'rgba(218, 242, 230, 0.56)' : 'rgba(195, 232, 214, 0.24)';
+        ctx.lineWidth = j % 5 === 0 ? 2 : 1;
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + gw, y); ctx.stroke();
+      }
+      // 30° / 45° / 60° angle guide rays from bottom center
+      ctx.strokeStyle = 'rgba(218, 242, 230, 0.34)'; ctx.lineWidth = 1.6;
+      const cx = Wc / 2, cy = pad + gh;
+      for (const deg of [30, 45, 60, 120, 135, 150]) {
+        const rad = (deg * Math.PI) / 180;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(rad) * 320, cy - Math.sin(rad) * 320);
+        ctx.stroke();
+      }
+      // Center protractor arc
+      ctx.beginPath(); ctx.arc(cx, cy, 110, Math.PI, 0); ctx.stroke();
+      // Subtle ruler ticks & A2 label
+      ctx.fillStyle = 'rgba(222, 245, 234, 0.72)';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('SELF-HEALING CUTTING MAT · A2 · METRIC', pad + 12, pad - 14);
+      for (let i = 0; i <= cols; i += 5) {
+        ctx.font = '14px monospace';
+        ctx.fillText(String(i * 2), pad + i * dx - 6, pad + gh + 24);
+      }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      return tex;
+    }
+
+    function makePegboardMaps() {
+      const Wc = 1024, Hc = 768;
+      const c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
+      const ctx = c.getContext('2d');
+      const b = document.createElement('canvas'); b.width = Wc; b.height = Hc;
+      const bctx = b.getContext('2d');
+      // Matte charcoal-anthracite IKEA SKADIS board
+      ctx.fillStyle = '#2a2c30'; ctx.fillRect(0, 0, Wc, Hc);
+      bctx.fillStyle = '#b0b0b0'; bctx.fillRect(0, 0, Wc, Hc);
+      // Subtle powder-coated grain
+      for (let i = 0; i < 4000; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.04)';
+        ctx.fillRect(Math.random() * Wc, Math.random() * Hc, 2, 2);
+      }
+      // Staggered SKADIS stadium slots (characteristic rounded vertical slots)
+      const padX = 48, padY = 46;
+      const cols = 17, rows = 13;
+      const stepX = (Wc - padX * 2) / (cols - 1);
+      const stepY = (Hc - padY * 2) / (rows - 1);
+      for (let r = 0; r < rows; r++) {
+        const offset = (r % 2) * (stepX * 0.5);
+        const count = r % 2 ? cols - 1 : cols;
+        for (let col = 0; col < count; col++) {
+          const sx = padX + col * stepX + offset;
+          const sy = padY + r * stepY;
+          const sw = 10, sh = 24;
+          for (const [g, fill] of [[ctx, '#0c0d0f'], [bctx, '#1c1c1c']]) {
+            g.fillStyle = fill;
+            g.beginPath();
+            g.roundRect(sx - sw / 2, sy - sh / 2, sw, sh, sw / 2);
+            g.fill();
+          }
+          // Subtle inner rim highlight
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.roundRect(sx - sw / 2, sy - sh / 2, sw, sh, sw / 2); ctx.stroke();
+        }
+      }
+      const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+      const bump = new THREE.CanvasTexture(b); bump.anisotropy = 8;
+      return { map, bump };
+    }
+
+    function makeSolderDisplayTexture() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0c0e11'; ctx.fillRect(0, 0, 256, 128);
+      ctx.strokeStyle = '#2a2f38'; ctx.lineWidth = 4; ctx.strokeRect(4, 4, 248, 120);
+      ctx.fillStyle = '#ff6a2b';
+      ctx.font = 'bold 62px monospace';
+      ctx.fillText('350°C', 26, 78);
+      ctx.fillStyle = '#ffb454';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('SET 350   HEAT ON', 26, 108);
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
@@ -1311,6 +1423,86 @@
     const eastSucc1 = createMiniSucculent(HW - 0.10, 1.76, 1.79);
     const eastSucc2 = createMiniSucculent(HW - 0.10, 1.76, 1.89);
 
+    // Wall-Mounted SKADIS Electronics Pegboard (76 x 56 cm) directly below East Bay Oak Shelf, next to East Pillar, above Desk
+    const pegboardMaps = makePegboardMaps();
+    const matPegboard = new THREE.MeshStandardMaterial({ map: pegboardMaps.map, bumpMap: pegboardMaps.bump, bumpScale: 0.008, roughness: 0.62, metalness: 0.15 });
+    const matToolBlue = new THREE.MeshStandardMaterial({ color: 0x2a6f8f, roughness: 0.55 });
+    const matToolAmber = new THREE.MeshStandardMaterial({ color: 0xc98a2e, roughness: 0.52 });
+    const matToolRed = new THREE.MeshStandardMaterial({ color: 0xa63a30, roughness: 0.55 });
+    const matSolderSilver = new THREE.MeshStandardMaterial({ color: 0xd0d4d8, roughness: 0.25, metalness: 0.88 });
+    const matCuttingMat = new THREE.MeshStandardMaterial({ map: makeCuttingMatTexture(), roughness: 0.84, metalness: 0.02 });
+    const matSolderScreen = new THREE.MeshBasicMaterial({ map: makeSolderDisplayTexture() });
+    const matSolderScreenOff = new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.25, metalness: 0.2 });
+
+    const pegboardGroup = new THREE.Group();
+    // Centered right below eastBayShelf (z = 1.595 -> z in [1.215, 1.975], 40 mm clear of East pillar at 1.175; y in [0.98, 1.54])
+    pegboardGroup.position.set(HW - 0.018, 1.26, 1.595);
+    pegboardGroup.rotation.y = -Math.PI / 2;
+    // Main 760 x 560 x 8 mm board + 4 rear standoffs
+    box(0.76, 0.56, 0.010, matPegboard, 0, 0, 0, pegboardGroup);
+    for (const [sx, sy] of [[-0.34, 0.24], [0.34, 0.24], [-0.34, -0.24], [0.34, -0.24]]) {
+      box(0.016, 0.016, 0.014, matBlackMatte, sx, sy, -0.011, pegboardGroup, false, false);
+    }
+    // Top-left mini shelf holding Kapton tape & rosin flux bottle
+    box(0.24, 0.010, 0.085, matCharcoal, -0.22, 0.14, 0.046, pegboardGroup);
+    box(0.24, 0.020, 0.008, matCharcoal, -0.22, 0.15, 0.086, pegboardGroup);
+    const kaptonRoll = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.008, 10, 20), matToolAmber);
+    kaptonRoll.rotation.x = Math.PI / 2; kaptonRoll.position.set(-0.27, 0.16, 0.048); pegboardGroup.add(kaptonRoll);
+    const fluxBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.075, 14), matWhiteAlex);
+    fluxBottle.position.set(-0.18, 0.182, 0.045); pegboardGroup.add(fluxBottle);
+    const fluxCap = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.013, 0.022, 12), matToolRed);
+    fluxCap.position.set(-0.18, 0.23, 0.045); pegboardGroup.add(fluxCap);
+
+    // 2x SKADIS component storage cups (bottom-left for heat-shrink, tips, jumper leads)
+    for (const cx of [-0.28, -0.15]) {
+      box(0.085, 0.095, 0.078, matCharcoal, cx, -0.17, 0.044, pegboardGroup);
+      box(0.075, 0.006, 0.068, matRecessDark, cx, -0.123, 0.044, pegboardGroup, false, false);
+    }
+
+    // Precision screwdriver rack (top-center, 5 drivers neatly hung)
+    box(0.18, 0.014, 0.036, matBlackMatte, 0.04, 0.17, 0.022, pegboardGroup);
+    const drvColors = [matToolRed, matToolBlue, matToolAmber, matToolRed, matToolBlue];
+    for (let i = 0; i < 5; i++) {
+      const dx = -0.025 + i * 0.032;
+      const hdl = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.006, 0.065, 10), drvColors[i]);
+      hdl.position.set(dx, 0.20, 0.028); pegboardGroup.add(hdl);
+      const shft = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.095, 8), matChrome);
+      shft.position.set(dx, 0.12, 0.028); pegboardGroup.add(shft);
+    }
+
+    // Hanging pliers & cutters row (center-right)
+    function addPegPliers(px, py, handleMat) {
+      // Peg hook
+      box(0.006, 0.006, 0.032, matChrome, px, py + 0.01, 0.018, pegboardGroup, false, false);
+      // Two handles angled downward + steel nose jaws above
+      const h1 = box(0.011, 0.095, 0.010, handleMat, px - 0.014, py - 0.045, 0.025, pegboardGroup); h1.rotation.z = -0.16;
+      const h2 = box(0.011, 0.095, 0.010, handleMat, px + 0.014, py - 0.045, 0.025, pegboardGroup); h2.rotation.z = 0.16;
+      const j1 = box(0.008, 0.042, 0.008, matChrome, px - 0.004, py + 0.022, 0.025, pegboardGroup); j1.rotation.z = 0.08;
+      const j2 = box(0.008, 0.042, 0.008, matChrome, px + 0.004, py + 0.022, 0.025, pegboardGroup); j2.rotation.z = -0.08;
+    }
+    addPegPliers(0.02, -0.005, matToolBlue);  // Flush side cutters
+    addPegPliers(0.11, -0.005, matToolAmber); // Needle-nose pliers
+    addPegPliers(0.20, -0.005, matToolRed);   // Wire strippers
+
+    // Digital stainless vernier calipers hanging vertically on right side of pegboard
+    box(0.016, 0.24, 0.005, matChrome, 0.30, 0.06, 0.022, pegboardGroup);
+    box(0.052, 0.016, 0.006, matChrome, 0.285, 0.17, 0.022, pegboardGroup);
+    box(0.052, 0.038, 0.012, matBlackMatte, 0.295, 0.10, 0.025, pegboardGroup);
+    box(0.032, 0.014, 0.004, matLED2700, 0.295, 0.10, 0.032, pegboardGroup, false, false);
+
+    // Desoldering pump (solder sucker) & spare solder wire reel on bottom-right pegs (clean spacing, 0 overlap)
+    const desolder = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.145, 12), matToolBlue);
+    desolder.position.set(-0.04, -0.165, 0.026); pegboardGroup.add(desolder);
+    const desolderTip = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.0085, 0.024, 10), matWhiteAlex);
+    desolderTip.position.set(-0.04, -0.248, 0.026); pegboardGroup.add(desolderTip);
+    const pegSpool = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.040, 18), matSolderSilver);
+    pegSpool.rotation.x = Math.PI / 2; pegSpool.position.set(0.10, -0.18, 0.030); pegboardGroup.add(pegSpool);
+    const pegSpoolRim = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.005, 18), matToolBlue);
+    pegSpoolRim.rotation.x = Math.PI / 2; pegSpoolRim.position.set(0.10, -0.18, 0.050); pegboardGroup.add(pegSpoolRim);
+    // Compact wide SKADIS tray bottom-right for tweezers/heatshrink
+    box(0.14, 0.045, 0.075, matCharcoal, 0.26, -0.185, 0.042, pegboardGroup);
+    scene.add(pegboardGroup);
+
     // =========================================================================
     // 5. WEST WALL — Hinged Door, Oak Chest, 2-Section Wardrobe, 55" OLED TV, Arlington Cover
     // =========================================================================
@@ -1517,19 +1709,140 @@
     upperScreen.rotation.y = Math.PI; upperScreen.position.z = -0.012; upperGroup.add(upperScreen);
     deskGroup.add(upperGroup);
 
-    // Detailed White Tempered-Glass PC Tower on East end (23 x 45 x 46 cm) w/ dual warm amber fans
-    const pcGroup = new THREE.Group(); pcGroup.position.set(0.71, 0.738, 0.03);
-    box(0.22, 0.45, 0.44, matWhiteAlex, 0, 0.225, 0, pcGroup);
-    // Internal dark chamber + PSU shroud + GPU + tempered glass side window facing desk
-    box(0.01, 0.38, 0.36, matRecessDark, -0.106, 0.23, 0, pcGroup, false, false);
-    const pcGlow = new THREE.Group();
-    for (const fz of [-0.08, 0.06]) {
-      const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.008, 8, 20), new THREE.MeshBasicMaterial({ color: 0xffb454 }));
-      fanRing.rotation.y = Math.PI / 2; fanRing.position.set(-0.111, 0.24, fz); pcGlow.add(fanRing);
+    // Detailed Digital Soldering Station + Iron Stand + Solder Spool + Fume Extractor Builder (local +Z faces user)
+    const solderScreenGlows = [];
+    function createSolderingStation(parent, x, y, z, rotY = 0) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+
+      // 1) Main Digital Soldering Control Station (108 x 115 x 95 mm, angled readout face)
+      const matStationBody = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.44, metalness: 0.28 });
+      const matStationAccent = new THREE.MeshStandardMaterial({ color: 0x295d7a, roughness: 0.38, metalness: 0.22 });
+      box(0.108, 0.092, 0.118, matStationBody, -0.068, 0.046, -0.01, g);
+      box(0.112, 0.016, 0.122, matStationAccent, -0.068, 0.088, -0.01, g); // blue/slate top bezel
+      // Sloped digital LED display panel (350°C glow in Evening/Bright; dark screen in Bedtime Yin)
+      const screenOff = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.036), matSolderScreenOff);
+      screenOff.position.set(-0.068, 0.060, 0.050); g.add(screenOff);
+      const screenLit = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.036), matSolderScreen);
+      screenLit.position.set(-0.068, 0.060, 0.051); g.add(screenLit);
+      solderScreenGlows.push(screenLit);
+      // Rotary temp dial + power switch + aviation iron plug
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.014, 0.014, 16), matChrome);
+      knob.rotation.x = Math.PI / 2; knob.position.set(-0.092, 0.024, 0.052); g.add(knob);
+      box(0.014, 0.018, 0.008, matToolRed, -0.042, 0.024, 0.052, g);
+      const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 12), matChrome);
+      jack.rotation.x = Math.PI / 2; jack.position.set(-0.068, 0.024, 0.053); g.add(jack);
+
+      // 2) Weighted Steel Soldering Iron Stand + Yellow Damp Sponge + Brass Wool Tip Cleaner + Resting Iron
+      box(0.082, 0.018, 0.116, matBlackMatte, 0.052, 0.009, 0.012, g);
+      // Yellow cleaning sponge tray at front of stand
+      const matSponge = new THREE.MeshStandardMaterial({ color: 0xd9b842, roughness: 0.94 });
+      box(0.056, 0.012, 0.044, matSponge, 0.052, 0.020, 0.038, g);
+      // Brass-wool tip cleaner dome behind sponge
+      const brassCup = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.034, 18), matBrass);
+      brassCup.position.set(0.052, 0.035, -0.022); brassCup.castShadow = true; g.add(brassCup);
+      // Tilted iron holder cradle + resting ergonomic soldering iron
+      const cradle = new THREE.Group();
+      cradle.position.set(0.052, 0.068, 0.002);
+      cradle.rotation.x = -0.62;
+      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.011, 0.072, 14, 1, true), matChrome);
+      cradle.add(sleeve);
+      // Soldering iron handle + stainless heater barrel + fine tinned conical tip
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.009, 0.115, 14), matStationAccent);
+      handle.position.y = 0.068; cradle.add(handle);
+      const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.011, 0.038, 14), matBlackMatte);
+      grip.position.y = 0.022; cradle.add(grip);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0044, 0.068, 10), matChrome);
+      barrel.position.y = -0.032; cradle.add(barrel);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0036, 0.016, 10), matBrass);
+      tip.rotation.x = Math.PI; tip.position.y = -0.072; cradle.add(tip);
+      g.add(cradle);
+
+      // Coiled black silicone iron cable linking station front jack smoothly to tilted iron handle tail
+      const cordCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.068, 0.024, 0.056),
+        new THREE.Vector3(-0.035, 0.014, 0.092),
+        new THREE.Vector3(0.018, 0.020, 0.088),
+        new THREE.Vector3(0.032, 0.092, 0.010),
+        new THREE.Vector3(0.052, 0.168, -0.068)
+      ]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 22, 0.0032, 6, false), matBlackMatte));
+
+      // 3) Solder Wire Spool Dispenser + Tin of Rosin Flux
+      box(0.056, 0.008, 0.054, matBlackMatte, 0.125, 0.004, 0.022, g);
+      box(0.006, 0.056, 0.014, matBlackMatte, 0.100, 0.032, 0.022, g);
+      box(0.006, 0.056, 0.014, matBlackMatte, 0.150, 0.032, 0.022, g);
+      const spool = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.040, 16), matSolderSilver);
+      spool.rotation.z = Math.PI / 2; spool.position.set(0.125, 0.040, 0.022); spool.castShadow = true; g.add(spool);
+      const fluxTin = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.016, 16), matChrome);
+      fluxTin.position.set(0.125, 0.008, -0.036); g.add(fluxTin);
+
+      // 4) Compact Benchtop Carbon-Filter Fume Extractor behind station
+      const fume = new THREE.Group();
+      fume.position.set(0.015, 0.075, -0.105);
+      fume.rotation.x = -0.22;
+      box(0.128, 0.132, 0.052, matBlackMatte, 0, 0, 0, fume);
+      box(0.108, 0.110, 0.010, matRecessDark, 0, 0, 0.024, fume, false, false);
+      // Support stand legs for fume extractor
+      box(0.010, 0.068, 0.072, matBlackMatte, -0.068, -0.042, 0.005, fume);
+      box(0.010, 0.068, 0.072, matBlackMatte, 0.068, -0.042, 0.005, fume);
+      g.add(fume);
+
+      parent.add(g);
+      return g;
     }
-    const pcWash = addGlowPlane(0.36, 0.36, -0.114, 0.23, 0, 0, -Math.PI / 2, 0.55, pcGlow);
-    pcGroup.add(pcGlow);
-    deskGroup.add(pcGroup);
+
+    function addWorkbenchMatDetails(parent, x, y, z, w, d, rotY = 0) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+      // Self-healing cut-proof mat slab (3.5 mm thick)
+      const matMesh = box(w, 0.004, d, matCuttingMat, 0, 0.002, 0, g, false, true);
+      // Small green project PCB + black microcontroller IC + brass precision tweezers on mat edge
+      const matPcb = new THREE.MeshStandardMaterial({ color: 0x165e32, roughness: 0.35, metalness: 0.18 });
+      box(0.072, 0.003, 0.050, matPcb, -0.03, 0.0055, -0.02, g);
+      box(0.018, 0.004, 0.018, matBlackMatte, -0.03, 0.0085, -0.02, g);
+      // Gold pin header row on PCB
+      box(0.034, 0.005, 0.005, matBrass, -0.03, 0.008, 0.001, g);
+      // Precision hobby knife & stainless tweezers resting neatly along right edge of mat
+      const knife = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.125, 10), matChrome);
+      knife.rotation.z = Math.PI / 2; knife.rotation.y = 0.18;
+      knife.position.set(w * 0.24, 0.008, d * 0.28); g.add(knife);
+      box(0.115, 0.004, 0.008, matChrome, w * 0.22, 0.006, d * 0.16, g);
+      parent.add(g);
+      return g;
+    }
+
+    // Straight Desk East-side Electronics Zone (PC tower moved to next room over!)
+    addWorkbenchMatDetails(deskGroup, 0.57, 0.738, -0.12, 0.46, 0.32, 0);
+    createSolderingStation(deskGroup, 0.57, 0.738, 0.15, Math.PI);
+
+    // Wall Cable Patch Plate on South internal wall (PC tower sits in the next room over!)
+    const wallPatchPlate = new THREE.Group();
+    wallPatchPlate.position.set(0.92, 0.90, HL - 0.005);
+    wallPatchPlate.rotation.y = Math.PI;
+    // UK 2-Gang Matte-Charcoal Bezel + Crisp White Brush Pass-Through Wall Plate (146 x 86 x 12 mm)
+    box(0.152, 0.092, 0.008, matCharcoal, 0, 0, 0.004, wallPatchPlate);
+    box(0.144, 0.084, 0.010, matWhiteAlex, 0, 0, 0.008, wallPatchPlate);
+    box(0.098, 0.038, 0.008, matRecessDark, 0, 0, 0.011, wallPatchPlate, false, false);
+    // Brush bristle slit + 2 chrome faceplate mounting screws
+    box(0.094, 0.003, 0.010, matCharcoal, 0, 0, 0.013, wallPatchPlate, false, false);
+    for (const sx of [-0.060, 0.060]) {
+      const scr = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.004, 10), matChrome);
+      scr.rotation.x = Math.PI / 2; scr.position.set(sx, 0, 0.014); wallPatchPlate.add(scr);
+    }
+    // Neatly bundled DisplayPort + USB trunk cables routing from wall patch straight to monitor VESA pole
+    for (const [dy, dz] of [[-0.007, 0.022], [0.001, 0.028], [0.009, 0.020]]) {
+      const cCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.010, dy, 0.012),
+        new THREE.Vector3(0.065, dy - 0.035, dz + 0.034),
+        new THREE.Vector3(0.280, dy - 0.075, dz + 0.044),
+        new THREE.Vector3(0.560, dy - 0.060, 0.095)
+      ]);
+      wallPatchPlate.add(new THREE.Mesh(new THREE.TubeGeometry(cCurve, 22, 0.0045, 6, false), matBlackMatte));
+    }
+    scene.add(wallPatchPlate);
 
     // Articulated Scissor Boom Mic Arm + Condenser Mic + Red-Lid Shaker Bottle + Brass Command Mirror
     const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.04, 12), matBlackMatte);
@@ -1690,22 +2003,11 @@
     lCmdFace.position.z = -0.007; lCmdFace.rotation.y = Math.PI; lCmdMirror.add(lCmdFace);
     lDeskGroup.add(lCmdMirror);
 
-    // White Tempered-Glass PC Tower showcased on the East Return Wing (glowing amber fans facing West into the room!)
-    const lPcGroup = new THREE.Group(); lPcGroup.position.set(lxE - 0.17, 0.738, 1.64);
-    box(0.22, 0.45, 0.44, matWhiteAlex, 0, 0.225, 0, lPcGroup);
-    box(0.01, 0.38, 0.36, matRecessDark, -0.106, 0.23, 0, lPcGroup, false, false);
-    const lPcGlow = new THREE.Group();
-    for (const fz of [-0.08, 0.06]) {
-      const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.008, 8, 20), new THREE.MeshBasicMaterial({ color: 0xffb454 }));
-      fanRing.rotation.y = Math.PI / 2; fanRing.position.set(-0.111, 0.24, fz); lPcGlow.add(fanRing);
-    }
-    addGlowPlane(0.36, 0.36, -0.114, 0.23, 0, 0, -Math.PI / 2, 0.55, lPcGlow);
-    lPcGroup.add(lPcGlow);
-    lDeskGroup.add(lPcGroup);
-
-    // Clean secondary workspace mat + slim closed laptop on the North end of East return (right in front of the pillar cutout!)
-    box(0.32, 0.004, 0.40, matGreyFabric, lxF + 0.24, 0.740, lzPN + 0.23, lDeskGroup);
-    box(0.22, 0.014, 0.30, matCharcoal, lxF + 0.24, 0.749, lzPN + 0.23, lDeskGroup);
+    // East Return Wing Electronics & Soldering Workbench (PC tower removed -> next room via wall patch!)
+    // 1) Self-Healing A2 Cut-Proof Mat (600 x 450 mm) directly beneath the SKADIS pegboard & East oak shelf
+    const lCuttingMat = addWorkbenchMatDetails(lDeskGroup, lxF + 0.255, 0.738, 1.50, 0.60, 0.45, -Math.PI / 2);
+    // 2) Digital Soldering Station, Iron Stand, Solder Spool & Fume Extractor right beside the mat in front of East pillar cutout
+    const lSolderStation = createSolderingStation(lDeskGroup, 1.12, 0.738, 1.02, -Math.PI / 2);
 
     scene.add(lDeskGroup);
 
@@ -1806,6 +2108,7 @@
       deskGlowR:   addWarmPoint(1.05, 0.90, HL - 0.16, 0.52, 2.4),
       deskGlowE:   addWarmPoint(HW - 0.18, 0.92, 1.72, 0.65, 2.5),
       bedShelf:    addWarmPoint(HW - 0.24, 1.60, -0.18, 0.65, 2.0),
+      eastShelf:   addWarmPoint(HW - 0.24, 1.56, 1.595, 0.72, 2.2),
       deskShelf:   addWarmPoint(0.45, 1.64, HL - 0.26, 0.65, 2.2),
       hallway:     addWarmPoint(-HW + 0.44, 1.85, HL + 0.50, 1.20, 3.0)
     };
@@ -1872,6 +2175,9 @@
       { label: 'IKEA ALEX · 36 × 58 × 70 cm', pos: [1.11, 0.36, HL - 0.62] },
       { label: 'West Pillar · 318 × 70 mm (1290 mm from door)', pos: [-HW + 0.09, 1.65, 0.986] },
       { label: 'East Pillar · 325 × 65 mm (1260 mm from wall)', pos: [HW - 0.09, 1.65, 1.0125] },
+      { label: 'SKÅDIS Pegboard · 76 × 56 cm (Below East Shelf)', pos: [HW - 0.08, 1.28, 1.595] },
+      { label: 'Soldering Bench & A2 Cut-Proof Mat (PC in Next Room)', pos: [1.05, 0.88, 1.32] },
+      { label: 'Wall Cable Patch Plate (PC Next Room)', pos: [0.92, 0.98, HL - 0.06] },
       { label: 'Oak Cabinet 400×360 + Bin 240×360×650', pos: [-HW + 0.25, 0.72, 1.20] },
       { label: 'Room · 2.81 m × 4.87 m', pos: [0, 0.08, 0.45] },
       { label: '620 mm Bed–Radiator Aisle', pos: [-0.95, 0.36, bedCenterZ] },
@@ -1918,8 +2224,10 @@
     mover.register({ id: 'wardrobe',  name: '2-Section Charcoal/White Wardrobe', object: wardrobe,    dims: '1200 × 560 × 2120 mm',  fit: '✓ Flush to West pillar', cat: 'Existing Furniture', loc: 'Flush against North edge of 318×70 mm West pillar (bare top)', price: 'Existing' });
     mover.register({ id: 'westCab',   name: 'West Narrow Oak Cabinet',        object: westChest,      dims: '400 × 360 × 960 mm',    fit: '✓ Backed to 70mm pillar', cat: 'Existing Furniture', loc: '2 bottom drawers + 3 open shelves, backed against 318×70 mm West pillar', price: 'Existing', productId: 20 });
     mover.register({ id: 'pedalBin',  name: 'Stainless Steel Pedal Bin',      object: pedalBin,       dims: '240 × 360 × 650 mm',    fit: '✓ 186 mm to SW door', cat: 'Existing Furniture', loc: 'Immediately South of the 400×360 mm oak cabinet along West wall', price: 'Existing' });
-    mover.register({ id: 'desk',      name: '175 cm Oak Desk + 2× IKEA ALEX', object: deskGroup,      dims: '1750 × 650 × 740 mm',   fit: '✓ 165 mm to door · 1030 mm knee', cat: 'Existing Furniture', loc: 'Two 36×58×70 cm IKEA ALEX 5-drawer units under 175 cm oak top', price: 'Existing', productId: 6 });
-    mover.register({ id: 'lDesk',     name: 'L-Desk (183×158.5 cm · Pillar Cutout)', object: lDeskGroup, dims: '1830 × 1585 × 650 mm (325×65 mm notch)', fit: '✓ 10 mm to mirror · 1730 mm aisle', cat: 'L-Desk Trial', loc: 'Wraps SE corner to far (North) side of East pillar with 325×65 mm cutout; reuses both IKEA ALEX units', price: 'Custom Top', productId: 6 });
+    mover.register({ id: 'desk',      name: '175 cm Oak Desk + 2× IKEA ALEX', object: deskGroup,      dims: '1750 × 650 × 740 mm',   fit: '✓ PC in next room · East soldering bay', cat: 'Existing Furniture', loc: 'Two 36×58×70 cm IKEA ALEX units; dual monitors West, soldering station & A3 cutting mat East', price: 'Existing', productId: 6 });
+    mover.register({ id: 'lDesk',     name: 'L-Desk (183×158.5 cm · Soldering Wing)', object: lDeskGroup, dims: '1830 × 1585 × 650 mm (325×65 mm notch)', fit: '✓ 10 mm to mirror · PC in next room', cat: 'L-Desk + Workbench', loc: 'South gaming/monitor run + East return electronics workbench (A2 cut-proof mat & soldering station); PC patched through South wall', price: 'Custom Top', productId: 6 });
+    mover.register({ id: 'pegboard',  name: 'SKÅDIS Electronics Pegboard (76×56 cm)', object: pegboardGroup, dims: '760 × 560 × 22 mm', fit: '✓ 40 mm to pillar · Below East shelf', cat: 'Workbench Storage', loc: 'Mounted on East wall below 80 cm oak floating shelf next to East pillar, grazed by Gritin 2700K LED bar', price: 'Add-on' });
+    mover.register({ id: 'patchPlate', name: '2-Gang Wall Cable Patch Plate', object: wallPatchPlate, dims: '146 × 86 × 10 mm', fit: '✓ PC in adjacent room', cat: 'Cable Pass-Through', loc: 'South internal wall brush pass-through plate routing DisplayPort & USB cables from PC in next room', price: 'Add-on' });
     mover.register({ id: 'chair',     name: 'Secretlab Ergonomic Chair',      object: chair,          dims: '680 × 680 × 1260 mm',   fit: '✓ 1070 mm rollback', cat: 'Existing Furniture', loc: 'Woven charcoal fabric chair centered at 175 cm desk', price: 'Existing' });
     mover.register({ id: 'rug',       name: 'Nora / Tatum Ivory Fringe Rug',  object: rugGroup,       dims: '1600 × 2130 × 18 mm',   fit: '✓ Verified 160×213 cm', cat: 'Rug & Soft Textiles', loc: 'Anchored across central aisle beside UK King bed', price: '£178.99', productId: 9 });
     mover.register({ id: 'monstera',  name: 'Leaf 80cm Monstera Deliciosa',   object: monstera,       dims: 'Ø 370 × 800 mm',        fit: '✓ 0 CAD clashes', cat: 'Faux Plants', loc: 'NW window corner in seagrass basket', price: '£35.99', productId: 18 });
@@ -2099,6 +2407,7 @@
       tvWall:       { pos: [0.92, 1.24, -1.05],  target: [-1.38, 1.12, -1.25] },
       bedWall:      { pos: [-1.05, 1.28, -0.82], target: [1.38, 1.15, -0.78] },
       desk:         { pos: [-0.62, 1.54, 0.02],  target: [0.68, 0.90, 1.62] },
+      workbench:    { pos: [-0.04, 1.56, 0.56],  target: [1.14, 1.08, 1.50] },
       pillarCutout: { pos: [-0.15, 1.42, 0.25],  target: [1.12, 0.74, 1.05] },
       dollhouse:    { pos: [-3.75, 4.95, 3.65],  target: [0.00, 0.65, 0.00] }
     };
@@ -2259,12 +2568,12 @@
       lightRefs.deskGlowR.intensity   = deskLedLit ? 0.52 : 0;
       lightRefs.deskGlowE.intensity   = (deskLedLit && deskMode === 'l') ? 0.65 : 0;
       lightRefs.bedShelf.intensity    = (lightsOn && itemIncluded[5]) ? (isBedtime ? 0.50 : 0.65) : 0;
+      lightRefs.eastShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.72 : 0;
       lightRefs.deskShelf.intensity   = (lightsOn && itemIncluded[5] && !isBedtime) ? 0.65 : 0;
       lightRefs.hallway.intensity     = doorClosed ? 0.20 : 1.20;
 
       tvGlow.visible = !isBase && !isBedtime;
-      pcGlow.visible = !isBedtime;
-      lPcGlow.visible = !isBedtime;
+      solderScreenGlows.forEach((m) => { m.visible = !isBedtime; });
       deskLedBar.visible = deskLedLit;
       deskWallGlow.visible = deskLedLit;
       deskLedOffBar.visible = !deskLedLit;
@@ -2315,7 +2624,7 @@
       // Reposition chair, mini desk succulent & Snake Plant + Valetta Pot cleanly so 0 clashes in either layout
       if (isL) {
         chair.position.set(0.30, 0, HL - 0.94); chair.rotation.y = 0.28;
-        deskSucc.position.set(lxP - 0.11, 0.738, lzPN + 0.11);
+        deskSucc.position.set(-0.34, 0.738, HL - 0.14);
         snakeAssembly.position.set(-HW + 0.22, 0, -0.59);
       } else {
         chair.position.set(0.38, 0, HL - 0.90); chair.rotation.y = 0.22;
@@ -2327,7 +2636,7 @@
       pinEls.forEach((entry) => {
         if (entry.product.id === 19) entry.vec.set(isL ? -HW + 0.22 : HW - 0.26, 0.62, isL ? -0.59 : 1.015);
         if (entry.product.id === 28) entry.vec.set(isL ? -HW + 0.22 : HW - 0.26, 0.24, isL ? -0.59 : 1.015);
-        if (entry.product.id === 24) entry.vec.set(isL ? lxP - 0.11 : -0.34, 0.82, isL ? lzPN + 0.11 : HL - 0.14);
+        if (entry.product.id === 24) entry.vec.set(-0.34, 0.82, HL - 0.14);
       });
 
       applyLightMode(lightMode, true);

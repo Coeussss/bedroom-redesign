@@ -29,7 +29,7 @@
 - **Issue:** Sitting at the South-wall PC desk places the open SW doorway directly behind your right shoulder. Having your back to the entry forces subtle subconscious alertness (loss of desk "command position") and blurs active *Yang* work/gaming energy into the bedroom.
 - **Fixes:**
   - Close the bedroom door during deep focus or gaming sessions to eliminate exposed-back tension.
-  - Keep a clean "sleep shutdown" boundary: switch the desk rear COB LED strip and amber PC tower glow completely off at bedtime so active *Yang* energy doesn't compete with sleep.
+  - Keep a clean "sleep shutdown" boundary: the PC tower is relocated to the adjacent room via a South-wall cable patch plate (removing tower heat, fan noise, and RGB glow completely), and the desk rear COB LED strip + soldering station readout switch off at bedtime so active *Yang* energy doesn't compete with sleep.
   - Optional: place a small, subtle reflective accent near the left monitor bezel if you prefer seeing the doorway while wearing headphones.
 
 ### 2. 55" Black OLED TV Directly Opposite the Bed *(Medium-High Impact)*
@@ -59,6 +59,6 @@
 ## Quick Bedtime Feng Shui Checklist (30 Seconds)
 
 - Draw the North taupe curtains fully closed over the balcony glass.
-- Turn off the PC tower glow, rear desk LED, and TV rear bias light (leave only the dimmed IKEA SOLKLINT lamp or brass picture light while winding down).
+- Turn off the rear desk LED, soldering station, and TV rear bias light (leave only the dimmed IKEA SOLKLINT lamp or brass picture light while winding down; the PC tower stays next door via the wall patch).
 - Keep the West oak chest and Arlington radiator cover clear (plants only — zero clutter piles).
 - Close the bedroom door to seal the room's calm *Yin* container.
